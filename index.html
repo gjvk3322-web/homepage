@@ -912,7 +912,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#pricingSection" onclick="closeMenu()">가격 공개</a>
     <a href="#keyFeaturesSection" onclick="closeMenu()">제품 소개</a>
     <a href="cases.html">시공 사례</a>
-    <a href="#comparisonSection" onclick="closeMenu()">차별화</a>
+    <a href="#comparisonSection" onclick="closeMenu()" hidden style="display:none">차별화</a>
     <a href="#calcSection" onclick="closeMenu()">맞춤견적</a>
     <a href="#faqSection" onclick="closeMenu()">자주 묻는 질문</a>
 
@@ -1742,7 +1742,8 @@ updateCaseImage();
 <!-- ═══════════════════════════════════════
      비교 테이블 (돌봄매트 vs 일반매트)
 ═══════════════════════════════════════ -->
-<section id="comparisonSection" class="section section-dark">
+<!-- 숨김 처리 (2026-11-30) · 다시 보이게 하려면 아래 section 과 메뉴 "차별화" 링크에서 hidden style="display:none" 만 지우면 됨 -->
+<section id="comparisonSection" class="section section-dark" hidden style="display:none">
   <div class="section-center">
     <p class="section-label fade-up text-center" style="color:var(--accent)">Comparison</p>
     <h2 class="section-title text-center fade-up mb-12" style="color:#fff">같은 매트가<br><span style="color:var(--muted)">아닙니다.</span></h2>
@@ -1927,7 +1928,7 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
    상세페이지 디자인 섹션(dp-*) · 2026-11-30
    안전 인증(Point 01) / 전문가 맞춤 시공 안내 / 돌봄매트 Q&A / 무료 샘플 신청 배너
    ═══════════════════════════════════════════════════════════════ */
-:root{--dp-green:#50956C;--dp-green-d:#3B7A55;--dp-sage:#A6C39C;--dp-sage-bg:#E7EEE2;--dp-lime:#E5EBCF;--dp-cream:#F1EDE2;--dp-ink:#222;--dp-body:#444;--dp-col:860px}
+:root{--dp-green:#50956C;--dp-sage:#A6C39C;--dp-sage-bg:#E7EEE2;--dp-lime:#E5EBCF;--dp-cream:#F1EDE2;--dp-ink:#222;--dp-body:#444;--dp-col:860px}
 .dp-sec{position:relative;padding:72px 20px}
 .dp-wrap{max-width:var(--dp-col);margin:0 auto}
 .dp-narrow{max-width:640px;margin-left:auto;margin-right:auto}
@@ -1944,7 +1945,7 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
 .dp-btn:hover{opacity:.86}
 .dp-btn:active{opacity:.72}
 
-/* ── 안전 인증 (상세페이지 Point 01 · 배지 없이) ── */
+/* ── 안전 인증 (상세페이지 Point 01 · 배지 없이) · 서류 8칸(4열 × 2줄) ── */
 .dp-point{position:relative;background:#FAFAFA;padding:64px 0 62px;scroll-margin-top:46px}
 .dp-point-body{max-width:var(--dp-col);margin:0 auto;padding:0 20px;text-align:center}
 .dp-shot{position:relative;max-width:var(--dp-col);margin:0 auto;overflow:hidden;background:#ECEAE6}
@@ -1965,7 +1966,6 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
 .dp-verify p.org{font-weight:500}
 .dp-seal{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;background:#B59A6C;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25;letter-spacing:-0.02em;box-shadow:0 0 0 2px #FFFDF8 inset,0 0 0 3.5px #B59A6C inset,0 0 0 5px #FFFDF8 inset}
 .dp-p1 .dp-notes{margin-top:18px;color:#8A857E}
-.dp-link{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--dp-green-d);border-bottom:1.5px solid currentColor;padding-bottom:1px}
 
 /* ── 전문가 맞춤 시공 안내 ── */
 .dp-process{background:var(--dp-sage-bg)}
@@ -2024,10 +2024,14 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
   .dp-faq-q{padding:20px 26px 20px 30px}
   .dp-faq-a{padding:24px 30px 28px}
 }
-/* 모바일: 글자가 아기 머리와 겹치지 않게 위쪽에 글자, 아래쪽에 사진 */
+/* 모바일: 사진 없이 글 바로 아래에 서류 8칸 (글과 서류 사이가 비어 보이지 않게) */
 @media (max-width:600px){
-  .dp-p1 .dp-shot{--h:112%;--top:16%}
-  .dp-p1 .dp-shot>img{top:auto;bottom:0;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%)}
+  .dp-p1{padding-top:72px}
+  .dp-p1 .dp-shot{overflow:visible;background:none}
+  .dp-p1 .dp-shot::before{display:none}
+  .dp-p1 .dp-shot>img{display:none}
+  .dp-p1 .dp-shot-txt{position:static;padding:0 22px}
+  .dp-p1 .dp-certs{margin-top:28px}
 }
 @media (max-width:359px){
   .dp-step{gap:13px}
@@ -2054,7 +2058,11 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
       <img src="img/dp/cert-design.webp" alt="디자인등록증 제 30-1152839 호" width="220" height="319" loading="lazy">
       <img src="img/dp/cert-kotiti.webp" alt="KOTITI 시험연구원 라돈 TEST REPORT" width="220" height="319" loading="lazy">
       <img src="img/dp/cert-fiti.webp" alt="FITI 시험연구원 검사성적서" width="227" height="319" loading="lazy">
-      <img src="img/dp/cert-kcl.webp" alt="KCL 한국건설생활환경시험연구원 시험성적서" width="227" height="319" loading="lazy">
+      <img src="img/dp/cert-kcl-22t.webp" alt="KCL 한국건설생활환경시험연구원 시험성적서 CT26-082897K (돌봄매트 1M 2.2cm)" width="440" height="622" loading="lazy">
+      <img src="img/dp/cert-kcl-17t.webp" alt="KCL 한국건설생활환경시험연구원 시험성적서 CT26-080780K (돌봄매트 1M 1.7cm)" width="440" height="622" loading="lazy">
+      <img src="img/dp/cert-kcl-22t-result.webp" alt="KCL 시험성적서 CT26-082897K 경량 바닥 충격음 레벨 저감량 시험 결과" width="440" height="622" loading="lazy">
+      <img src="img/dp/cert-biz-busan.webp" alt="돌봄 사업자등록증 (부산 · 등록번호 680-37-00893)" width="440" height="623" loading="lazy">
+      <img src="img/dp/cert-biz-gyeonggi.webp" alt="돌봄 사업자등록증 (경기 안산 · 등록번호 637-45-00889)" width="440" height="624" loading="lazy">
     </div>
     <div id="point01cert" class="dp-verify-head fade-up" style="scroll-margin-top:60px">
       <h3 class="dp-h3">타협 없는 안전,<br>매년 각종 인증서 갱신</h3>
@@ -2070,7 +2078,6 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
       <li>KC 안전확인 신고번호 CB025H0037-2001 (유효기간 2027.07까지)</li>
       <li>유해원소·프탈레이트·라돈 검사 결과는 KOLAS 공인 시험성적서 기준</li>
     </ul>
-    <a class="dp-link" href="https://m.site.naver.com/1Ac41" target="_blank" rel="noopener">인증서 원본 보기 ›</a>
   </div>
 </section>
 
