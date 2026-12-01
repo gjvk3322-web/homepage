@@ -1069,7 +1069,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="why-tag">인증서 보기 ›</div>
         <p>라돈·안전성 검사를 마친 매트만 시공합니다. 검사 결과를 직접 확인해 보세요.</p>
       </a>
-      <a class="why-card fade-up delay-2" href="#" onclick="window.open('https://cafe.naver.com/f-e/cafes/10094499/menus/1064');return false;">
+      <a class="why-card fade-up delay-2" href="#" onclick="window.open(window.momsCafeUrl?momsCafeUrl():'https://cafe.naver.com/f-e/cafes/10094499/menus/1064');return false;">
         <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M7 23 24 10l17 13"/><path d="M11 20v19h26V20"/><path d="M20 39v-9h8v9"/><path class="g" d="M36 6l1.5 3 3 .5-2.2 2.1.5 3-2.8-1.5-2.8 1.5.5-3L31.5 9.5l3-.5z"/></svg></div>
         <h3>7,600집 시공</h3>
         <div class="why-tag">실시간 리뷰 ›</div>
@@ -2040,20 +2040,6 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
 </style>
 
 <!-- ═══════════════════════════════════════
-     맘스홀릭 실시간 후기 배너 (2026-11-30 교체 · 상세페이지 디자인)
-     기존 "사랑받는 이유가 있습니다"(시공 지도 + 신생 업체 비교 문구) 섹션 자리 · 배너 전체가 링크
-═══════════════════════════════════════ -->
-<section id="momsSection" class="dp-moms">
-  <a class="dp-moms-in fade-up" href="https://cafe.naver.com/f-e/cafes/10094499/menus/1064" target="_blank" rel="noopener">
-    <img class="dp-moms-baby l" src="img/dp/moms-baby-l.webp" alt="" width="174" height="158" loading="lazy">
-    <span class="dp-moms-cap">국내 최대 규모 맘스홀릭 입점 브랜드</span>
-    <img class="dp-moms-logo" src="img/dp/moms-logo.webp" alt="맘스홀릭베이비 Momsholic baby" width="335" height="89" loading="lazy">
-    <span class="dp-moms-btn">실시간 후기 바로 보기 <i aria-hidden="true">›</i></span>
-    <img class="dp-moms-baby r" src="img/dp/moms-baby-r.webp" alt="" width="138" height="185" loading="lazy">
-  </a>
-</section>
-
-<!-- ═══════════════════════════════════════
      안전 인증 (2026-11-30 추가 · 상세페이지 Point 01 디자인, 배지 없이)
      기존 "실제 시공 후기" 섹션 자리
 ═══════════════════════════════════════ -->
@@ -2093,6 +2079,28 @@ TPU 의료용품·유아식기 소재</p><p class="card-desc"><strong style="col
     </ul>
   </div>
 </section>
+
+<!-- ═══════════════════════════════════════
+     맘스홀릭 실시간 후기 배너 (2026-11-30 추가 · 상세페이지 디자인 / 2026-12-01 안전 인증 섹션 아래로 이동)
+     배너 전체가 링크 · 휴대폰에서는 아래 스크립트가 모바일 카페 주소로 바꿈
+═══════════════════════════════════════ -->
+<section id="momsSection" class="dp-moms">
+  <a class="dp-moms-in fade-up" href="https://cafe.naver.com/f-e/cafes/10094499/menus/1064" target="_blank" rel="noopener">
+    <img class="dp-moms-baby l" src="img/dp/moms-baby-l.webp" alt="" width="174" height="158" loading="lazy">
+    <span class="dp-moms-cap">국내 최대 규모 맘스홀릭 입점 브랜드</span>
+    <img class="dp-moms-logo" src="img/dp/moms-logo.webp" alt="맘스홀릭베이비 Momsholic baby" width="335" height="89" loading="lazy">
+    <span class="dp-moms-btn">실시간 후기 바로 보기 <i aria-hidden="true">›</i></span>
+    <img class="dp-moms-baby r" src="img/dp/moms-baby-r.webp" alt="" width="138" height="185" loading="lazy">
+  </a>
+</section>
+<script>
+/* 맘스홀릭 카페 주소: 휴대폰이면 모바일 카페(m.cafe.naver.com), 그 외에는 PC 카페. 위쪽 '실시간 리뷰' 카드도 이 함수를 씀 */
+window.momsCafeUrl=function(){
+  var d=navigator.userAgentData,phone=!!(d&&d.mobile)||/Mobi|iPhone|iPod/i.test(navigator.userAgent||'');
+  return phone?'https://m.cafe.naver.com/ca-fe/web/cafes/10094499/menus/1064':'https://cafe.naver.com/f-e/cafes/10094499/menus/1064';
+};
+(function(){var a=document.querySelector('#momsSection a');if(a)a.href=window.momsCafeUrl();})();
+</script>
 
 <!-- ═══════════════════════════════════════
      크기 비교 + 이음새 비교
