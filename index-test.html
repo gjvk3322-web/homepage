@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- ═══════════════════════════════════════════════════════════════
+     홈페이지 개편 test 페이지 (2026-12-09)
+     · 검색 제외(noindex), 추적 태그(GTM·GA·네이버·tracking.js) 없음 → 테스트 방문이 통계에 섞이지 않음
+     · 실제 적용할 때: 이 파일 내용을 index.html 로 옮기면서 기존 index.html 의 head(메타·JSON-LD·추적 태그)를 그대로 유지
+     · 디자인(색·글꼴·카드 모양)은 기존 index.html 그대로, 구간 순서와 견적 방식만 변경
+     ═══════════════════════════════════════════════════════════════ -->
+<title>[테스트] 돌봄매트 홈페이지 개편안</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFAF7">
+<meta name="format-detection" content="telephone=no">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="icon" href="favicon.ico?v=2026b" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026b">
+<style>
+/* ═══ RESET & BASE ═══ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;touch-action:manipulation;overflow-x:clip;max-width:100%;-webkit-text-size-adjust:100%;height:-webkit-fill-available;scroll-padding-top:20px}
+body{font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-overflow-scrolling:touch;letter-spacing:-0.01em;min-height:-webkit-fill-available}
+
+/* ── 접근성 + 쾌적성 개선 ── */
+/* 이미지에 width/height 속성 있으면 aspect-ratio 자동 적용되어 CLS 방지됨 (브라우저 기본 동작) */
+/* 멀미 민감 사용자를 위한 모션 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-up, .scale-in, .fade-in { opacity: 1 !important; }
+}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{display:none}
+
+/* ═══ CSS VARIABLES ═══ */
+:root{
+  --bg:#FAFAF7;--warm:#F0EDE6;--dark:#111111;--dark2:#1a1a1a;
+  --text:#2C2925;--soft:#6B655E;--muted:#908B84;--light:#F8F8F5;
+  --accent:#8BB5C0;--gold:#D4A08A;--blue:#7AACB8;--green:#89B493;--red:#C87F7D;
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md:0 8px 30px rgba(0,0,0,0.06);
+  --shadow-lg:0 20px 60px rgba(0,0,0,0.08);
+  --radius:20px;
+  --radius-sm:14px;
+  --radius-pill:980px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ═══ ANIMATIONS ═══ */
+.fade-up{opacity:0;transition:opacity 0.8s ease}
+.fade-up.visible{opacity:1}
+.scale-in{opacity:0;transition:opacity 0.8s ease}
+.scale-in.visible{opacity:1}
+.fade-in{opacity:0;transition:opacity 0.8s ease}
+.fade-in.visible{opacity:1}
+.delay-1{transition-delay:0.1s}.delay-2{transition-delay:0.2s}.delay-3{transition-delay:0.3s}.delay-4{transition-delay:0.4s}.delay-5{transition-delay:0.5s}
+
+/* Hero entrance */
+@keyframes heroFadeUp{from{opacity:0}to{opacity:1}}
+@keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes scrollDot{0%,100%{cy:10}50%{cy:18}}
+@keyframes airFlow{0%,100%{height:15%;opacity:0.15}50%{height:80%;opacity:0.5}}
+
+.hero-anim{opacity:0;animation:heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) forwards}
+.hero-d1{animation-delay:0.3s}.hero-d2{animation-delay:0.5s}.hero-d3{animation-delay:0.7s}.hero-d4{animation-delay:0.9s}.hero-d5{animation-delay:1.3s}
+.scroll-hint{animation:scrollBounce 2s ease-in-out infinite;opacity:0.35}
+
+/* ═══ APPLE STYLE TOP BAR (2026-04-24 미니멀 네비) ═══ */
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(0,0,0,0.25);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:background 0.3s ease}
+.top-bar.scrolled{background:rgba(10,10,10,0.88)}
+.top-bar .logo-link{font-size:13px;font-weight:800;color:#fff;letter-spacing:0.12em;text-decoration:none;display:flex;align-items:center;gap:6px}
+.top-bar .menu-btn{background:none;border:none;color:#fff;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;transition:background 0.2s}
+.top-bar .menu-btn:hover{background:rgba(255,255,255,0.1)}
+.top-bar .menu-btn svg{width:18px;height:18px;display:block}
+/* 유아/애견 토글 — 히어로에서 헤더(로고 오른쪽)로 이동 (2026-10-14) */
+.top-bar .top-left{display:flex;align-items:center;gap:14px;min-width:0}
+.top-bar .persona-toggle{margin:0;gap:4px}
+.top-bar .persona-btn{padding:5px 12px;font-size:12px;border-width:1px}
+@media (max-width:380px){.top-bar .top-left{gap:10px}.top-bar .persona-btn{padding:5px 10px;font-size:11.5px}}
+
+/* ═══ MENU OVERLAY (뒷배경) ═══ */
+.menu-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1050;background:rgba(0,0,0,0.25);opacity:0;visibility:hidden;transition:opacity 0.25s ease}
+.menu-overlay.open{opacity:1;visibility:visible}
+
+/* ═══ MENU PANEL (드롭다운 카드 스타일 — 2026-04-24 미니멀) ═══ */
+.menu-panel{position:fixed;top:46px;right:10px;left:auto;bottom:auto;width:calc(100% - 20px);max-width:280px;max-height:calc(100vh - 65px);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,0.16),0 0 0 1px rgba(0,0,0,0.04);transform:translateY(-6px) scale(0.97);transform-origin:top right;opacity:0;visibility:hidden;transition:all 0.26s cubic-bezier(0.22,1,0.36,1);display:flex;flex-direction:column;z-index:1100;overflow:hidden}
+.menu-panel.open{transform:translateY(0) scale(1);opacity:1;visibility:visible}
+
+.menu-header{padding:10px 16px 8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.05)}
+.menu-header .menu-title{font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.1em;text-transform:uppercase}
+.menu-header .close-btn{background:none;border:none;cursor:pointer;padding:3px;color:#666;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background 0.2s;width:24px;height:24px}
+.menu-header .close-btn:hover{background:rgba(0,0,0,0.05)}
+
+.menu-list{flex:1;overflow-y:auto;padding:4px 0 6px;-webkit-overflow-scrolling:touch}
+.menu-list::-webkit-scrollbar{display:none}
+.menu-list a{display:flex;align-items:center;padding:10px 16px;color:#1a1a1a;text-decoration:none;font-size:14px;font-weight:500;transition:background 0.15s;border:none;background:none;width:100%;text-align:left;font-family:inherit;cursor:pointer;letter-spacing:-0.015em}
+.menu-list a:hover,.menu-list a:active{background:rgba(0,0,0,0.04)}
+.menu-divider{height:1px;background:rgba(0,0,0,0.06);margin:5px 16px}
+.menu-section-label{padding:8px 16px 3px;font-size:10px;font-weight:700;color:#b8b8b8;letter-spacing:0.08em;text-transform:uppercase}
+
+.menu-footer{padding:8px 12px 12px;border-top:1px solid rgba(0,0,0,0.05)}
+.menu-footer .kakao-cta{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;background:#FEE500;color:#3C1E1E;border-radius:11px;font-size:13.5px;font-weight:700;text-decoration:none;width:100%;box-sizing:border-box;transition:background 0.2s}
+.menu-footer .kakao-cta:hover{background:#FDD800}
+.menu-footer .phone-link{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px;color:#999;font-size:11px;text-decoration:none;margin-top:2px}
+
+body.menu-open{overflow:hidden}
+
+/* 페르소나 모드별 메뉴 라벨 토글 */
+body.mode-baby .menu-list a .for-pet{display:none}
+body.mode-baby .menu-list a .for-baby{display:inline}
+body.mode-pet .menu-list a .for-baby{display:none}
+body.mode-pet .menu-list a .for-pet{display:inline}
+
+/* 데스크톱에서 더 컴팩트하게 */
+@media (min-width:768px){
+  .menu-panel{top:48px;right:14px;max-width:260px}
+}
+
+/* ═══ HERO ═══ */
+.hero{position:relative;min-height:80vh;min-height:80dvh;overflow:hidden;max-width:100vw;display:flex;align-items:flex-end;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.hero img.hero-bg,.hero video.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-transform:translateZ(0) scale(1.02);transform:translateZ(0) scale(1.02)}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25) 0%,rgba(0,0,0,0.15) 25%,rgba(0,0,0,0.20) 50%,rgba(0,0,0,0.70) 100%);-webkit-transform:translateZ(0);transform:translateZ(0)}
+.hero .content{position:relative;z-index:1;padding:110px 24px 64px;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.hero .sub{font-size:12px;font-weight:600;letter-spacing:0.15em;color:rgba(255,255,255,0.65);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,9.5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-0.045em;color:#fff;margin-bottom:18px;max-width:600px;text-shadow:0 2px 40px rgba(0,0,0,0.15);word-break:keep-all}
+.hero .desc{font-size:clamp(14px,3.3vw,17px);color:rgba(255,255,255,0.7);line-height:1.4;max-width:300px;margin-bottom:36px;font-weight:400}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-white{background:rgba(255,255,255,0.97);color:#1d1d1f;border:none;border-radius:var(--radius-pill);padding:15px 34px;font-size:15px;font-weight:660;transition:all 0.25s var(--ease);box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,0.12)}
+.btn-white:active{transform:scale(0.97)}
+.btn-glass{background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.22);border-radius:var(--radius-pill);padding:15px 26px;font-size:15px;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all 0.25s var(--ease)}
+.btn-glass:hover{background:rgba(255,255,255,0.2)}
+.btn-glass:active{transform:scale(0.97)}
+.scroll-indicator{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:9px 16px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:0.02em;cursor:pointer;transition:background 0.2s ease,border-color 0.2s ease;animation:scrollCtaPulse 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.scroll-indicator:hover{background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.45)}}
+.scroll-indicator:active{background:rgba(255,255,255,0.28)}
+@keyframes scrollCtaPulse{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(4px)}}
+
+/* ═══ SECTIONS ═══ */
+.section{padding:100px 20px;overflow:hidden}
+.section-dark{background:var(--dark);color:var(--light)}
+.section-dark2{background:var(--dark2);color:var(--light)}
+.section-warm{background:var(--warm)}
+.section-title{font-size:clamp(28px,7vw,44px);font-weight:760;letter-spacing:-0.04em;line-height:1.1}
+.section-label{font-size:11.5px;font-weight:680;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;opacity:0.7}
+.section-center{text-align:center;max-width:520px;margin:0 auto}
+.text-muted{color:var(--muted)}
+
+/* ═══ CAROUSEL ═══ */
+.carousel-wrap{overflow-x:auto;max-width:100vw;scroll-snap-type:x mandatory;display:flex;gap:14px;padding:0 20px 16px;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;overscroll-behavior-y:auto;-webkit-transform:translateZ(0);transform:translateZ(0);scrollbar-width:none}
+.carousel-wrap::-webkit-scrollbar{display:none}
+.carousel-card{flex:0 0 82%;max-width:340px;scroll-snap-align:center;border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);-webkit-transform:translateZ(0);transform:translateZ(0);transition:transform 0.3s var(--ease)}
+.carousel-card:active{transform:scale(0.98)}
+.carousel-card img{width:100%;height:240px;object-fit:cover;-webkit-transform:translateZ(0);transform:translateZ(0);pointer-events:none;-webkit-user-drag:none;user-select:none}
+.carousel-card .badge{position:absolute;top:16px;left:16px;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:50px;padding:6px 14px;font-size:10.5px;font-weight:700;color:#fff;letter-spacing:0.02em}
+.carousel-card .card-body{padding:22px 20px 28px}
+.carousel-card .tag{font-size:10.5px;font-weight:680;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px}
+.carousel-card .card-title{font-size:19px;font-weight:750;letter-spacing:-0.025em;line-height:1.3;margin-bottom:10px;color:var(--light);white-space:pre-line}
+.carousel-card .card-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.65}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dot{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,0.15);transition:all 0.4s var(--ease);cursor:pointer;border:none;padding:0}
+.dot.active{width:24px;background:rgba(255,255,255,0.9)}
+.dot-dark{background:rgba(0,0,0,0.1)}.dot-dark.active{background:var(--text)}
+
+/* 캐러셀 좌우 화살표 (PC만) */
+.carousel-container{position:relative}
+.carousel-arrow{position:absolute;top:120px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background 0.2s,opacity 0.2s;font-family:inherit;line-height:1;padding:0}
+.carousel-arrow.prev{left:10px}
+.carousel-arrow.next{right:10px}
+.carousel-arrow:hover{background:rgba(0,0,0,0.85)}
+.carousel-arrow:disabled{opacity:0.3;cursor:default}
+@media (hover:hover) and (min-width:768px){
+  .carousel-arrow{display:flex}
+}
+
+/* ═══ FULL-BLEED IMAGE ═══ */
+.fullbleed{position:relative;overflow:hidden;max-width:100vw;contain:layout style paint;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.fullbleed img{width:100%;height:100%;object-fit:cover;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.fullbleed .overlay{position:absolute;inset:0;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.fullbleed .content{position:absolute;bottom:0;left:0;right:0;padding:44px 24px 52px;z-index:1;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.fullbleed h3{font-size:clamp(26px,6.5vw,38px);font-weight:800;color:#fff;letter-spacing:-0.035em;line-height:1.14;text-shadow:0 2px 24px rgba(0,0,0,0.12)}
+
+/* ═══ VIDEO BACKGROUND (Apple Style) ═══ */
+.video-bg-section{position:relative;overflow:hidden;max-width:100vw;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.video-bg-section video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.video-bg-section .overlay{position:absolute;inset:0;z-index:1;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.video-bg-section .content{position:relative;z-index:2}
+
+/* Image performance */
+img{content-visibility:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-transform:translateZ(0);transform:translateZ(0)}
+
+/* ═══ SPEC GRID ═══ */
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec-card{background:#fff;border-radius:var(--radius-sm);padding:22px 16px;border:1px solid rgba(0,0,0,0.04);position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.2s var(--ease)}
+.spec-card:active{transform:scale(0.98)}
+.spec-card .bar{position:absolute;top:0;left:0;width:3px;height:100%}
+.spec-card .label{font-size:10px;color:var(--muted);font-weight:680;letter-spacing:0.04em;margin-bottom:6px}
+.spec-card .value{font-size:26px;font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:3px}
+.spec-card .sub{font-size:11px;color:var(--soft)}
+
+/* ═══ TRUST SLIDER ═══ */
+.trust-slide{background:#fff;border-radius:var(--radius);padding:40px 20px;min-height:110px;border:1px solid rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:var(--shadow-sm)}
+.trust-name{font-size:20px;font-weight:750;letter-spacing:-0.02em;transition:opacity 0.4s,transform 0.4s}
+.trust-tag{font-size:10.5px;color:var(--accent);font-weight:680;letter-spacing:0.05em;margin-bottom:6px;text-transform:uppercase}
+
+/* ═══ PRICE CARD ═══ */
+.price-card{background:#fff;border-radius:var(--radius);padding:44px 22px 36px;border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow-md);position:relative;overflow:hidden;text-align:center}
+.price-card .top-bar{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.price-old{font-size:16px;color:var(--muted);text-decoration:line-through;margin-bottom:2px}
+.price-new{font-size:clamp(38px,10vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:10px}
+.price-badge{display:inline-block;background:var(--red);color:#fff;border-radius:var(--radius-pill);padding:5px 16px;font-size:11px;font-weight:700;margin-bottom:28px}
+
+/* ═══ VIDEO ═══ */
+.video-wrap{border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:var(--shadow-lg)}
+.video-wrap video{width:100%;display:block}
+
+/* ═══ VIDEO MODAL ═══ */
+.video-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.video-modal.open{opacity:1;pointer-events:auto}
+.video-modal .inner{width:100%;max-width:640px;position:relative}
+.video-modal video{width:100%;border-radius:var(--radius-sm);background:#000}
+.video-modal .close{position:absolute;top:-44px;right:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.12);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.video-modal .close:hover{background:rgba(255,255,255,0.22)}
+
+/* ═══ FLOATING CTA ═══ */
+.float-cta{position:fixed;bottom:0;contain:layout style;left:0;right:0;z-index:90;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,0.95);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-top:1px solid rgba(0,0,0,0.06);transform:translate3d(0,100%,0);transition:transform 0.45s var(--ease);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.float-cta.show{transform:translate3d(0,0,0)}
+.float-cta .inner{max-width:460px;margin:0 auto;display:flex;gap:8px}
+.float-cta .btn-main{flex:1;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:14px 0;font-size:14px;font-weight:660;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(139,181,192,0.25)}
+.float-cta .btn-sub{background:#F0EDE6;color:var(--text);border:1px solid #E0DDD6;border-radius:var(--radius-sm);padding:14px 16px;font-size:13px;font-weight:600;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.float-cta .btn-kakao{background:#FEE500;color:#3C1E1E;border:none;border-radius:var(--radius-sm);padding:14px 16px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+
+/* ═══ FOOTER ═══ */
+footer{background:#111;padding:52px 20px 60px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
+
+/* ═══ UTILITY ═══ */
+.text-center{text-align:center}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}.mt-28{margin-top:28px}.mt-36{margin-top:36px}.mt-40{margin-top:40px}.mt-48{margin-top:48px}
+.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-28{margin-bottom:28px}.mb-36{margin-bottom:36px}.mb-40{margin-bottom:40px}.mb-48{margin-bottom:48px}
+.mx-auto{margin-left:auto;margin-right:auto}
+.max-w-sm{max-width:480px}.max-w-md{max-width:540px}
+
+/* ═══ Air flow animation ═══ */
+.air-col{position:absolute;bottom:0;width:2px;background:linear-gradient(to top,transparent,rgba(41,151,255,0.4),transparent);border-radius:1px;animation:airFlow 3.5s ease-in-out infinite}
+.air-col:nth-child(1){left:8%;animation-delay:0s}
+.air-col:nth-child(2){left:21%;animation-delay:0.35s}
+.air-col:nth-child(3){left:34%;animation-delay:0.7s}
+.air-col:nth-child(4){left:47%;animation-delay:1.05s}
+.air-col:nth-child(5){left:60%;animation-delay:1.4s}
+.air-col:nth-child(6){left:73%;animation-delay:1.75s}
+.air-col:nth-child(7){left:86%;animation-delay:2.1s}
+
+/* ═══ OVERFLOW KILL ═══ */
+/* ═══ OVERFLOW KILL — 가로 넘침 완전 차단 ═══ */
+.fullbleed img{max-width:100%;width:100%}
+
+/* ═══ MOBILE STABILITY ═══ */
+@media(max-width:768px){
+  /* 스크롤 성능 */
+  .section,.section-dark,.section-warm{contain:content}
+  
+  /* 이미지 렌더링 최적화 */
+  img{will-change:auto!important}
+  
+  /* 슬라이더 터치 개선 */
+  .seam-slider-container{touch-action:pan-y pinch-zoom}
+  .carousel-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+}
+
+/* ═══ PERSONA SYSTEM (Intro Overlay Removed) ═══ */
+
+/* Mode toggle in hero */
+.persona-toggle{display:flex;gap:6px;margin-bottom:22px}
+.persona-btn{padding:8px 18px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;border:1.5px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.55);cursor:pointer;transition:all 0.3s var(--ease);font-family:inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.persona-btn.active{background:rgba(255,255,255,0.95);color:#1d1d1f;border-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+
+/* Persona content switching */
+body.mode-baby .for-pet{display:none!important}
+body.mode-pet .for-baby{display:none!important}
+body .for-baby,body .for-pet{display:block}
+span.for-baby,span.for-pet{display:inline}
+body.mode-baby span.for-pet{display:none!important}
+body.mode-pet span.for-baby{display:none!important}
+
+/* Carousel card mode switching · 애견 전용 카드와 유아 전용 카드 모드별 숨김 */
+body.mode-baby .carousel-card[data-card^="pet-"]{display:none!important}
+body.mode-pet .carousel-card[data-card="noise"],
+body.mode-pet .carousel-card[data-card="shock"],
+body.mode-pet .carousel-card[data-card="slip"]{display:none!important}
+
+/* Cross-sell section */
+.cross-sell{background:linear-gradient(135deg,rgba(139,181,192,0.07),rgba(212,160,138,0.07));border-radius:var(--radius);padding:38px 24px;border:1px solid rgba(0,0,0,0.04);text-align:center;cursor:pointer;transition:all 0.35s var(--ease);margin:0 auto;max-width:540px;box-shadow:var(--shadow-sm)}
+.cross-sell:active{transform:scale(0.98)}
+.cross-sell:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+
+/* Sticky persona tabs */
+.sticky-persona{display:flex;gap:4px;background:rgba(0,0,0,0.035);border-radius:var(--radius-pill);padding:3px}
+.sticky-persona .sp-btn{padding:6px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all 0.25s var(--ease);font-family:inherit;white-space:nowrap}
+.sticky-persona .sp-btn.active{background:#fff;color:var(--text);box-shadow:0 1px 5px rgba(0,0,0,0.06)}
+
+@keyframes hoPulseHint{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.85;transform:scale(1.015)}}@keyframes hoImgHighlight{0%,100%{box-shadow:0 0 0 0 rgba(255,143,0,0)}50%{box-shadow:0 0 0 6px rgba(255,143,0,0.6)}}#quoteImgPreviewHost.ho-highlight{animation:hoImgHighlight 0.8s ease-in-out 3}</style>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   상세페이지 디자인 섹션(dp-*) · 2026-11-30
+   맘스홀릭 후기 배너 / 안전 인증(Point 01) / 전문가 맞춤 시공 안내 / 돌봄매트 Q&A / 무료 샘플 신청 배너
+   ═══════════════════════════════════════════════════════════════ */
+:root{--dp-green:#50956C;--dp-sage:#A6C39C;--dp-sage-bg:#E7EEE2;--dp-lime:#E5EBCF;--dp-cream:#F1EDE2;--dp-ink:#222;--dp-body:#444;--dp-col:860px}
+.dp-sec{position:relative;padding:72px 20px}
+.dp-wrap{max-width:var(--dp-col);margin:0 auto}
+.dp-narrow{max-width:640px;margin-left:auto;margin-right:auto}
+.dp-center{text-align:center}
+.dp-h2{font-size:clamp(25px,6.5vw,46px);font-weight:750;letter-spacing:-0.04em;line-height:1.3;color:var(--dp-ink);word-break:keep-all}
+.dp-sub{margin-top:1.05em;font-size:clamp(14.5px,3.7vw,21px);line-height:1.65;color:var(--dp-body);letter-spacing:-0.02em;word-break:keep-all}
+.dp-sub b,.dp-sub strong{font-weight:700;color:var(--dp-ink)}
+.dp-sub+.dp-sub{margin-top:.75em}
+.dp-h3{font-size:clamp(20px,5.3vw,34px);font-weight:750;letter-spacing:-0.035em;color:var(--dp-ink);line-height:1.35;word-break:keep-all}
+.dp-notes{list-style:none;margin-top:16px;font-size:12px;line-height:1.75;color:#666;text-align:left;word-break:keep-all}
+.dp-notes li{padding-left:.75em;text-indent:-.75em}
+.dp-notes li::before{content:'*'}
+.dp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#333;color:#fff;font-size:14.5px;font-weight:700;padding:14px 24px;border-radius:4px;margin-top:22px;letter-spacing:-0.02em;border:none;transition:opacity .2s}
+.dp-btn:hover{opacity:.86}
+.dp-btn:active{opacity:.72}
+
+/* ── 맘스홀릭 실시간 후기 배너 (상세페이지 디자인 · 배너 전체가 링크) ── */
+.dp-moms{background:#fff}
+.dp-moms-in{position:relative;display:flex;flex-direction:column;align-items:center;max-width:var(--dp-col);margin:0 auto;padding:min(3.6vw,31px) 0 min(2.9vw,25px);text-align:center;overflow:hidden}
+.dp-moms-cap{position:relative;z-index:2;font-size:clamp(12.5px,1.8vw,15.5px);font-weight:700;line-height:1.2;color:#2F7D43;letter-spacing:-0.03em}
+.dp-moms-logo{position:relative;z-index:1;width:min(39vw,335px);height:auto;margin-top:max(-1.1vw,-9.5px)}
+.dp-moms-btn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:.4em;margin-top:min(1.75vw,15px);background:#333;color:#fff;font-size:clamp(13px,1.75vw,15px);font-weight:600;line-height:1;letter-spacing:-0.02em;padding:.55em 1.25em .55em 1.35em;border-radius:999px;white-space:nowrap;transition:background .2s}
+.dp-moms-btn i{font-style:normal;font-size:1.2em;line-height:.8;transform:translateY(-.05em)}
+.dp-moms-in:hover .dp-moms-btn{background:#111}
+.dp-moms-in:focus-visible{outline:2px solid #333;outline-offset:-4px}
+.dp-moms-baby{position:absolute;height:auto;pointer-events:none}
+.dp-moms-baby.l{left:4.77%;bottom:6.5%;width:20.23%}
+.dp-moms-baby.r{right:5.81%;bottom:0;width:16.05%}
+
+/* ── 안전 인증 (상세페이지 Point 01 · 배지 없이) · 서류 8칸(4열 × 2줄) ── */
+.dp-point{position:relative;background:#FAFAFA;padding:64px 0 62px;scroll-margin-top:46px}
+.dp-point-body{max-width:var(--dp-col);margin:0 auto;padding:0 20px;text-align:center}
+.dp-shot{position:relative;max-width:var(--dp-col);margin:0 auto;overflow:hidden;background:#ECEAE6}
+.dp-shot::before{content:'';display:block;padding-top:var(--h)}
+.dp-shot>img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.dp-shot-txt{position:absolute;left:0;right:0;top:var(--top,10%);padding:0 6%;text-align:center;z-index:1}
+.dp-shot-txt .dp-h2{font-size:min(6.5vw,56px)}
+.dp-shot-txt .dp-sub{font-size:clamp(14px,3.3vw,26px)}
+.dp-p1{padding-top:0}
+.dp-p1 .dp-shot{--h:76.74%;--top:19%;background:#FAFAFA}
+.dp-certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:min(2vw,14px);margin-top:-6%;position:relative;z-index:2}
+.dp-certs img{width:100%;height:auto;aspect-ratio:220/319;object-fit:cover;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,0.13)}
+.dp-verify-head{margin-top:58px}
+.dp-verify{display:flex;flex-direction:column;gap:12px;margin-top:26px;text-align:left}
+.dp-verify li{list-style:none;position:relative;background:#fff;border-radius:22px;padding:17px 78px 17px 22px;box-shadow:0 2px 14px rgba(0,0,0,0.04)}
+.dp-verify h4{font-size:clamp(15.5px,4.1vw,24px);font-weight:750;color:#222;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
+.dp-verify p{font-size:clamp(12.5px,3.2vw,17px);color:#333;line-height:1.5;margin-top:1px;letter-spacing:-0.02em;word-break:break-all}
+.dp-verify p.org{font-weight:500}
+.dp-seal{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;background:#B59A6C;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25;letter-spacing:-0.02em;box-shadow:0 0 0 2px #FFFDF8 inset,0 0 0 3.5px #B59A6C inset,0 0 0 5px #FFFDF8 inset}
+.dp-p1 .dp-notes{margin-top:18px;color:#8A857E}
+
+/* ── 전문가 맞춤 시공 안내 ── */
+.dp-process{background:var(--dp-sage-bg)}
+.dp-trust3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px}
+.dp-trust3-ico{height:min(12.5vw,100px);display:flex;align-items:center;justify-content:center}
+.dp-trust3-ico img{width:min(calc(var(--iw) / 860 * 100vw),calc(var(--iw) * 1px));height:auto}
+.dp-trust3 p{font-size:clamp(12px,3.1vw,19px);color:#333;line-height:1.4;margin-top:.7em;letter-spacing:-0.03em;word-break:keep-all}
+.dp-steps{background:#fff;border-radius:min(7vw,40px);padding:34px 22px 30px 26px;margin-top:38px;text-align:left}
+.dp-step{position:relative;display:flex;gap:18px;align-items:center;padding-bottom:26px}
+.dp-step:last-child{padding-bottom:0}
+.dp-step:not(:last-child)::before{content:'';position:absolute;left:35px;top:72px;bottom:0;border-left:1.5px dashed #4E8366}
+.dp-step-ico{flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:#619B78;display:flex;align-items:center;justify-content:center}
+.dp-step-ico svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dp-step small{display:block;font-size:13px;font-weight:800;color:var(--dp-green);letter-spacing:0.01em}
+.dp-step h3{font-size:clamp(16px,4.3vw,24px);font-weight:750;color:#111;letter-spacing:-0.035em;margin-top:3px}
+.dp-step p{font-size:clamp(13px,3.4vw,20px);color:#333;line-height:1.5;margin-top:2px;letter-spacing:-0.04em;word-break:keep-all}
+
+/* ── 돌봄매트 Q&A (열고 닫기는 기존 toggleFaq 그대로 사용) ── */
+.dp-faq{background:var(--dp-cream)}
+.dp-sec.dp-faq{padding-top:min(21.5vw,185px)}
+.dp-faq-deco{position:absolute;top:min(9.9vw,85px);left:50%;transform:translateX(-50%);width:min(90.7vw,780px);height:auto;pointer-events:none}
+.dp-faq .dp-h2{font-weight:650}
+.dp-faqlist{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+.dp-faq .faq-item{background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;opacity:1}
+.dp-faq-q{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--dp-sage);color:#fff;padding:15px 18px 15px 20px;font-size:clamp(14.5px,3.8vw,20px);font-weight:700;letter-spacing:-0.035em;text-align:left;line-height:1.4;word-break:keep-all}
+.dp-faq-q .faq-arrow{flex:0 0 auto;font-size:17px;font-weight:400;opacity:.95}
+.dp-faq .faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.dp-faq-a{padding:18px 20px 22px;font-size:clamp(13.5px,3.5vw,17px);color:#444;line-height:1.75;letter-spacing:-0.03em;text-align:left;word-break:keep-all}
+.dp-faq-a strong{color:#222;font-weight:700}
+.dp-faq-a .warn{color:#B63B2B;font-size:.93em}
+
+/* ── 무료 샘플 신청 배너 ── */
+.dp-banner{background:var(--dp-lime)}
+.dp-banner-in{position:relative;display:flex;align-items:stretch;justify-content:space-between;max-width:var(--dp-col);margin:0 auto;padding-left:min(7vw,60px);overflow:hidden}
+.dp-banner-txt{flex:1 1 auto;min-width:0;padding:min(8vw,62px) 0}
+.dp-banner-txt h3{font-size:clamp(19px,5.2vw,42px);font-weight:760;letter-spacing:-0.045em;color:#222;line-height:1.3;word-break:keep-all}
+.dp-banner-txt h3 small{display:block;font-size:.72em;font-weight:500;letter-spacing:-0.03em;margin-bottom:.15em}
+.dp-banner .dp-btn{margin-top:1.05em;font-size:clamp(12.5px,3.2vw,20px);padding:.62em 1.05em;border-radius:2px;white-space:nowrap}
+.dp-stretch::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;z-index:1}  /* 배너 전체(사진 포함)를 버튼 링크의 클릭 영역으로 */
+.dp-banner-img{flex:0 0 41%;width:41%;min-width:0;max-width:355px;height:auto;align-self:center;margin:min(4vw,30px) min(4vw,30px) min(4vw,30px) 0}
+.dp-contact{text-align:center;font-size:13px;color:#4D5A3A;padding:0 20px 34px}
+.dp-contact a{color:inherit;font-weight:700;border-bottom:1px solid currentColor}
+
+@media (min-width:900px){
+  .dp-sec{padding:104px 24px}
+  .dp-point{padding:96px 0 92px}
+  .dp-p1{padding-top:0}
+  .dp-p1 .dp-shot{border-radius:32px}
+  .dp-verify li{padding:26px 120px 26px 44px}
+  .dp-seal{right:34px;width:74px;height:74px;font-size:14px}
+  .dp-steps{padding:56px 80px 52px}
+  .dp-step{gap:44px;padding-bottom:44px}
+  .dp-step-ico{flex-basis:108px;width:108px;height:108px}
+  .dp-step-ico svg{width:58px;height:58px}
+  .dp-step:not(:last-child)::before{left:53px;top:108px}
+  .dp-faq-q{padding:20px 26px 20px 30px}
+  .dp-faq-a{padding:24px 30px 28px}
+}
+/* 모바일: 사진 없이 글 바로 아래에 서류 8칸 (글과 서류 사이가 비어 보이지 않게) */
+@media (max-width:600px){
+  .dp-p1{padding-top:72px}
+  .dp-p1 .dp-shot{overflow:visible;background:none}
+  .dp-p1 .dp-shot::before{display:none}
+  .dp-p1 .dp-shot>img{display:none}
+  .dp-p1 .dp-shot-txt{position:static;padding:0 22px}
+  .dp-p1 .dp-certs{margin-top:28px}
+}
+/* 모바일: 맘스홀릭 배너는 글자·버튼을 키우고 아기 사진은 양옆 아래에 작게 */
+@media (max-width:600px){
+  .dp-moms-in{padding:30px 0 28px}
+  .dp-moms-cap{font-size:13px}
+  .dp-moms-logo{width:min(50vw,236px);margin-top:0}
+  .dp-moms-btn{margin-top:14px;font-size:14px;min-height:42px;padding:0 20px 0 22px}
+  .dp-moms-baby.l{left:.5%;bottom:5%;width:21.5%}
+  .dp-moms-baby.r{right:1.5%;width:17.5%}
+}
+@media (max-width:359px){
+  .dp-step{gap:13px}
+  .dp-step-ico{flex-basis:60px;width:60px;height:60px}
+  .dp-step:not(:last-child)::before{left:29px;top:60px}
+}
+</style>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   홈페이지 개편 test 전용 스타일 (2026-12-09)
+   기존 index.html 스타일(위 style 블록)은 그대로 두고, 새로 생긴 구간만 여기에 추가
+   ═══════════════════════════════════════════════════════════════ */
+.t-sec{padding:72px 20px;background:var(--bg);scroll-margin-top:46px}
+.t-in{max-width:640px;margin:0 auto}
+.t-head{text-align:center;max-width:560px;margin:0 auto}
+.t-head .section-label{color:#5E7F4A;opacity:1}
+.t-head h2{font-size:clamp(26px,6vw,40px);font-weight:760;letter-spacing:-0.04em;line-height:1.2;color:var(--text);word-break:keep-all}
+.t-head .lead{margin-top:12px;font-size:15px;color:var(--soft);line-height:1.6;word-break:keep-all}
+.t-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;padding:14px 18px;border-radius:var(--radius-sm);border:1px solid transparent;font-size:15px;font-weight:700;font-family:inherit;letter-spacing:-0.02em;text-align:center;cursor:pointer;transition:transform .15s,opacity .15s;-webkit-tap-highlight-color:transparent}
+.t-btn:active{transform:scale(.98)}
+.t-btn-green{background:#5E7F4A;color:#fff}
+.t-btn-line{background:#fff;color:var(--text);border-color:#E0DDD6}
+.t-btn-ghost{background:rgba(255,255,255,0.06);color:#fff;border-color:rgba(255,255,255,0.28)}
+
+/* ── 상단 바: 무료 샘플 버튼 · 테스트 표시 ── */
+.top-right{display:flex;align-items:center;gap:8px}
+.top-sample{padding:6px 13px;border-radius:var(--radius-pill);background:rgba(255,255,255,0.95);color:#1d1d1f;font-size:12px;font-weight:700;white-space:nowrap}
+.test-chip{font-size:10px;font-weight:700;letter-spacing:0;background:#D32F2F;color:#fff;padding:2px 7px;border-radius:4px}
+
+/* ── 히어로 버튼 ── */
+.hero .btns a{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+@media (max-width:600px){
+  .hero .content{padding-bottom:58px}
+  .hero .btns{flex-direction:column;align-items:stretch;max-width:340px}
+  .hero .desc{margin-bottom:26px}
+}
+
+/* ── 숫자 띠 (히어로 바로 아래) ── */
+#statSection{background:var(--bg);padding:0 16px}
+.stat-strip{position:relative;z-index:2;max-width:1080px;margin:-24px auto 0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid #EDE9E0;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.stat-strip>div{padding:17px 4px 15px;text-align:center;position:relative}
+.stat-strip>div+div::before{content:'';position:absolute;left:0;top:24%;bottom:24%;width:1px;background:#EDE9E0}
+.stat-num{font-size:clamp(19px,5vw,36px);font-weight:800;letter-spacing:-0.03em;color:var(--text);line-height:1;white-space:nowrap}
+.stat-num small{font-size:.55em;font-weight:700;margin-left:1px;color:#5E7F4A}
+.stat-lbl{margin-top:6px;font-size:clamp(10.5px,2.7vw,13px);color:var(--soft);font-weight:500;word-break:keep-all;line-height:1.3}
+
+/* ── 지금 우리 집의 순간 ── */
+#momentsSection{padding:52px 20px 60px}
+.mo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.mo-card{display:flex;flex-direction:column;background:#fff;border:1px solid #EDE9E0;border-radius:var(--radius-sm);overflow:hidden;text-align:left;padding:0;font-family:inherit;color:inherit;box-shadow:var(--shadow-sm);transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.mo-card:active{transform:scale(.98)}
+.mo-card.on{border-color:#5E7F4A;box-shadow:0 0 0 1.5px #5E7F4A}
+.mo-card img{width:100%;aspect-ratio:3/2;object-fit:cover;pointer-events:none}
+.mo-body{display:block;padding:12px 13px 14px}
+.mo-k{display:block;font-size:11.5px;font-weight:700;color:#5E7F4A}
+.mo-q{display:block;margin-top:4px;font-size:15.5px;font-weight:750;letter-spacing:-0.03em;line-height:1.35;color:var(--text);word-break:keep-all}
+.mo-go{display:block;margin-top:8px;font-size:12px;color:var(--muted);font-weight:600}
+@media (min-width:760px){#momentsSection .t-in{max-width:980px}.mo-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ── 우리 집과 닮은 집 (cases.json 연동) ── */
+#casesSection{padding:64px 20px 68px;background:#F4F2EC}
+.cz-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 20px;margin:22px -20px 0;-webkit-overflow-scrolling:touch}
+.cz-chips::-webkit-scrollbar{display:none}
+.cz-chip{flex:0 0 auto;padding:9px 15px;border-radius:100px;border:1px solid #E0DDD6;background:#fff;color:var(--soft);font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.cz-chip.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
+.cz-sep{flex:0 0 1px;background:#D9D5CC;margin:7px 4px}
+.cz-hint{margin-top:14px;font-size:13px;color:#5E7F4A;font-weight:600;text-align:center;word-break:keep-all}
+.cz-hint:empty{display:none}
+.cz-card{background:#fff;border:1px solid #EDE9E0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);margin-top:16px;scroll-margin-top:60px}
+.cz-photos{position:relative}
+.cz-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.cz-track::-webkit-scrollbar{display:none}
+.cz-track>div{flex:0 0 100%;scroll-snap-align:center;position:relative;aspect-ratio:4/3;background:#EFEDE8}
+.cz-track img{width:100%;height:100%;object-fit:cover}
+.cz-badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:50px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cz-count{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:100px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.cz-body{padding:18px 18px 20px}
+.cz-title{font-size:18px;font-weight:760;letter-spacing:-0.03em;color:var(--text);word-break:keep-all;line-height:1.35}
+.cz-date{font-size:12.5px;color:var(--muted);margin-top:3px}
+.cz-specs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #EDE9E0;border-radius:12px;margin-top:14px;overflow:hidden}
+.cz-specs>div{padding:10px 12px}
+.cz-specs>div:nth-child(2){border-left:1px solid #EDE9E0}
+.cz-specs>div.wide{grid-column:1/-1;border-top:1px solid #EDE9E0}
+.cz-specs small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.cz-specs b{display:block;margin-top:2px;font-size:14px;font-weight:700;letter-spacing:-0.02em;word-break:keep-all;color:var(--text)}
+.cz-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cz-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #EDE9E0;border-radius:var(--radius-sm);padding:8px;text-align:left;font-family:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cz-row img{flex:0 0 96px;width:96px;height:72px;object-fit:cover;border-radius:10px}
+.cz-row b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-0.03em;color:var(--text);word-break:keep-all}
+.cz-row span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;word-break:keep-all}
+.cz-empty{background:#fff;border:1px dashed #D9D5CC;border-radius:var(--radius);padding:34px 20px;text-align:center;font-size:14px;color:var(--soft);margin-top:16px;line-height:1.7}
+.cz-empty button{margin-top:10px;padding:9px 16px;border-radius:100px;border:1px solid #E0DDD6;background:#fff;font-family:inherit;font-size:13px;font-weight:600;color:var(--text);cursor:pointer}
+.cz-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+
+/* ── 결제 금액 3단계 (가격 공개 구간 · 견적 결과 카드 공용) ── */
+#pricingSection{background:linear-gradient(135deg,#1a1a1a 0%,#0a0a0a 100%);padding:56px 20px 48px;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);scroll-margin-top:46px}
+.p3{display:flex;flex-direction:column;gap:10px}
+.p3-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:15px 16px}
+.p3-lab{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.9)}
+.p3-lab .per{margin-left:auto;font-size:13px;font-weight:700;color:#CBE6A1;white-space:nowrap}
+.p3-n{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.p3-amt{font-size:clamp(27px,8vw,34px);font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.2;margin-top:4px;text-align:right;white-space:nowrap}
+.p3-sub{font-size:12px;color:#a8a8a8;line-height:1.6;margin-top:3px;word-break:keep-all;text-align:right}
+.p3-rows{margin-top:6px}
+.p3-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font-size:13.5px;color:#e6e6e6}
+.p3-row>span:last-child{white-space:nowrap;font-weight:600}
+.p3-row .d{display:block;font-size:11.5px;color:#9a9a9a;font-weight:400;margin-top:1px}
+.p3-box.final{border-color:rgba(203,230,161,.6);background:rgba(203,230,161,.08)}
+.p3-box.final .p3-n{background:#CBE6A1;color:#1c1c1e}
+.p3-box.final .p3-amt{color:#CBE6A1;font-size:clamp(32px,10vw,42px);font-weight:900}
+.p3-box.final .p3-sub{color:#c4c4c4}
+/* 혜택 켜고 끄기 (견적 결과 카드에서만) */
+.p3-check{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p3-check input{position:absolute;opacity:0;width:0;height:0}
+.p3-check i{flex:0 0 20px;width:20px;height:20px;border:1.5px solid #777;border-radius:6px;display:flex;align-items:center;justify-content:center;font-style:normal;transition:all .15s}
+.p3-check input:checked+i{background:#CBE6A1;border-color:#CBE6A1}
+.p3-check input:checked+i::after{content:'✓';color:#1c1c1e;font-size:13px;font-weight:700}
+.p3-check input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+.p3-check .nm{flex:1;min-width:0;font-size:13.5px;color:#fff;word-break:keep-all}
+.p3-check .nm small{display:block;font-size:11.5px;color:#9a9a9a;margin-top:1px}
+.p3-check .am{font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap}
+.p3-check.off .nm,.p3-check.off .am{color:#8a8a8a}
+
+/* ── 단계형 맞춤 견적 (DOLBOM Quote Guide 양식 · 순서: 집 정보 → 시공 범위 → 제품) ── */
+#calcSection{padding:64px 16px 72px;background:var(--bg);scroll-margin-top:46px}
+#dolbom-quote-guide{
+  --dq-bg:#f8f8f4;--dq-panel:#ffffff;--dq-ink:#292d25;--dq-muted:#73786d;--dq-line:#dfe3d8;
+  --dq-green:#627b49;--dq-on-green:#ffffff;--dq-soft:#f0f4e9;--dq-pending:#f0f1ed;
+  --dq-shadow:rgba(96,120,71,.16);--dq-error:#a8423a;
+  color:var(--dq-ink);font-size:15px;line-height:1.5;width:100%;max-width:560px;margin:0 auto
+}
+#dolbom-quote-guide *{box-sizing:border-box}
+#dolbom-quote-guide [hidden]{display:none!important}
+#dolbom-quote-guide h2,#dolbom-quote-guide h3,#dolbom-quote-guide p{margin:0}
+#dolbom-quote-guide button,#dolbom-quote-guide input{font:inherit}
+#dolbom-quote-guide button{-webkit-tap-highlight-color:transparent;cursor:pointer}
+#dolbom-quote-guide button:disabled{cursor:default}
+#dolbom-quote-guide .dq-top{margin-bottom:22px}
+#dolbom-quote-guide .dq-eyebrow{font-size:11px;letter-spacing:.16em;color:var(--dq-green);font-weight:700;margin-bottom:6px}
+#dolbom-quote-guide h2{font-size:27px;font-weight:750;letter-spacing:-.055em;line-height:1.3}
+#dolbom-quote-guide .dq-subtitle{margin-top:7px;color:var(--dq-muted);font-size:13px}
+#dolbom-quote-guide .dq-progress{display:flex;align-items:center;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+#dolbom-quote-guide .dq-progress li{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--dq-muted);white-space:nowrap}
+#dolbom-quote-guide .dq-progress li:not(:last-child){flex:1}
+#dolbom-quote-guide .dq-progress li:not(:last-child)::after{content:"";height:1px;background:var(--dq-line);flex:1;margin-left:5px;min-width:8px}
+#dolbom-quote-guide .dq-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--dq-line);color:var(--dq-muted);flex:none}
+#dolbom-quote-guide .dq-progress .dq-current{color:var(--dq-green)}
+#dolbom-quote-guide .dq-current .dq-dot{background:var(--dq-green);color:var(--dq-on-green)}
+#dolbom-quote-guide .dq-progress .dq-finished{color:var(--dq-green)}
+#dolbom-quote-guide .dq-finished .dq-dot{background:var(--dq-soft);color:var(--dq-green)}
+#dolbom-quote-guide .dq-steps{display:grid;gap:12px}
+#dolbom-quote-guide .dq-step{border:1px solid var(--dq-line);background:var(--dq-panel);border-radius:16px;padding:18px;scroll-margin-top:62px}
+#dolbom-quote-guide .dq-step[data-state="active"]{border-color:var(--dq-green);box-shadow:0 0 0 1px var(--dq-green)}
+#dolbom-quote-guide .dq-step.dq-attention{animation:dq-attention 1.8s ease-in-out 2}
+#dolbom-quote-guide .dq-step[data-state="waiting"]{background:var(--dq-pending);border-color:transparent}
+#dolbom-quote-guide .dq-step[data-state="waiting"] h3{color:var(--dq-muted)}
+#dolbom-quote-guide .dq-step-header{display:flex;align-items:center;gap:10px}
+#dolbom-quote-guide .dq-step-number{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:var(--dq-soft);color:var(--dq-green);font-size:13px;font-weight:700;flex:none}
+#dolbom-quote-guide .dq-step[data-state="active"] .dq-step-number{background:var(--dq-green);color:var(--dq-on-green)}
+#dolbom-quote-guide .dq-step[data-state="waiting"] .dq-step-number{background:var(--dq-line);color:var(--dq-muted)}
+#dolbom-quote-guide h3{font-size:16px;font-weight:700;letter-spacing:-.035em}
+#dolbom-quote-guide .dq-head-text{flex:1;min-width:0}
+#dolbom-quote-guide .dq-state-tag{font-size:11px;color:var(--dq-green);background:var(--dq-soft);padding:4px 8px;border-radius:20px;white-space:nowrap}
+#dolbom-quote-guide .dq-step[data-state="waiting"] .dq-state-tag{color:var(--dq-muted);background:transparent;padding-right:0}
+#dolbom-quote-guide .dq-edit{font-size:12px;background:transparent;border:0;color:var(--dq-green);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+#dolbom-quote-guide .dq-summary{font-size:13px;color:var(--dq-green);margin:2px 0 0 39px;overflow-wrap:anywhere;font-weight:600}
+#dolbom-quote-guide .dq-wait-copy{color:var(--dq-muted);font-size:12px;margin:7px 0 0 39px}
+#dolbom-quote-guide .dq-body{margin-top:17px}
+#dolbom-quote-guide .dq-hint{color:var(--dq-muted);font-size:12px;margin-bottom:12px}
+#dolbom-quote-guide .dq-area-row{display:flex;gap:8px}
+#dolbom-quote-guide .dq-area-input{position:relative;flex:1;min-width:80px}
+#dolbom-quote-guide .dq-area-input input{width:100%;min-height:46px;padding:10px 33px 10px 12px;border:1px solid var(--dq-line);background:var(--dq-panel);color:var(--dq-ink);border-radius:9px;font-size:16px;outline:none}
+#dolbom-quote-guide .dq-area-input input:focus{border-color:var(--dq-green)}
+#dolbom-quote-guide .dq-area-input input::placeholder{color:var(--dq-muted);font-size:13px}
+#dolbom-quote-guide .dq-area-input span{position:absolute;right:13px;top:11px;color:var(--dq-muted);pointer-events:none}
+#dolbom-quote-guide .dq-chip{background:var(--dq-panel);color:var(--dq-ink);border:1px solid var(--dq-line);border-radius:9px;padding:10px 12px;min-height:46px;font-size:13px}
+#dolbom-quote-guide .dq-chip[aria-pressed="true"]{border-color:var(--dq-green);background:var(--dq-soft);color:var(--dq-green);font-weight:700}
+#dolbom-quote-guide .dq-label{display:block;color:var(--dq-ink);font-size:13px;font-weight:600;margin:16px 0 8px}
+#dolbom-quote-guide .dq-segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dolbom-quote-guide .dq-next{width:100%;border:0;border-radius:10px;background:var(--dq-green);color:var(--dq-on-green);padding:13px 16px;font-weight:600;margin-top:18px;min-height:48px}
+#dolbom-quote-guide .dq-next:disabled{background:var(--dq-line);color:var(--dq-muted);cursor:not-allowed}
+#dolbom-quote-guide .dq-validation{font-size:12px;color:var(--dq-error);margin-top:6px}
+#dolbom-quote-guide .dq-scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dolbom-quote-guide .dq-scope{text-align:center;background:var(--dq-panel);border:1px solid var(--dq-line);border-radius:11px;min-height:96px;color:var(--dq-ink);padding:12px 6px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#dolbom-quote-guide .dq-scope[aria-pressed="true"]{background:var(--dq-soft);border-color:var(--dq-green);box-shadow:inset 0 0 0 1px var(--dq-green);color:var(--dq-green)}
+#dolbom-quote-guide .dq-scope strong{font-size:13px;font-weight:600}
+#dolbom-quote-guide .dq-scope span{display:block;font-size:12px;margin-top:1px}
+#dolbom-quote-guide .dq-scope em{display:block;font-style:normal;font-size:11.5px;margin-top:6px;color:var(--dq-muted);font-weight:500}
+#dolbom-quote-guide .dq-scope[aria-pressed="true"] em{color:var(--dq-green);font-weight:700}
+#dolbom-quote-guide .dq-scope-note{font-size:11.5px;color:var(--dq-muted);margin-top:8px}
+#dolbom-quote-guide .dq-additional{margin-top:12px;border-top:1px solid var(--dq-line);padding-top:5px}
+#dolbom-quote-guide .dq-additional summary{color:var(--dq-muted);font-size:12px;padding:12px 0;min-height:44px;cursor:pointer}
+#dolbom-quote-guide .dq-room-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:3px 0 6px;font-size:13px}
+#dolbom-quote-guide .dq-room-count{display:flex;gap:14px;align-items:center}
+#dolbom-quote-guide .dq-room-count button{width:44px;height:44px;border:1px solid var(--dq-line);background:var(--dq-panel);color:var(--dq-ink);border-radius:8px}
+#dolbom-quote-guide .dq-room-count button:disabled{color:var(--dq-muted);background:var(--dq-pending)}
+#dolbom-quote-guide .dq-room-note{font-size:11.5px;color:var(--dq-muted)}
+/* 3단계 제품 목록 (quote-test.html 제품 5종 · 제품마다 우리 집 예상 금액 표시) */
+#dolbom-quote-guide .dq-products{display:grid;gap:10px;padding-top:2px}
+#dolbom-quote-guide .dq-product{position:relative;display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:13px 12px;background:var(--dq-panel);border:1px solid var(--dq-line);border-radius:11px;color:var(--dq-ink)}
+#dolbom-quote-guide .dq-product:not(:disabled):hover{border-color:var(--dq-green);background:var(--dq-soft)}
+#dolbom-quote-guide .dq-product[aria-pressed="true"]{border-color:var(--dq-green);box-shadow:inset 0 0 0 1px var(--dq-green);background:var(--dq-soft)}
+#dolbom-quote-guide .dq-pl-main{flex:1;min-width:0}
+#dolbom-quote-guide .dq-pl-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;font-weight:700;letter-spacing:-.04em}
+#dolbom-quote-guide .dq-pl-tag{font-size:11px;font-weight:600;color:var(--dq-green);background:var(--dq-soft);padding:2px 7px;border-radius:5px;letter-spacing:0;white-space:nowrap}
+#dolbom-quote-guide .dq-product[aria-pressed="true"] .dq-pl-tag{background:#fff}
+#dolbom-quote-guide .dq-pl-new{position:absolute;top:-8px;left:12px;font-size:10px;font-weight:700;color:#fff;background:#D32F2F;padding:1px 6px;border-radius:4px;letter-spacing:.3px;line-height:1.5}
+#dolbom-quote-guide .dq-pl-sub{display:block;font-size:12px;color:var(--dq-muted);margin-top:3px;letter-spacing:-.03em}
+#dolbom-quote-guide .dq-pl-price{flex:none;text-align:right}
+#dolbom-quote-guide .dq-pl-est{display:block;font-size:16px;font-weight:800;color:var(--dq-green);letter-spacing:-.03em;white-space:nowrap}
+#dolbom-quote-guide .dq-pl-per{display:block;font-size:11.5px;color:var(--dq-muted);margin-top:2px;white-space:nowrap}
+#dolbom-quote-guide .dq-prod-note{font-size:11.5px;color:var(--dq-muted);margin-top:10px;line-height:1.55}
+#dolbom-quote-guide .dq-footer{text-align:center;color:var(--dq-muted);font-size:12px;margin-top:12px}
+#dolbom-quote-guide .dq-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;white-space:nowrap}
+@keyframes dq-attention{0%,100%{box-shadow:0 0 0 1px var(--dq-green)}50%{box-shadow:0 0 0 5px var(--dq-shadow)}}
+@media (prefers-reduced-motion:reduce){#dolbom-quote-guide .dq-step.dq-attention{animation:none}}
+/* 견적 결과 카드 (기존 맞춤 견적 결과 카드와 같은 색: 어두운 바탕 + 연두) */
+#dolbom-quote-guide .dq-result{margin-top:14px;background:#1c1c1e;border-radius:20px;padding:20px 16px 16px;color:#fff;scroll-margin-top:60px}
+#dolbom-quote-guide .dq-r-head{display:flex;align-items:flex-start;gap:8px}
+#dolbom-quote-guide .dq-r-head svg{width:22px;height:22px;flex:none;margin-top:2px}
+#dolbom-quote-guide .dq-r-preset{flex:1;min-width:0;font-size:16.5px;font-weight:700;line-height:1.4;word-break:keep-all}
+#dolbom-quote-guide .dq-r-preset small{display:block;font-size:12.5px;font-weight:500;color:#c4c4c4;margin-top:1px}
+#dolbom-quote-guide .dq-r-qty{background:#CBE6A1;color:#1c1c1e;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;margin-top:2px}
+#dolbom-quote-guide .dq-tiles{display:flex;gap:8px;margin-top:12px}
+#dolbom-quote-guide .dq-tile{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:#fff;text-align:left}
+#dolbom-quote-guide .dq-tile .t{font-size:12px;color:#c4c4c4;font-weight:500;white-space:nowrap}
+#dolbom-quote-guide .dq-tile .q{font-size:15px;font-weight:700;white-space:nowrap}
+#dolbom-quote-guide .dq-tile .p{font-size:13px;font-weight:600;color:#e6e6e6;white-space:nowrap;letter-spacing:-.2px}
+#dolbom-quote-guide .dq-tile[aria-pressed="true"]{border-color:#CBE6A1;background:rgba(203,230,161,.13)}
+#dolbom-quote-guide .dq-tile[aria-pressed="true"] .t{color:#CBE6A1;font-weight:700}
+#dolbom-quote-guide .dq-tile[aria-pressed="true"] .p{color:#CBE6A1}
+#dolbom-quote-guide .dq-result .p3{margin-top:10px;gap:8px}
+#dolbom-quote-guide .dq-result .p3-box{padding:13px 14px}
+#dolbom-quote-guide .dq-r-note{font-size:12px;color:#a8a8a8;line-height:1.55;margin:10px 2px 0;word-break:keep-all}
+#dolbom-quote-guide .dq-r-btns{display:flex;gap:8px;margin-top:12px}
+#dolbom-quote-guide .dq-r-save{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:12px 6px;border-radius:12px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:15px;font-weight:700}
+#dolbom-quote-guide .dq-r-save svg{width:19px;height:19px}
+#dolbom-quote-guide .dq-r-sample{flex:1.15;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:#2E7D32;color:#fff;font-size:15.5px;font-weight:700}
+#dolbom-quote-guide .dq-r-kakao{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border:0;border-radius:12px;background:#FEE500;color:#3C1E1E;font-size:14.5px;font-weight:700}
+@media (max-width:520px){
+  #dolbom-quote-guide h2{font-size:24px}
+  #dolbom-quote-guide .dq-step{padding:14px 12px}
+  #dolbom-quote-guide .dq-area-row{display:grid;grid-template-columns:repeat(3,1fr)}
+  #dolbom-quote-guide .dq-area-input{grid-column:1/-1}
+  #dolbom-quote-guide .dq-progress{gap:5px}
+  #dolbom-quote-guide .dq-progress li{gap:5px;font-size:11px}
+  #dolbom-quote-guide .dq-state-tag{padding:3px 6px}
+  #dolbom-quote-guide .dq-step-header{gap:8px}
+  #dolbom-quote-guide h3{font-size:15px}
+  #dolbom-quote-guide .dq-scopes{gap:6px}
+  #dolbom-quote-guide .dq-scope{padding:10px 4px}
+  #dolbom-quote-guide .dq-scope strong{font-size:12.5px}
+}
+@media (max-width:390px){
+  #dolbom-quote-guide .dq-step[data-state="waiting"] .dq-state-tag{display:none}
+  #dolbom-quote-guide .dq-pl-name{font-size:14px}
+  #dolbom-quote-guide .dq-pl-est{font-size:15px}
+}
+
+/* ── 견적서 이미지 저장 창 (견적 모달 표준: 모바일=길게 눌러 저장 안내+카톡 / PC=다운로드+카톡) ── */
+.qm{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;background:rgba(0,0,0,.85);overflow-y:auto}
+.qm.open{display:flex}
+.qm-card{position:relative;width:100%;max-width:460px;background:#fff;border-radius:20px;padding:20px 18px 18px;text-align:center}
+.qm-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:16px;color:#444;cursor:pointer}
+.qm-load{padding:70px 0;font-size:14px;color:#666}
+.qm-load::before{content:'';display:block;width:44px;height:44px;margin:0 auto 14px;border:4px solid #E8F5E9;border-top-color:#2E7D32;border-radius:50%;animation:qmSpin .8s linear infinite}
+@keyframes qmSpin{to{transform:rotate(360deg)}}
+.qm-img{display:none;width:100%;height:auto;border-radius:12px;border:1px solid #EDE9E0;margin-top:26px}
+.qm-hint{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#FFF8E1;border:1.5px solid #FFB300;font-size:13.5px;font-weight:700;color:#6D4C00;animation:hoPulseHint 1.6s ease-in-out infinite;cursor:pointer}
+.qm-dl{display:none;width:100%;margin-top:12px;min-height:50px;border:0;border-radius:12px;background:#2E7D32;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.qm-kakao{width:100%;margin-top:8px;min-height:50px;border:0;border-radius:12px;background:#FEE500;color:#3C1E1E;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.qm-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);background:rgba(30,30,30,.95);color:#fff;padding:16px 26px;border-radius:14px;font-size:14.5px;font-weight:500;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88vw;text-align:center;word-break:keep-all}
+.qm-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* 저장용 견적서 한 장 (화면 밖에서 그린 뒤 이미지로 변환) */
+.qs{position:fixed;left:-9999px;top:0;width:400px;background:#fff;color:#222;padding:26px 24px 22px;font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-0.01em}
+.qs-brand{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #222;padding-bottom:10px}
+.qs-brand b{font-size:17px;font-weight:800;letter-spacing:.14em}
+.qs-brand span{font-size:11.5px;color:#777}
+.qs h4{font-size:20px;font-weight:800;letter-spacing:-0.04em;margin-top:16px}
+.qs-cond{margin-top:6px;font-size:13.5px;color:#444;line-height:1.6}
+.qs-cols{display:flex;gap:8px;margin-top:14px}
+.qs-col{flex:1;border:1px solid #DDD;border-radius:12px;padding:12px}
+.qs-col.on{border-color:#5E7F4A;background:#F4F8EE}
+.qs-col .t{font-size:12px;font-weight:700;color:#5E7F4A}
+.qs-col .q{font-size:15px;font-weight:800;margin-top:2px}
+.qs-col dl{margin-top:8px}
+.qs-col dt{font-size:11px;color:#777;margin-top:6px}
+.qs-col dd{font-size:15px;font-weight:800;letter-spacing:-0.03em}
+.qs-col dd.f{font-size:18px;color:#2E5E1F}
+.qs-sec{margin-top:16px;font-size:12px;font-weight:800;color:#5E7F4A}
+.qs-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;color:#333}
+.qs-row.sum{border-top:1px solid #DDD;margin-top:5px;padding-top:8px;font-weight:800;color:#111}
+.qs-note{margin-top:14px;font-size:11.5px;color:#777;line-height:1.65}
+.qs-foot{margin-top:14px;padding-top:10px;border-top:1px solid #DDD;font-size:11.5px;color:#555;text-align:center;line-height:1.6}
+
+/* ── 시공 마감 사진 (선택 이유 구간) ── */
+.why-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;max-width:640px;margin-left:auto;margin-right:auto}
+.why-shot{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:#EFEDE8;aspect-ratio:4/5}
+.why-shot img{width:100%;height:100%;object-fit:cover}
+.why-shot span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:50px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#whySection{scroll-margin-top:46px}
+
+/* ── 검사 결과 숫자 4칸 (안전 인증 구간) ── */
+.tr-block{margin-top:52px}
+.tr-block .spec-grid{margin-top:22px;text-align:left}
+.tr-block .spec-card .value small{font-size:.5em;font-weight:700;margin-left:2px}
+@media (min-width:760px){.tr-block .spec-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body class="mode-baby">
+
+<!-- ═══════════════════════════════════════
+     상단 바 (기존 디자인 그대로 · 무료 샘플 버튼 추가)
+═══════════════════════════════════════ -->
+<header class="top-bar" id="topBar">
+  <div class="top-left">
+    <a href="#" class="logo-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">DOLBOMMAT <span class="test-chip">테스트</span></a>
+  </div>
+  <div class="top-right">
+    <a class="top-sample" href="https://my.dolbommat.com/sample.html">무료 샘플</a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="메뉴 열기" id="menuBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<aside class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-header">
+    <span class="menu-title">Menu</span>
+    <button class="close-btn" onclick="toggleMenu()" aria-label="메뉴 닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+  </div>
+  <nav class="menu-list">
+    <a href="#casesSection" onclick="closeMenu()">시공 사례</a>
+    <a href="#pricingSection" onclick="closeMenu()">가격 공개</a>
+    <a href="#calcSection" onclick="closeMenu()">맞춤견적</a>
+    <a href="#whySection" onclick="closeMenu()">시공·A/S</a>
+    <a href="#point01" onclick="closeMenu()">안전 인증</a>
+    <a href="#faqSection" onclick="closeMenu()">자주 묻는 질문</a>
+
+    <div class="menu-divider"></div>
+    <div class="menu-section-label">상세 페이지</div>
+
+    <a href="baby-mat.html">유아매트</a>
+    <a href="cases.html">시공 사례 전체 보기</a>
+    <a href="event.html">이벤트·할인</a>
+    <a href="https://my.dolbommat.com/sample.html">무료 샘플 신청</a>
+  </nav>
+  <div class="menu-footer">
+    <a href="http://pf.kakao.com/_UMyBK/chat" target="_blank" class="kakao-cta">💬 카카오톡 상담하기</a>
+    <a href="tel:0507-1345-4146" class="phone-link">0507-1345-4146</a>
+  </div>
+</aside>
+
+<div id="page-wrap" style="overflow-x:clip;max-width:100vw">
+
+<!-- ═══════════════════════════════════════
+     ① 히어로 · 아이의 첫 1미터 (영상·디자인은 기존 그대로, 문구와 버튼만 변경)
+═══════════════════════════════════════ -->
+<section class="hero">
+  <video class="hero-bg" poster="img/hero-timelapse-v2-poster.jpg" id="heroImg" muted loop playsinline autoplay preload="metadata">
+    <source src="img/hero-timelapse-v2.webm" type="video/webm">
+    <source src="img/hero-timelapse-v2.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="content">
+    <p class="sub hero-anim hero-d2">잡고 서기 시작했다면, 바닥도 준비할 때</p>
+    <h1 class="hero-anim hero-d3">아이의 첫 1미터부터,<br>돌봄매트.</h1>
+    <p class="desc hero-anim hero-d4">100cm × 100cm 대형 매트를<br>본사 시공팀이 문틀까지 맞춰 시공합니다.</p>
+    <div class="btns hero-anim hero-d5">
+      <a class="btn-white" href="#calcSection">우리 집 범위와 비용 확인하기</a>
+      <a class="btn-glass" href="https://my.dolbommat.com/sample.html">무료 샘플 먼저 받아보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 숫자 띠 (기존 '선택 이유' 구간의 숫자 4개를 히어로 바로 아래로) -->
+<section id="statSection" aria-label="돌봄매트 실적">
+  <div class="stat-strip">
+    <div><div class="stat-num"><span class="why-count" data-to="7600">7,600</span><small>+</small></div><div class="stat-lbl">누적 시공 가구</div></div>
+    <div><div class="stat-num"><span class="why-count" data-to="90">90</span><small>+</small></div><div class="stat-lbl">국공립 어린이집</div></div>
+    <div><div class="stat-num"><span class="why-count" data-to="100">100</span><small>만 장</small></div><div class="stat-lbl">누적 매트 판매</div></div>
+    <div><div class="stat-num"><span class="why-count" data-to="2">2</span><small>년</small></div><div class="stat-lbl">기포·박리 무상AS</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ① 지금 우리 집의 순간 (새 구간) · 카드를 누르면 아래 사례가 그 조건으로 바뀜
+═══════════════════════════════════════ -->
+<section id="momentsSection" class="t-sec">
+  <div class="t-in">
+    <div class="t-head fade-up">
+      <div class="section-label">Moments</div>
+      <h2>지금 우리 집은<br>어떤 순간인가요?</h2>
+      <p class="lead">순간을 고르면 비슷한 집의 시공 사례를 보여드려요.</p>
+    </div>
+    <div class="mo-grid fade-up">
+      <button type="button" class="mo-card" data-moment="stand">
+        <img src="img/baby-walk.jpg" alt="" loading="lazy" width="800" height="533">
+        <span class="mo-body"><span class="mo-k">첫걸음 준비</span><span class="mo-q">잡고 서기<br>시작했어요</span><span class="mo-go">사례 보기 ›</span></span>
+      </button>
+      <button type="button" class="mo-card" data-moment="roam">
+        <img src="cases-img/w800/1R0u_kyzRwzzdf0hb9mQjfAlyYanV3utD.jpg" alt="" loading="lazy" width="800" height="450">
+        <span class="mo-body"><span class="mo-k">생활 공간 확장</span><span class="mo-q">거실 밖까지<br>돌아다녀요</span><span class="mo-go">사례 보기 ›</span></span>
+      </button>
+      <button type="button" class="mo-card" data-moment="move">
+        <img src="cases-img/w800/1GOTufCOHImdP-KJjeaVg2RBn_kuW49Cl.jpg" alt="" loading="lazy" width="800" height="600">
+        <span class="mo-body"><span class="mo-k">입주 · 이사</span><span class="mo-q">새집 입주를<br>앞두고 있어요</span><span class="mo-go">사례 보기 ›</span></span>
+      </button>
+      <button type="button" class="mo-card" data-moment="mood">
+        <img src="cases-img/w800/14rRL4ScJv4IaEcg5tC0U-gpUbsLXPNiC.jpg" alt="" loading="lazy" width="800" height="600">
+        <span class="mo-body"><span class="mo-k">인테리어</span><span class="mo-q">우리 집 분위기와<br>어울릴지 궁금해요</span><span class="mo-go">사례 보기 ›</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ② 우리 집과 닮은 집 (새 구간) · cases.json(시공사례 발행 데이터)을 그대로 읽어 평형·공간·색상으로 거름
+     사용 수량·결제 금액은 데이터에 없어서 표시하지 않음
+═══════════════════════════════════════ -->
+<section id="casesSection" class="t-sec">
+  <div class="t-in">
+    <div class="t-head fade-up">
+      <div class="section-label">Real Cases</div>
+      <h2>우리 집과 닮은 집은<br>이렇게 시공했어요</h2>
+      <p class="lead">평형과 공간이 비슷한 집의 실제 시공을 확인해 보세요.</p>
+    </div>
+    <div class="cz-chips" id="czChips" role="group" aria-label="시공 사례 조건"></div>
+    <p class="cz-hint" id="czHint" aria-live="polite"></p>
+    <div id="czFeatured"></div>
+    <div class="cz-list" id="czList"></div>
+    <div class="cz-actions">
+      <a class="t-btn t-btn-line" id="czMore" href="cases.html">시공 사례 더 보기</a>
+      <a class="t-btn t-btn-green" href="#calcSection">우리 집 범위와 비용 확인하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ③ 결제 금액 3단계 (기존 '가격 공개' 구간 자리 · 어두운 바탕 그대로)
+     금액은 아래 견적 계산식으로 그림: 34평 확장형 · 거실+복도+주방 · TPU 1000매트 22T 평균 장수
+═══════════════════════════════════════ -->
+<section id="pricingSection">
+  <div style="max-width:560px;margin:0 auto" class="fade-up">
+    <div style="text-align:center;margin-bottom:24px">
+      <p style="font-size:11.5px;font-weight:680;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Pricing</p>
+      <h3 style="font-size:clamp(22px,5.8vw,30px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;color:#fff;margin-bottom:12px">
+        결제하실 금액부터<br>
+        <span style="color:var(--accent)">보여드립니다.</span>
+      </h3>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.6">
+        <strong style="color:rgba(255,255,255,0.8);font-weight:600" id="pxBasis">34평 확장형 · 거실+복도+주방</strong><br>
+        <span id="pxProduct">TPU 1000매트 22T 40장 기준</span>
+      </p>
+    </div>
+
+    <div class="p3" id="pxTiers">
+      <div class="p3-box">
+        <div class="p3-lab"><span class="p3-n">1</span>시공 당일 결제 금액</div>
+        <div class="p3-amt" id="pxPay">3,130,000원</div>
+        <div class="p3-sub" id="pxPaySub">79,500원 × 40장 − 계약후기 쿠폰 5만원<br>부가세·시공비 포함</div>
+      </div>
+      <div class="p3-box">
+        <div class="p3-lab"><span class="p3-n">2</span>조건이 맞으면 더 받는 혜택</div>
+        <div class="p3-rows">
+          <div class="p3-row"><span>온누리상품권으로 결제 <span class="d">디지털온누리 앱에서 7% 할인 구매</span></span><span id="pxOnnuri">−222,600원</span></div>
+          <div class="p3-row"><span>5인 공동구매 <span class="d">5인 이상 함께 시공 시 3%</span></span><span id="pxGroup">−95,400원</span></div>
+          <div class="p3-row"><span>후기 이벤트 캐시백 <span class="d">시공 후 후기 작성 시 계좌로 입금</span></span><span id="pxReview">최대 −120,000원</span></div>
+        </div>
+      </div>
+      <div class="p3-box final">
+        <div class="p3-lab"><span class="p3-n">3</span>혜택 모두 적용 시<span class="per" id="pxPer">장당 67,300원</span></div>
+        <div class="p3-amt" id="pxFinal">2,692,000원</div>
+        <div class="p3-sub">실제 시공한 장수만큼만 결제됩니다.</div>
+      </div>
+    </div>
+
+    <a class="t-btn t-btn-ghost" href="#calcSection" style="margin-top:16px">우리 집 평수로 직접 계산하기 ↓</a>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6">* 평수·구조에 따라 장수가 달라집니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ③ 우리 집 맞춤 견적 (DOLBOM Quote Guide 양식)
+     순서: 1 집 정보(평수·확장) → 2 시공 범위 → 3 제품 선택(quote-test.html 제품 5종)
+     계산식·장수 표·혜택은 quote-test.html 과 같음 (iframe 없이 이 페이지 안에서 계산)
+═══════════════════════════════════════ -->
+<section id="calcSection">
+  <div id="dolbom-quote-guide">
+    <header class="dq-top">
+      <div class="dq-eyebrow">DOLBOM · SMART QUOTE</div>
+      <h2>우리 집 맞춤 견적.</h2>
+      <p class="dq-subtitle">세 가지만 선택하면, 우리 집 예상 견적을 확인할 수 있어요.</p>
+      <ol class="dq-progress" aria-label="견적 입력 진행 단계">
+        <li data-progress="1" class="dq-current" aria-current="step"><span class="dq-dot">1</span>집 정보</li>
+        <li data-progress="2"><span class="dq-dot">2</span>시공 범위</li>
+        <li data-progress="3"><span class="dq-dot">3</span>제품 선택</li>
+      </ol>
+    </header>
+
+    <div class="dq-steps">
+      <!-- 1단계: 평수 · 확장 여부 -->
+      <section class="dq-step dq-attention" data-step="1" data-state="active" aria-labelledby="dq-title-1">
+        <div class="dq-step-header">
+          <span class="dq-step-number" aria-hidden="true">1</span>
+          <div class="dq-head-text"><h3 id="dq-title-1">평수·확장 여부를 알려주세요</h3></div>
+          <span class="dq-state-tag">여기부터 시작</span>
+          <button type="button" class="dq-edit" data-edit="1" aria-label="평수와 확장 여부 수정" hidden>수정</button>
+        </div>
+        <p class="dq-summary" hidden></p>
+        <div class="dq-body">
+          <p class="dq-hint">평수를 직접 입력하거나 아래 숫자를 선택해주세요.</p>
+          <div class="dq-area-row">
+            <label class="dq-area-input">
+              <span class="dq-sr">우리 집 평수</span>
+              <input id="dq-area" type="text" inputmode="numeric" maxlength="3" placeholder="예: 34" autocomplete="off" aria-describedby="dq-area-error">
+              <span aria-hidden="true">평</span>
+            </label>
+            <button type="button" class="dq-chip" data-area="34" aria-pressed="false">34평</button>
+            <button type="button" class="dq-chip" data-area="30" aria-pressed="false">30평</button>
+            <button type="button" class="dq-chip" data-area="24" aria-pressed="false">24평</button>
+          </div>
+          <p id="dq-area-error" class="dq-validation" role="alert" hidden>평수를 숫자로 입력해주세요. (예: 34)</p>
+          <span class="dq-label" id="dq-expand-label">발코니 확장 여부</span>
+          <div class="dq-segment" role="group" aria-labelledby="dq-expand-label">
+            <button type="button" class="dq-chip" data-expand="확장형" aria-pressed="false">확장형</button>
+            <button type="button" class="dq-chip" data-expand="비확장형" aria-pressed="false">비확장형</button>
+          </div>
+          <button type="button" id="dq-next-area" class="dq-next" disabled>시공 범위 선택하기 →</button>
+        </div>
+      </section>
+
+      <!-- 2단계: 시공 범위 -->
+      <section class="dq-step" data-step="2" data-state="waiting" aria-labelledby="dq-title-2">
+        <div class="dq-step-header">
+          <span class="dq-step-number" aria-hidden="true">2</span>
+          <div class="dq-head-text"><h3 id="dq-title-2">어디까지 시공할까요?</h3></div>
+          <span class="dq-state-tag">선택 대기</span>
+          <button type="button" class="dq-edit" data-edit="2" aria-label="시공 범위 수정" hidden>수정</button>
+        </div>
+        <p class="dq-summary" hidden></p>
+        <p class="dq-wait-copy">집 정보를 입력하면 선택할 수 있어요.</p>
+        <div class="dq-body" hidden>
+          <p class="dq-hint">매트를 시공할 공간을 선택해주세요.</p>
+          <div class="dq-scopes" role="group" aria-labelledby="dq-title-2">
+            <button type="button" class="dq-scope" data-scope="0" aria-pressed="false" disabled><strong>거실 + 복도</strong><em data-scope-qty="0"></em></button>
+            <button type="button" class="dq-scope" data-scope="1" aria-pressed="false" disabled><strong>거실 + 복도</strong><span>+ 아일랜드</span><em data-scope-qty="1"></em></button>
+            <button type="button" class="dq-scope" data-scope="2" aria-pressed="false" disabled><strong>거실 + 복도</strong><span>+ 주방</span><em data-scope-qty="2"></em></button>
+          </div>
+          <p class="dq-scope-note">장수는 1m 매트 · 평균 기준 예상 수량이에요.</p>
+          <details class="dq-additional">
+            <summary>작은방도 추가할게요 <span>(선택)</span></summary>
+            <div class="dq-room-row"><span>추가할 작은방<br><span class="dq-room-note" id="dq-room-note"></span></span><div class="dq-room-count"><button type="button" id="dq-minus-room" aria-label="작은방 1개 줄이기" disabled>−</button><output id="dq-room-value" aria-live="polite">0개</output><button type="button" id="dq-plus-room" aria-label="작은방 1개 추가" disabled>+</button></div></div>
+          </details>
+          <button type="button" id="dq-next-scope" class="dq-next" disabled>제품 선택하기 →</button>
+        </div>
+      </section>
+
+      <!-- 3단계: 제품 선택 (목록은 스크립트가 그림) -->
+      <section class="dq-step" data-step="3" data-state="waiting" aria-labelledby="dq-title-3">
+        <div class="dq-step-header">
+          <span class="dq-step-number" aria-hidden="true">3</span>
+          <div class="dq-head-text"><h3 id="dq-title-3">제품을 선택해주세요</h3></div>
+          <span class="dq-state-tag">선택 대기</span>
+          <button type="button" class="dq-edit" data-edit="3" aria-label="제품 선택 수정" hidden>수정</button>
+        </div>
+        <p class="dq-summary" hidden></p>
+        <p class="dq-wait-copy">시공 범위를 고르면 제품별 우리 집 예상 금액이 나와요.</p>
+        <div class="dq-body" hidden>
+          <p class="dq-hint">제품마다 우리 집 예상 금액을 비교해 보세요. 누르면 견적이 나와요.</p>
+          <div class="dq-products" id="dq-products" role="group" aria-labelledby="dq-title-3"></div>
+          <p class="dq-prod-note">* 평균 장수 기준 · 혜택 모두 적용 시 예상 금액 (부가세·시공비 포함)</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="dq-footer" id="dq-footer">선택한 내용은 언제든 수정할 수 있어요.</p>
+
+    <!-- 견적 결과: 평균/넓은 편 → 결제 금액 3단계 → 저장·샘플·카톡 -->
+    <div class="dq-result" id="dq-result" hidden>
+      <div class="dq-r-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#CBE6A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+        <div class="dq-r-preset"><span id="dq-r-preset"></span><small id="dq-r-product"></small></div>
+        <span class="dq-r-qty" id="dq-r-qty"></span>
+      </div>
+      <div class="dq-tiles" id="dq-tiles" hidden>
+        <button type="button" class="dq-tile" id="dq-tile-avg" aria-pressed="true"><span class="t">평균</span><span class="q" id="dq-tile-avg-q"></span><span class="p" id="dq-tile-avg-p"></span></button>
+        <button type="button" class="dq-tile" id="dq-tile-wide" aria-pressed="false"><span class="t">거실이 넓은 편</span><span class="q" id="dq-tile-wide-q"></span><span class="p" id="dq-tile-wide-p"></span></button>
+      </div>
+      <div class="p3">
+        <div class="p3-box">
+          <div class="p3-lab"><span class="p3-n">1</span>시공 당일 결제 금액</div>
+          <div class="p3-amt" id="dq-pay"></div>
+          <div class="p3-sub" id="dq-pay-sub"></div>
+        </div>
+        <div class="p3-box">
+          <div class="p3-lab"><span class="p3-n">2</span>조건이 맞으면 더 받는 혜택</div>
+          <div class="p3-rows" id="dq-benefits"></div>
+        </div>
+        <div class="p3-box final">
+          <div class="p3-lab"><span class="p3-n">3</span><span id="dq-final-label">혜택 모두 적용 시</span><span class="per" id="dq-per"></span></div>
+          <div class="p3-amt" id="dq-final"></div>
+          <div class="p3-sub" id="dq-final-sub"></div>
+        </div>
+      </div>
+      <p class="dq-r-note">실제 시공한 장수만큼만 결제됩니다.</p>
+      <div class="dq-r-btns">
+        <button type="button" class="dq-r-save" id="dq-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>견적서 저장</button>
+        <a class="dq-r-sample" href="https://my.dolbommat.com/sample.html?from=estimate">무료 샘플 신청</a>
+      </div>
+      <button type="button" class="dq-r-kakao" id="dq-kakao">💬 이 견적으로 카톡 상담</button>
+    </div>
+    <div class="dq-sr" id="dq-announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ④ 시공 · A/S (기존 '선택 이유' 구간 · 숫자 4개는 히어로 아래로 이동, 마감 사진 2장 추가)
+═══════════════════════════════════════ -->
+<style>
+#whySection{background:var(--bg);padding:72px 20px 64px}
+.why-wrap{max-width:1080px;margin:0 auto}
+.why-head{text-align:center;max-width:560px;margin:0 auto}
+.why-head .section-label{color:#5E7F4A;opacity:1}
+.why-head h2{font-size:clamp(26px,6vw,40px);font-weight:760;letter-spacing:-0.04em;line-height:1.2;color:var(--text)}
+.why-head p{margin-top:12px;font-size:15px;color:var(--soft);line-height:1.6}
+.why-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;background:#fff;border:1px solid #EDE9E0;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.why-stat{padding:26px 10px;text-align:center;position:relative}
+.why-stat+.why-stat::before{content:'';position:absolute;left:0;top:24%;bottom:24%;width:1px;background:#EDE9E0}
+.why-num{font-size:clamp(26px,4.4vw,40px);font-weight:800;letter-spacing:-0.03em;color:var(--text);line-height:1}
+.why-num small{font-size:.5em;font-weight:700;margin-left:2px;color:#5E7F4A}
+.why-lbl{margin-top:8px;font-size:13px;color:var(--soft);font-weight:500;word-break:keep-all}
+.why-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.why-card{display:block;background:#fff;border:1px solid #EDE9E0;border-radius:var(--radius);padding:28px 22px 26px;text-decoration:none;color:inherit;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.why-ic{width:58px;height:58px;border-radius:50%;background:#F1ECDF;display:flex;align-items:center;justify-content:center}
+.why-ic svg{width:32px;height:32px;fill:none;stroke:#2a2a2a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ic svg .g{stroke:#7FA650;stroke-width:2}
+.why-card h3{margin-top:18px;font-size:19px;font-weight:760;letter-spacing:-0.03em;color:var(--text)}
+.why-tag{margin-top:4px;font-size:13px;font-weight:700;color:#5E7F4A}
+.why-card p{margin-top:10px;font-size:14px;line-height:1.65;color:var(--soft);word-break:keep-all}
+.why-card p.why-note{margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--soft)}
+.why-foot{display:none}
+@media (max-width:820px){
+  .why-cards{grid-template-columns:1fr 1fr}
+}
+/* 모바일: 숫자 박스는 유지, 이유는 동그라미 4×2 */
+@media (max-width:600px){
+  #whySection{padding:56px 16px 48px}
+  .why-stats{grid-template-columns:1fr 1fr;margin-top:28px}
+  .why-stat{padding:20px 8px}
+  .why-stat:nth-child(3)::before{display:none}
+  .why-stat:nth-child(n+3){border-top:1px solid #EDE9E0}
+  .why-cards{grid-template-columns:repeat(4,1fr);gap:22px 4px;margin-top:32px}
+  .why-card{background:none;border:none;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .why-card:hover{transform:none;box-shadow:none}
+  .why-ic{width:62px;height:62px}
+  .why-ic svg{width:34px;height:34px}
+  .why-card h3{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:-0.02em;word-break:keep-all;line-height:1.3}
+  .why-tag{margin-top:2px;font-size:11.5px;font-weight:600;word-break:keep-all;line-height:1.3}
+  .why-card p{display:none}
+  .why-foot{display:block;margin-top:20px;font-size:11.5px;line-height:1.6;color:var(--soft);text-align:center;word-break:keep-all}
+}
+@media (max-width:350px){.why-cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<section id="whySection">
+  <div class="why-wrap">
+    <div class="why-head fade-up">
+      <div class="section-label">Why Dolbom</div>
+      <h2>매트는 비슷해 보여도<br>결과는 시공이 만듭니다</h2>
+      <p>본사가 직접 시공하고, 시공한 만큼 책임집니다.</p>
+    </div>
+    <div class="why-shots fade-up">
+      <div class="why-shot"><img src="cases-img/w800/1AGn2gc59v_vNMsC9W1YXHbASKK6y9Hmu.jpg" alt="방문 앞 몰딩까지 맞춘 돌봄매트 시공 마감" loading="lazy" width="800" height="1422"><span>방문 앞 몰딩 마감</span></div>
+      <div class="why-shot"><img src="cases-img/w800/1CxuZOBxT4on40sVdp_nhiFNXa_iJnNmt.jpg" alt="문틀 아래까지 재단한 돌봄매트 시공 마감" loading="lazy" width="800" height="600"><span>문틀 아래 재단</span></div>
+    </div>
+
+    <div class="why-cards">
+      <div class="why-card fade-up delay-1">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path class="g" d="m18 29 4.5 4.5L31 25"/></svg></div>
+        <h3>본사 직영 시공</h3>
+        <div class="why-tag">대리점·외주 없음</div>
+        <p>본사 소속 숙련 시공팀이 직접 방문합니다. 상담한 회사가 끝까지 시공하고 책임집니다.</p>
+      </div>
+      <div class="why-card fade-up delay-2">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M14 6v32h26"/><path d="M14 38 8 44"/><path class="g" d="M20 33h14M20 28h8"/></svg></div>
+        <h3>꼼꼼한 마감</h3>
+        <div class="why-tag">문틀·몰딩까지</div>
+        <p>문틀 아래, 몰딩 하단처럼 놓치기 쉬운 부분까지 현장에서 재단해 빈틈없이 마감합니다.</p>
+      </div>
+      <div class="why-card fade-up delay-3">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="7" rx="1.5"/><path d="M10 21v4h6v-4M21 21v4h6v-4M32 21v4h6v-4"/><path class="g" d="M8 33c5-4 9 4 14 0s9 4 14 0"/><path class="g" d="m33 30 3 3-3 3"/></svg></div>
+        <h3>공기순환통로</h3>
+        <div class="why-tag">습기 걱정 덜고</div>
+        <p>매트 하단의 공기 통로로 습기가 빠져나가, 매트 아래 마루와 곰팡이 걱정을 덜어줍니다.</p>
+      </div>
+      <div class="why-card fade-up delay-4">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M30 8a9 9 0 0 0-8.6 11.7L8.5 32.6a3.5 3.5 0 0 0 5 5l12.9-12.9A9 9 0 0 0 39.6 16l-5.4 5.4-6-1.6-1.6-6L32 8.4A9 9 0 0 0 30 8z"/><circle class="g" cx="36" cy="36" r="7"/><path class="g" d="m33 36 2 2 4-4"/></svg></div>
+        <h3>무상AS 2년</h3>
+        <div class="why-tag">기포(박리)현상</div>
+        <p>시공 후 기포(박리) 현상이 생기면 2년 동안 무상으로 AS 해드립니다.</p>
+        <p class="why-note">* 제품 하자를 제외한 사용상 데미지로 인한 AS는 불가합니다.</p>
+      </div>
+      <a class="why-card fade-up delay-1" href="#" onclick="window.open('https://m.site.naver.com/1Ac41');return false;">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M12 6h17l7 7v29H12z"/><path d="M29 6v7h7"/><path d="M17 18h10M17 23h8"/><path class="g" d="M30 27l7 2.5v4.5c0 3.5-3 6-7 7-4-1-7-3.5-7-7v-4.5z"/><path class="g" d="m27 34 2 2 4-4"/></svg></div>
+        <h3>라돈·안전검사</h3>
+        <div class="why-tag">인증서 보기 ›</div>
+        <p>라돈·안전성 검사를 마친 매트만 시공합니다. 검사 결과를 직접 확인해 보세요.</p>
+      </a>
+      <a class="why-card fade-up delay-2" href="#" onclick="window.open(window.momsCafeUrl?momsCafeUrl():'https://cafe.naver.com/f-e/cafes/10094499/menus/1064');return false;">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M7 23 24 10l17 13"/><path d="M11 20v19h26V20"/><path d="M20 39v-9h8v9"/><path class="g" d="M36 6l1.5 3 3 .5-2.2 2.1.5 3-2.8-1.5-2.8 1.5.5-3L31.5 9.5l3-.5z"/></svg></div>
+        <h3>7,600집 시공</h3>
+        <div class="why-tag">실시간 리뷰 ›</div>
+        <p>누적 7,600가정이 돌봄매트를 선택했습니다. 실제 시공 고객의 후기를 확인해 보세요.</p>
+      </a>
+      <div class="why-card fade-up delay-3">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><path d="M8 40V20l16-11 16 11v20"/><path d="M4 40h40"/><path d="M19 40v-8h10v8"/><circle class="g" cx="24" cy="21" r="4"/></svg></div>
+        <h3>어린이집</h3>
+        <div class="why-tag">국공립 90곳+</div>
+        <p>전국 국공립 어린이집 90곳과 경찰서 어린이집 5곳이 돌봄매트로 시공했습니다.</p>
+      </div>
+      <div class="why-card fade-up delay-4">
+        <div class="why-ic"><svg viewBox="0 0 48 48"><rect x="10" y="14" width="28" height="26" rx="1"/><path d="M6 40h36"/><path d="M16 21h4M28 21h4M16 28h4M28 28h4M21 40v-6h6v6"/><path class="g" d="M14 8h2M23 8h2M32 8h2"/></svg></div>
+        <h3>5성급 호텔</h3>
+        <div class="why-tag">키즈룸 시공</div>
+        <p>기준이 까다로운 5성급 호텔 키즈룸에도 돌봄매트가 시공되어 있습니다.</p>
+      </div>
+    </div>
+    <!-- 모바일은 카드 설명이 숨겨지므로 무상AS 안내 문구를 카드 아래에 따로 표시 -->
+        <!-- 모바일은 카드 설명이 숨겨지므로 무상AS 안내 문구를 카드 아래에 따로 표시 -->
+    <p class="why-foot">* 무상AS 안내: 제품 하자를 제외한 사용상 데미지로 인한 AS는 불가합니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ④ 검사 결과 (기존 안전 인증 구간 + 검사 결과 숫자 4칸)
+═══════════════════════════════════════ -->
+<section id="point01" class="dp-point dp-p1">
+  <div class="dp-shot">
+    <img src="img/dp/p1-bg.webp" alt="" width="860" height="660" loading="lazy" decoding="async">
+    <div class="dp-shot-txt">
+      <h2 class="dp-h2">내 아이가 물고 빨아도<br>안심할 수 있도록</h2>
+      <p class="dp-sub">아기 젖병, 의료용품에 쓰이는<br>안전 기준을 충족한 소재만 고집했습니다.</p>
+      <p class="dp-sub">매년 갱신하는 안전 인증서가 그 증명입니다.</p>
+    </div>
+  </div>
+  <div class="dp-point-body">
+    <div class="dp-certs fade-up">
+      <img src="img/dp/cert-design.webp" alt="디자인등록증 제 30-1152839 호" width="220" height="319" loading="lazy">
+      <img src="img/dp/cert-kotiti.webp" alt="KOTITI 시험연구원 라돈 TEST REPORT" width="220" height="319" loading="lazy">
+      <img src="img/dp/cert-fiti.webp" alt="FITI 시험연구원 검사성적서" width="227" height="319" loading="lazy">
+      <img src="img/dp/cert-kcl-22t.webp" alt="KCL 한국건설생활환경시험연구원 시험성적서 CT26-082897K (돌봄매트 1M 2.2cm)" width="440" height="622" loading="lazy">
+      <img src="img/dp/cert-kcl-17t.webp" alt="KCL 한국건설생활환경시험연구원 시험성적서 CT26-080780K (돌봄매트 1M 1.7cm)" width="440" height="622" loading="lazy">
+      <img src="img/dp/cert-kcl-22t-result.webp" alt="KCL 시험성적서 CT26-082897K 경량 바닥 충격음 레벨 저감량 시험 결과" width="440" height="622" loading="lazy">
+      <img src="img/dp/cert-biz-busan.webp" alt="돌봄 사업자등록증 (부산 · 등록번호 680-37-00893)" width="440" height="623" loading="lazy">
+      <img src="img/dp/cert-biz-gyeonggi.webp" alt="돌봄 사업자등록증 (경기 안산 · 등록번호 637-45-00889)" width="440" height="624" loading="lazy">
+    </div>
+    <div class="tr-block fade-up">
+      <h3 class="dp-h3">검사 결과로 보여드립니다</h3>
+      <p class="dp-sub">매년 갱신하는 성적서 원본을 그대로 공개합니다.</p>
+      <div class="spec-grid">
+        <div class="spec-card"><div class="bar" style="background:var(--accent)"></div><div class="label">층간소음</div><div class="value">62<small>% 저감</small></div><div class="sub">KCL 시험 · 22T</div></div>
+        <div class="spec-card"><div class="bar" style="background:var(--gold)"></div><div class="label">충격 흡수</div><div class="value">67<small>% 흡수</small></div><div class="sub">TPU 소재</div></div>
+        <div class="spec-card"><div class="bar" style="background:var(--green)"></div><div class="label">유해원소 8종 · 프탈레이트 7종</div><div class="value">불검출</div><div class="sub">FITI · KC 안전확인</div></div>
+        <div class="spec-card"><div class="bar" style="background:var(--blue)"></div><div class="label">라돈</div><div class="value">기준 이내</div><div class="sub">KOTITI 시험</div></div>
+      </div>
+    </div>
+    <div id="point01cert" class="dp-verify-head fade-up" style="scroll-margin-top:60px">
+      <h3 class="dp-h3">타협 없는 안전,<br>매년 각종 인증서 갱신</h3>
+      <p class="dp-sub">수 년 전에 인증 받은 업체와는 다릅니다.</p>
+    </div>
+    <ul class="dp-verify">
+      <li class="fade-up"><h4>안전확인대상 어린이 제품 신고용 검사</h4><p class="org">[FITI시험연구원]</p><p>안전확인 신고확인증 번호 : CB025H0037-2001</p><span class="dp-seal">검증<br>완료</span></li>
+      <li class="fade-up"><h4>라돈검사</h4><p class="org">[KOTITI시험연구원]</p><p>KOTITI No.8222-1405-100226</p><span class="dp-seal">검증<br>완료</span></li>
+      <li class="fade-up"><h4>층간소음저감률검사</h4><p class="org">[한국건설생활환경시험연구원]</p><p>성적서 번호 : CT26-082897K</p><span class="dp-seal">검증<br>완료</span></li>
+      <li class="fade-up"><h4>공기순환통로 구조 디자인등록</h4><p class="org">[특허청]</p><p>등록번호 : 제 30-1152839 호</p><span class="dp-seal">검증<br>완료</span></li>
+    </ul>
+    <ul class="dp-notes">
+      <li>KC 안전확인 신고번호 CB025H0037-2001 (유효기간 2027.07까지)</li>
+      <li>유해원소·프탈레이트·라돈 검사 결과는 KOLAS 공인 시험성적서 기준</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ④ 맘스홀릭 실시간 후기 배너 (기존 그대로) -->
+<section id="momsSection" class="dp-moms">
+  <a class="dp-moms-in fade-up" href="https://cafe.naver.com/f-e/cafes/10094499/menus/1064" target="_blank" rel="noopener">
+    <img class="dp-moms-baby l" src="img/dp/moms-baby-l.webp" alt="" width="174" height="158" loading="lazy">
+    <span class="dp-moms-cap">국내 최대 규모 맘스홀릭 입점 브랜드</span>
+    <img class="dp-moms-logo" src="img/dp/moms-logo.webp" alt="맘스홀릭베이비 Momsholic baby" width="335" height="89" loading="lazy">
+    <span class="dp-moms-btn">실시간 후기 바로 보기 <i aria-hidden="true">›</i></span>
+    <img class="dp-moms-baby r" src="img/dp/moms-baby-r.webp" alt="" width="138" height="185" loading="lazy">
+  </a>
+</section>
+<script>
+/* 맘스홀릭 카페 주소: 휴대폰이면 모바일 카페(m.cafe.naver.com), 그 외에는 PC 카페. 위쪽 '실시간 리뷰' 카드도 이 함수를 씀 */
+window.momsCafeUrl=function(){
+  var d=navigator.userAgentData,phone=!!(d&&d.mobile)||/Mobi|iPhone|iPod/i.test(navigator.userAgent||'');
+  return phone?'https://m.cafe.naver.com/ca-fe/web/cafes/10094499/menus/1064':'https://cafe.naver.com/f-e/cafes/10094499/menus/1064';
+};
+(function(){var a=document.querySelector('#momsSection a');if(a)a.href=window.momsCafeUrl();})();
+</script>
+
+<!-- ═══════════════════════════════════════
+     ⑤ 샘플에서 시공까지 (기존 시공 안내 · 2·3단계 설명만 변경) → 무료 샘플 배너 → Q&A
+═══════════════════════════════════════ -->
+<section id="processSection" class="dp-sec dp-process">
+  <div class="dp-wrap dp-center">
+    <div class="fade-up">
+      <h2 class="dp-h2">전문가 맞춤 시공 안내</h2>
+      <p class="dp-sub">숙련된 전문가에게 빈틈 없는 시공을 맡겨보세요.</p>
+    </div>
+    <div class="dp-trust3 fade-up">
+      <div><div class="dp-trust3-ico"><img src="img/dp/ico-career.webp" alt="" width="106" height="96" style="--iw:106" loading="lazy"></div><p>경험과 노하우<br>업계경력 6년</p></div>
+      <div><div class="dp-trust3-ico"><img src="img/dp/ico-heart.webp" alt="" width="124" height="91" style="--iw:124" loading="lazy"></div><p>맘스홀릭베이비<br>입점 브랜드</p></div>
+      <div><div class="dp-trust3-ico"><img src="img/dp/ico-house.webp" alt="" width="93" height="98" style="--iw:93" loading="lazy"></div><p>본사 직영<br>시공팀 직접 방문</p></div>
+    </div>
+    <div class="dp-steps fade-up">
+      <div class="dp-step">
+        <div class="dp-step-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16 24 8l17 8v17l-17 8-17-8z"/><path d="m7 16 17 8 17-8M24 24v17M15.5 12l17 8"/></svg></div>
+        <div><small>STEP 01</small><h3>무료 샘플 신청</h3><p>실제 매트를 직접 만져보고 결정하세요</p></div>
+      </div>
+      <div class="dp-step">
+        <div class="dp-step-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h15l8 8v26H13z"/><path d="M28 7v8h8M19 23h11M19 29h11M19 35h6"/></svg></div>
+        <div><small>STEP 02</small><h3>맞춤 견적 확인</h3><p>평수만 넣으면 우리 집 예상 비용을 바로 확인해요</p></div>
+      </div>
+      <div class="dp-step">
+        <div class="dp-step-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 10h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H19l-7 6v-6H9a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M13.5 19h.1M19 19h.1M24.5 19h.1" stroke-width="3"/><path d="M36 18h3a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-2v5l-6-5h-7"/></svg></div>
+        <div><small>STEP 03</small><h3>카카오톡 채널 상담</h3><p>도면이나 거실 사진을 보내주시면 범위와 날짜를 조율해요</p></div>
+      </div>
+      <div class="dp-step">
+        <div class="dp-step-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h31l-6 21H5z"/><path d="m18 24 5 5 9-10"/></svg></div>
+        <div><small>STEP 04</small><h3>시공 및 정산</h3><p>시공 후 실제 사용량만 잔금 결제</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sampleCtaSection" class="dp-banner">
+  <div class="dp-banner-in">
+    <div class="dp-banner-txt">
+      <h3><small>그래도 고민된다면?</small>무료 샘플 신청하고<br>결정해주세요!</h3>
+      <a class="dp-btn dp-stretch" href="https://my.dolbommat.com/sample.html">무료 샘플 신청 바로가기 ›</a>
+    </div>
+    <img class="dp-banner-img" src="img/dp/samplebox.webp" alt="돌봄매트 무료 샘플박스 (샘플박스·배송비 무료)" width="365" height="305" loading="lazy">
+  </div>
+  <p class="dp-contact">0507-1345-4146 · <a href="https://pf.kakao.com/_UMyBK/chat" target="_blank" rel="noopener">카카오톡 상담</a></p>
+</section>
+
+<section id="faqSection" class="dp-sec dp-faq">
+  <img class="dp-faq-deco" src="img/dp/faq-deco.webp" alt="" width="780" height="200" loading="lazy">
+  <div class="dp-wrap dp-narrow">
+    <div class="dp-center fade-up">
+      <h2 class="dp-h2">돌봄매트 Q&amp;A</h2>
+      <p class="dp-sub">많은 분들이 자주 묻는 질문을 가져왔습니다.<br>그 외 카카오톡으로 상담 주시면 친절히 응대드리겠습니다.</p>
+    </div>
+    <div class="dp-faqlist" id="faqList">
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 시공 시간이 얼마나 걸리나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a">보통 <strong>34평 기준 3~4시간</strong> 정도 소요됩니다.<br><br>돌봄매트는 <strong>전문 시공팀 2명</strong>이 함께 방문합니다.<br><br>당일 시공이 가능하며, 시공 후 바로 생활하실 수 있습니다.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 견적보다 장수가 적게 들어가면 어떻게 되나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a"><strong>실제 시공한 장수만큼만 결제합니다.</strong><br><br>견적은 평수와 시공 범위로 계산한 예상 수량입니다. 시공이 끝난 뒤 실제로 사용한 수량에 맞춰 정산해 드립니다.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 결제할 때 부가세가 따로 붙나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a"><strong>아니요, 안내해 드리는 장당 가격에 부가세가 포함되어 있습니다.</strong><br><br>결제할 때 부가세가 따로 붙지 않습니다. 1000매트 24장·500매트 99장 이하로 시공하는 경우에만 시공비 10만원이 추가됩니다.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 바닥손상 / 이사할 때 뜯어서 가져갈 수 있나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a"><strong>네, 바닥 손상 걱정 없이 가능합니다!</strong><br><br>돌봄매트는 <strong>특허받은 공기순환통로 구조</strong>로 매트 아래 습기가 고이지 않아, 장기간 시공 후에도 바닥재에 곰팡이나 변색 걱정이 없어요.<br><br>또한 <strong>마스킹 테이프 위에 3M 폼 테이프를 부착</strong>하는 이중 구조라서, 이사할 때 바닥 손상 없이 깔끔하게 뜯어갈 수 있습니다.<br>(일반 테이프 시공 타사와 차별화된 부분이에요.)<br><br>재단되거나 심하게 손상된 매트를 제외하고는 재사용이 가능하며, 이사하신 곳에 재설치 서비스도 유료로 진행하고 있습니다.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 바닥 난방(온돌)과 함께 사용해도 되나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a"><strong>네, 문제없습니다.</strong><br><br>돌봄매트는 내열성이 뛰어난 TPU 소재를 사용하여 바닥 난방 위에서도 안전하게 사용 가능합니다.<br><br>유해물질 걱정도 없어요.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 로봇청소기 사용이 가능한가요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a">로봇청소기가 오르내리기 편리하도록 <strong>사선 마감</strong>이 되어있으며, 밀림 방지 설계로 청소 과정에서 매트가 밀리는 현상을 줄였습니다.<br><br>단, 청소기 제조사에 따라 일부 사용이 어려울 수 있습니다.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 처음 개봉 시 냄새가 나진 않나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a">별도의 접착제를 사용하지 않고 <strong>열접착 방식</strong>으로 제작하여 접착제 냄새에 대한 걱정을 덜었습니다.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 시공 가능한 지역이 어디인가요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a"><strong>부산·경기 본사에서 시공팀을 운영합니다.</strong><br><br>· <strong>부산팀</strong>: 부산·울산·대구·경상남도, 경상북도(포항·경주·김천·구미·경산·영천·청도·고령·성주·칠곡)<br>· <strong>경기팀</strong>: 서울·경기·인천·세종·대전, 충청남도(금산·서천 제외), 충청북도(제천·보은·옥천·영동·단양 제외), 강원 원주<br><br><span class="warn">※ 광주광역시·전라도·제주도·강원도(원주 외)·경상북도(위 시군 외)는 현재 시공이 어렵습니다.</span><br><br>해당 지역 외 방문이 필요한 경우, 카카오톡으로 문의해주시면 일정 조정을 도와드릴게요.</div></div>
+      </div>
+      <div class="fade-up faq-item" onclick="toggleFaq(this)">
+        <div class="dp-faq-q"><span>Q) 무료 샘플을 받아볼 수 있나요?</span><span class="faq-arrow">＋</span></div>
+        <div class="faq-answer"><div class="dp-faq-a"><strong>네, 무료로 보내드립니다!</strong><br><br>카카오톡으로 <strong>"샘플"</strong>이라고 입력하시면 샘플 신청 페이지를 안내해드립니다.<br><br>실제 매트를 직접 만져보고 결정하세요.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Footer (기존 그대로) ═══ -->
+<footer>
+  <p style="font-weight:650;color:rgba(255,255,255,0.4);margin-bottom:6px;font-size:13px">돌봄매트</p>
+  <p>상호: 돌봄매트 | 대표: 허민석<br>사업자등록번호: 680-37-00893<br>통신판매업: 2021-부산강서구-0154<br>부산 사상구 강변대로 570 부산건축자재판매단지 F동 11호<br>경기도 안산시 단원구 산단로 325 리드스마트스퀘어 F동 205호</p>
+  <p style="margin-top:8px">고객센터: 0507-1345-4146<br>카카오톡채널: 돌봄매트 (24시간 운영)<br>이메일: <a href="mailto:dolbommat@naver.com" style="color:inherit">dolbommat@naver.com</a></p>
+  <div style="display:flex;justify-content:center;gap:16px;margin-top:16px">
+    <a href="https://instagram.com/dolbommat" target="_blank" style="color:var(--muted);font-size:13px">Instagram</a>
+    <a href="https://blog.naver.com/dolbommatt1004" target="_blank" style="color:var(--muted);font-size:13px">Blog</a>
+    <a href="http://pf.kakao.com/_UMyBK/chat" target="_blank" style="color:var(--muted);font-size:13px">카카오톡</a>
+  </div>
+  <p style="margin-top:12px;font-size:11px;opacity:0.4">© 2026 돌봄매트. All rights reserved.</p>
+</footer>
+</div><!-- /page-wrap -->
+
+<!-- ═══ 하단 고정 버튼 (기존 그대로 · 견적 버튼 문구만 변경) ═══ -->
+<div class="float-cta" id="floatCta">
+  <div class="inner">
+    <a href="#calcSection" class="btn-main" style="flex:1.2">우리 집 비용 확인</a>
+    <a href="https://my.dolbommat.com/sample.html" class="btn-sub">무료샘플 신청</a>
+    <a href="http://pf.kakao.com/_UMyBK/chat" target="_blank" class="btn-kakao">카톡 상담</a>
+  </div>
+</div>
+
+<!-- 견적서 저장 창 · 저장용 견적서 한 장 · 알림 -->
+<div class="qm" id="quoteModal" role="dialog" aria-modal="true" aria-label="견적서 저장">
+  <div class="qm-card">
+    <button type="button" class="qm-close" id="qmClose" aria-label="닫기">✕</button>
+    <div class="qm-load" id="qmLoad">견적서 이미지 생성 중...</div>
+    <img class="qm-img" id="qmImg" src="" alt="돌봄매트 견적서">
+    <div class="qm-hint" id="qmHint">👆 견적서를 길게 눌러 저장하세요</div>
+    <button type="button" class="qm-dl" id="qmDownload">📥 견적서 저장</button>
+    <button type="button" class="qm-kakao" id="qmKakao">💬 카톡 상담하기</button>
+  </div>
+</div>
+<div class="qs" id="quoteSheet" aria-hidden="true"></div>
+<div class="qm-toast" id="qmToast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   페이지 공통 동작 (기존 index.html 스크립트에서 이 페이지에 필요한 것만)
+   ═══════════════════════════════════════════════════════════════ */
+// ── 히어로 영상 자동 재생 (모바일 보정) ──
+document.addEventListener('DOMContentLoaded', function () {
+  var heroVid = document.querySelector('video.hero-bg');
+  if (heroVid) {
+    heroVid.play().catch(function () {});
+    document.addEventListener('touchstart', function () { heroVid.play().catch(function () {}); }, { once: true });
+  }
+});
+// ── 스크롤 등장 효과 ──
+var observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15, rootMargin: '-40px' });
+document.querySelectorAll('.fade-up,.scale-in,.fade-in').forEach(function (el) { observer.observe(el); });
+// ── 숫자 올라가는 효과 ──
+(function () {
+  var els = document.querySelectorAll('.why-count');
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      var el = e.target, to = +el.dataset.to, t0 = null, dur = 1200;
+      function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * k).toLocaleString('ko-KR'); if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .4 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+// ── 하단 고정 버튼: 히어로가 화면에서 사라지면 표시 ──
+(function () {
+  var floatCta = document.getElementById('floatCta'), hero = document.querySelector('.hero');
+  if (!floatCta || !hero) return;
+  new IntersectionObserver(function (en) { floatCta.classList.toggle('show', !en[0].isIntersecting); }, { threshold: 0 }).observe(hero);
+})();
+// ── 메뉴 ──
+function toggleMenu() {
+  var overlay = document.getElementById('menuOverlay'), panel = document.getElementById('menuPanel');
+  if (panel.classList.contains('open')) { closeMenu(); return; }
+  overlay.classList.add('open'); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); document.body.classList.add('menu-open');
+}
+function closeMenu() {
+  var overlay = document.getElementById('menuOverlay'), panel = document.getElementById('menuPanel');
+  overlay.classList.remove('open'); panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); document.body.classList.remove('menu-open');
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { var panel = document.getElementById('menuPanel'); if (panel && panel.classList.contains('open')) closeMenu(); }
+});
+(function () {
+  var tb = document.getElementById('topBar'); if (!tb) return;
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    window.requestAnimationFrame(function () { tb.classList.toggle('scrolled', window.scrollY > 60); ticking = false; });
+  }, { passive: true });
+})();
+// ── Q&A 열고 닫기 ──
+function toggleFaq(item) {
+  var answer = item.querySelector('.faq-answer'), arrow = item.querySelector('.faq-arrow');
+  var isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+  document.querySelectorAll('.faq-item').forEach(function (other) {
+    if (other !== item) { other.querySelector('.faq-answer').style.maxHeight = '0px'; other.querySelector('.faq-arrow').textContent = '＋'; }
+  });
+  if (isOpen) { answer.style.maxHeight = '0px'; arrow.textContent = '＋'; }
+  else { answer.style.maxHeight = answer.scrollHeight + 'px'; arrow.textContent = '－'; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   지금 우리 집의 순간 → 우리 집과 닮은 집 (cases.json 연동)
+   순간 카드를 누르면 아래 사례의 조건(평형·공간·색상)이 바뀌고 사례 구간으로 이동
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  var sec = document.getElementById('casesSection');
+  if (!sec) return;
+  var chipsEl = document.getElementById('czChips'), featEl = document.getElementById('czFeatured'),
+      listEl = document.getElementById('czList'), hintEl = document.getElementById('czHint'), moreEl = document.getElementById('czMore');
+  var SIZES = ['20평대', '30평대', '40평대 이상'];
+  var SPACES = [['복도', '복도 포함'], ['주방', '주방 포함'], ['몰딩 마감', '문틀·몰딩 마감'], ['현관·중문', '현관·중문']];
+  var COLORS = ['모던', '베이지'];
+  // 순간 카드 → 사례 조건. 문구·조건은 여기서 바꾸면 됨
+  var MOMENTS = {
+    stand: { f: {},                  hint: '아이가 가장 오래 머무는 거실부터 확인해 보세요.' },
+    roam:  { f: { space: '복도' },      hint: '거실에서 복도까지 이어서 시공한 집이에요.' },
+    move:  { f: { space: '몰딩 마감' }, hint: '입주 전이라면 문틀·몰딩 마감까지 함께 확인해 보세요.' },
+    mood:  { f: { color: '베이지' },    hint: '색상을 바꿔가며 우리 집 분위기와 비교해 보세요.' }
+  };
+  var f = { size: '', space: '', color: '' }, pick = null, cases = [];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function img(p) { return 'cases-img/w800/' + encodeURIComponent(p.id) + '.jpg'; }
+  function drive(p) { return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.id) + '&sz=w800'; }
+  function title(c) { return String(c.title || '').replace(/\s*(유아매트|애견매트)?\s*시공\s*$/, ''); }
+  function product(c) { var m = String(c.product || '').match(/^(\d+)\s*(\d+T)?\s*(.*)$/); return m ? m[1] + '매트' + (m[2] ? ' ' + m[2] : '') + (m[3] ? ' · ' + m[3] : '') : '-'; }
+  function when(c) { var m = String(c.date || '').match(/^(\d{4})-(\d{2})/); return m ? m[1] + '년 ' + Number(m[2]) + '월 시공' : ''; }
+  function match(c) {
+    return (!f.size || c.size === f.size) && (!f.space || (c.tags || []).indexOf(f.space) >= 0) && (!f.color || String(c.product || '').indexOf(f.color) >= 0);
+  }
+  function chip(group, value, label) {
+    return '<button type="button" class="cz-chip" data-g="' + group + '" data-v="' + esc(value) + '" aria-pressed="false">' + esc(label) + '</button>';
+  }
+  // 조건 줄은 한 번만 그리고, 이후에는 켜짐 표시만 바꿈 (가로로 밀어 둔 위치가 유지되도록)
+  (function () {
+    var h = '<button type="button" class="cz-chip on" data-g="all" aria-pressed="true">전체</button>';
+    SIZES.forEach(function (s) { h += chip('size', s, s); });
+    h += '<span class="cz-sep" aria-hidden="true"></span>';
+    SPACES.forEach(function (s) { h += chip('space', s[0], s[1]); });
+    h += '<span class="cz-sep" aria-hidden="true"></span>';
+    COLORS.forEach(function (s) { h += chip('color', s, s); });
+    chipsEl.innerHTML = h;
+  })();
+  function renderChips(reveal) {
+    var target = null;
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.cz-chip'), function (b) {
+      var on = b.dataset.g === 'all' ? (!f.size && !f.space && !f.color) : f[b.dataset.g] === b.dataset.v;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      if (on && b.dataset.g !== 'all' && b.dataset.g !== 'size') target = b;
+    });
+    if (reveal) chipsEl.scrollTo({ left: target ? Math.max(0, target.offsetLeft - chipsEl.clientWidth / 2 + target.offsetWidth / 2) : 0, behavior: 'smooth' });
+  }
+  function photosOf(c) {   // 고른 공간의 사진을 앞으로
+    var ps = (c.photos || []).slice();
+    if (f.space) ps.sort(function (a, b) { return ((b.labels || []).indexOf(f.space) >= 0) - ((a.labels || []).indexOf(f.space) >= 0); });
+    return ps;
+  }
+  function render(reveal) {
+    renderChips(reveal);
+    var hit = cases.filter(match);
+    if (!hit.length) {
+      featEl.innerHTML = '<div class="cz-empty">이 조건의 사례는 아직 준비 중이에요.<br><button type="button" data-reset>전체 사례 보기</button></div>';
+      listEl.innerHTML = ''; return;
+    }
+    var main = hit.filter(function (c) { return c.id === pick; })[0] || hit[0];
+    var ps = photosOf(main), slides = '';
+    ps.forEach(function (p, i) {
+      slides += '<div><img src="' + img(p) + '" data-fallback="' + drive(p) + '" alt="' + esc(title(main)) + ' ' + esc((p.labels || []).join('·')) + ' 시공 사진" loading="' + (i ? 'lazy' : 'eager') + '">' +
+        ((p.labels || []).length ? '<span class="cz-badge">' + esc(p.labels.join(' · ')) + '</span>' : '') + '</div>';
+    });
+    featEl.innerHTML = '<article class="cz-card" id="czCard"><div class="cz-photos"><div class="cz-track" id="czTrack">' + slides + '</div>' +
+      (ps.length > 1 ? '<span class="cz-count"><span id="czNow">1</span> / ' + ps.length + '</span>' : '') + '</div>' +
+      '<div class="cz-body"><div class="cz-title">' + esc(title(main)) + '</div><div class="cz-date">' + esc(when(main)) + (main.desc ? ' · ' + esc(main.desc) : '') + '</div>' +
+      '<div class="cz-specs"><div><small>평형</small><b>' + esc(main.size || '-') + '</b></div><div><small>제품</small><b>' + esc(product(main)) + '</b></div>' +
+      '<div class="wide"><small>사진으로 볼 수 있는 공간</small><b>' + esc((main.tags || []).join(' · ') || '-') + '</b></div></div></div></article>';
+    var track = document.getElementById('czTrack'), now = document.getElementById('czNow');
+    if (track && now) track.addEventListener('scroll', function () { now.textContent = Math.min(ps.length, Math.round(track.scrollLeft / track.clientWidth) + 1); }, { passive: true });
+    var rest = hit.filter(function (c) { return c !== main; }).slice(0, 3), rows = '';
+    rest.forEach(function (c) {
+      var p = photosOf(c)[0];
+      rows += '<button type="button" class="cz-row" data-case="' + esc(c.id) + '"><img src="' + img(p) + '" data-fallback="' + drive(p) + '" alt="" loading="lazy">' +
+        '<span><b>' + esc(title(c)) + '</b><span>' + esc((c.tags || []).join(' · ')) + '<br>' + esc(product(c)) + '</span></span></button>';
+    });
+    listEl.innerHTML = rows;
+    moreEl.textContent = (f.size ? f.size + ' ' : '') + '시공 사례 더 보기 (' + cases.length + '건)';
+  }
+  // 발행된 사진이 없으면 드라이브 썸네일로 한 번만 대체
+  sec.addEventListener('error', function (e) {
+    var t = e.target; if (t && t.tagName === 'IMG' && t.dataset.fallback) { var u = t.dataset.fallback; delete t.dataset.fallback; t.src = u; }
+  }, true);
+  sec.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-g],[data-case],[data-reset]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-reset') || t.dataset.g === 'all') { f = { size: '', space: '', color: '' }; pick = null; hintEl.textContent = ''; clearMoment(); render(); return; }
+    if (t.dataset.g) { f[t.dataset.g] = f[t.dataset.g] === t.dataset.v ? '' : t.dataset.v; pick = null; hintEl.textContent = ''; clearMoment(); render(); return; }
+    if (t.dataset['case']) {
+      pick = t.dataset['case']; render();
+      var card = document.getElementById('czCard'); if (card) window.scrollTo({ top: window.scrollY + card.getBoundingClientRect().top - 64, behavior: 'smooth' });
+    }
+  });
+  function clearMoment() { document.querySelectorAll('.mo-card.on').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); }
+  document.querySelectorAll('.mo-card').forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      var m = MOMENTS[b.dataset.moment]; if (!m) return;
+      clearMoment(); b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+      f = { size: '', space: m.f.space || '', color: m.f.color || '' }; pick = null; hintEl.textContent = m.hint;
+      if (cases.length) render(true);
+      window.scrollTo({ top: window.scrollY + sec.getBoundingClientRect().top - 44, behavior: 'smooth' });
+      if (window.dolbomTrack) window.dolbomTrack('moment_select', { moment: b.dataset.moment });
+    });
+  });
+  fetch('cases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    cases = (d.cases || []).filter(function (c) { return c.status === '노출' && c.photos && c.photos.length; });
+    cases.sort(function (a, b) { return (b.best === true) - (a.best === true) || String(b.date || '').localeCompare(String(a.date || '')); });
+    if (!cases.length) throw 0;
+    render();
+  }).catch(function () {   // 사례 데이터를 못 읽으면 조건 줄을 숨기고 사례 페이지 링크만 남김
+    chipsEl.style.display = 'none'; hintEl.textContent = '';
+    featEl.innerHTML = '<div class="cz-empty">시공 사례는 사례 페이지에서 확인해 보세요.</div>';
+  });
+})();
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   맞춤 견적 계산 (quote-test.html 과 같은 값)
+   제품·가격·장수 표·시공비·혜택을 바꿀 때는 quote-test.html 과 이 블록을 같이 고칠 것
+   ═══════════════════════════════════════════════════════════════ */
+var DQ = (function () {
+  // 제품 5종 · 화면에 보이는 순서(가격순)는 quote-test.html 과 같음
+  var PRODUCTS = [
+    { key: 'mat500',        name: 'TPU 500매트',  thickness: '22T', spec: '(50cm X 50cm 두께 2.2cm)', price: 17500, tag: '실속형',       sub: '50×50cm · 2.2cm · 기본 코팅' },
+    { key: 'mat1000_17',    name: 'TPU 1000매트', thickness: '17T', spec: '(1M X 1M 두께 1.7cm)',     price: 67000, label: 'TPU 1m 17T', tag: '대형·실속',   sub: '1M×1M · 1.7cm · 논슬립·방오·황변억제' },
+    { key: 'mat1000_tpo17', name: 'TPO 1000매트', thickness: '17T', spec: '(1M X 1M 두께 1.7cm)',     price: 72000, label: 'TPO 1m 17T', tag: '애견전용',     sub: '화이트/베이지 · 논슬립 최상·방오', isNew: true },
+    { key: 'mat1000_22',    name: 'TPU 1000매트', thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 79500, label: 'TPU 1m 22T', tag: '대형사이즈',   sub: '1M×1M · 2.2cm · 논슬립·방오·황변억제' },
+    { key: 'mat1000_pu22',  name: 'PU 1000매트',  thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 87000, label: 'PU 1m 22T',  tag: '프리미엄라인', sub: '화이트/실크 · TPU 단점 보완·무황변', isNew: true }
+  ];
+  var INSTALL_FEE = 100000, INSTALL_THRESHOLD_500 = 99, INSTALL_THRESHOLD_1000 = 24;
+  var BENEFITS = [
+    { key: 'review_contract', name: '계약후기 쿠폰',     type: 'fixed',   discount: 50000,  label: '-50,000원',  phase: 1 },
+    { key: 'group_buy',       name: '5인 공동구매 할인', type: 'percent', discount: 3,      label: '-3%',        phase: 1 },
+    { key: 'onnuri',          name: '온누리상품권 결제', type: 'percent', discount: 7,      label: '-7%',        phase: 1 },
+    { key: 'review_event',    name: '후기 이벤트',       type: 'fixed',   discount: 120000, label: '-120,000원', phase: 2 }
+  ];
+  var SCOPE_NAMES = ['거실+복도', '거실+복도+아일랜드', '거실+복도+주방'];
+  // 평수→수량 표 (500매트 장수 기준 · 실제 시공 211건 + 7,600가구 경험 기반)
+  var PYEONG_DATA = {
+    18:{expand:{0:{avg:75,wide:80},1:{avg:85,wide:95},2:{avg:95,wide:105},room:{avg:25,wide:25}},normal:{0:{avg:70,wide:72},1:{avg:75,wide:85},2:{avg:85,wide:95},room:{avg:22,wide:22}}},
+    22:{expand:{0:{avg:90,wide:95},1:{avg:100,wide:105},2:{avg:105,wide:115},room:{avg:25,wide:25}},normal:{0:{avg:85,wide:90},1:{avg:90,wide:95},2:{avg:100,wide:110},room:{avg:25,wide:25}}},
+    24:{expand:{0:{avg:100,wide:105},1:{avg:105,wide:115},2:{avg:115,wide:125},room:{avg:25,wide:25}},normal:{0:{avg:90,wide:95},1:{avg:100,wide:105},2:{avg:105,wide:115},room:{avg:25,wide:25}}},
+    30:{expand:{0:{avg:110,wide:120},1:{avg:130,wide:135},2:{avg:145,wide:150},room:{avg:28,wide:28}},normal:{0:{avg:105,wide:110},1:{avg:125,wide:130},2:{avg:135,wide:140},room:{avg:28,wide:28}}},
+    33:{expand:{0:{avg:115,wide:125},1:{avg:140,wide:150},2:{avg:155,wide:170},room:{avg:35,wide:35}},normal:{0:{avg:105,wide:115},1:{avg:130,wide:140},2:{avg:135,wide:145},room:{avg:31,wide:31}}},
+    34:{expand:{0:{avg:120,wide:130},1:{avg:140,wide:155},2:{avg:160,wide:180},room:{avg:35,wide:35}},normal:{0:{avg:105,wide:115},1:{avg:130,wide:140},2:{avg:140,wide:150},room:{avg:32,wide:32}}},
+    35:{expand:{0:{avg:125,wide:130},1:{avg:145,wide:155},2:{avg:165,wide:185},room:{avg:38,wide:38}},normal:{0:{avg:110,wide:115},1:{avg:130,wide:140},2:{avg:145,wide:155},room:{avg:35,wide:35}}},
+    39:{expand:{0:{avg:145,wide:160},1:{avg:170,wide:185},2:{avg:190,wide:205},room:{avg:45,wide:45}},normal:{0:{avg:135,wide:150},1:{avg:155,wide:170},2:{avg:180,wide:195},room:{avg:42,wide:42}}},
+    42:{expand:{0:{avg:155,wide:170},1:{avg:180,wide:195},2:{avg:195,wide:215},room:{avg:50,wide:50}},normal:{0:{avg:140,wide:155},1:{avg:156,wide:170},2:{avg:185,wide:200},room:{avg:45,wide:45}}},
+    45:{expand:{0:{avg:155,wide:165},1:{avg:185,wide:195},2:{avg:225,wide:240},room:{avg:53,wide:53}},normal:{0:{avg:150,wide:160},1:{avg:175,wide:190},2:{avg:205,wide:215},room:{avg:50,wide:50}}},
+    48:{expand:{0:{avg:180,wide:195},1:{avg:210,wide:225},2:{avg:245,wide:260},room:{avg:58,wide:58}},normal:{0:{avg:170,wide:185},1:{avg:200,wide:210},2:{avg:225,wide:240},room:{avg:53,wide:53}}},
+    52:{expand:{0:{avg:185,wide:195},1:{avg:225,wide:245},2:{avg:265,wide:280},room:{avg:62,wide:62}},normal:{0:{avg:170,wide:185},1:{avg:220,wide:230},2:{avg:255,wide:265},room:{avg:60,wide:60}}}
+  };
+  var PYEONG_LIST = [18,22,24,30,33,34,35,39,42,45,48,52];
+
+  function is1000(p) { return p.key.indexOf('mat1000') === 0; }
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function man(n) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만원'; }
+
+  function calcQtyFromPyeong(py, si, useWide, expand) {
+    var key = useWide ? 'wide' : 'avg', et = expand ? 'expand' : 'normal';
+    if (PYEONG_DATA[py] && PYEONG_DATA[py][et][si]) return PYEONG_DATA[py][et][si][key];
+    if (py <= PYEONG_LIST[0]) { var f = PYEONG_LIST[0]; return Math.round(PYEONG_DATA[f][et][si][key] * (py / f)); }
+    if (py >= PYEONG_LIST[PYEONG_LIST.length - 1]) { var l = PYEONG_LIST[PYEONG_LIST.length - 1]; return Math.round(PYEONG_DATA[l][et][si][key] * (py / l)); }
+    var lower = PYEONG_LIST[0], upper = PYEONG_LIST[PYEONG_LIST.length - 1];
+    for (var i = 0; i < PYEONG_LIST.length - 1; i++) { if (PYEONG_LIST[i] <= py && py <= PYEONG_LIST[i + 1]) { lower = PYEONG_LIST[i]; upper = PYEONG_LIST[i + 1]; break; } }
+    var lv = PYEONG_DATA[lower][et][si][key], uv = PYEONG_DATA[upper][et][si][key], r = (py - lower) / (upper - lower);
+    return Math.round(lv + (uv - lv) * r);
+  }
+  // 1M 매트 넓은 편 여유분: 29평 이하 +2장, 30평 이상 +3장 (500매트는 그대로)
+  function wideExtra1000(py) { return py >= 30 ? 3 : 2; }
+  function scopeQty(p, c, wide) {
+    var base = calcQtyFromPyeong(c.py, c.scope, wide, c.expand);
+    return is1000(p) ? Math.ceil(base / 4) + (wide ? wideExtra1000(c.py) : 0) : base;
+  }
+  function smallRoom(p, c, wide) {
+    if (!c.rooms || c.rooms <= 0 || c.py <= 0) return { qty: 0, cost: 0 };
+    var base500 = c.rooms * calcQtyFromPyeong(c.py, 'room', wide, c.expand);
+    var qty = is1000(p) ? Math.max(1, Math.round(base500 / 4)) : base500;
+    return { qty: qty, cost: qty * p.price };
+  }
+  /* 견적 숫자 계산. c = {py, expand, scope(0~2), rooms}, ben = {혜택key: true/false} (없으면 전체 적용)
+     1단계(결제 시 할인: 쿠폰·공동구매·온누리) → 2단계(시공 후 환급: 후기 이벤트) */
+  function compute(p, c, wide, ben) {
+    var qty = scopeQty(p, c, wide), price = p.price, matCost = price * qty;
+    var threshold = is1000(p) ? INSTALL_THRESHOLD_1000 : INSTALL_THRESHOLD_500;
+    var sr = smallRoom(p, c, wide), totalQty = qty + sr.qty;
+    var installFee = totalQty <= threshold ? INSTALL_FEE : 0;
+    var totalMatCost = matCost + sr.cost;
+    var p1d = 0, p2d = 0, hp2 = false, amt = {}, p1list = [];
+    BENEFITS.forEach(function (b) {
+      var d = b.type === 'fixed' ? b.discount : Math.round(totalMatCost * b.discount / 100);
+      amt[b.key] = d;
+      if (ben && ben[b.key] === false) return;
+      if (b.phase === 1) { p1d += d; p1list.push({ name: b.name, label: b.label }); } else { p2d += d; hp2 = true; }
+    });
+    var before = totalMatCost + installFee, total = Math.max(0, before - p1d);
+    var ft = Math.max(0, total - p2d);
+    var couponOn = !(ben && ben.review_contract === false);
+    return {
+      wide: !!wide, qty: qty, price: price, matCost: matCost, srQty: sr.qty, srCost: sr.cost, totalQty: totalQty,
+      installFee: installFee, totalMatCost: totalMatCost, before: before, amt: amt, p1d: p1d, p2d: p2d, hp2: hp2, p1list: p1list,
+      total: total, perSheet: totalQty > 0 ? Math.round(total / totalQty) : 0,
+      ft: ft, fps: totalQty > 0 ? Math.round(ft / totalQty) : 0,
+      payDay: Math.max(0, before - (couponOn ? amt.review_contract : 0)),   // 시공 당일 결제 금액 = 정가 합계(+소량 시공비) − 계약후기 쿠폰
+      sizeLabel: p.label || ((is1000(p) ? '1m ' : 'TPU 500 ') + p.thickness)
+    };
+  }
+  // {a:평균, w:넓은 편} — 두 기준 장수가 같거나 소량 시공비 경계로 넓은 편이 더 싸게 나오면 null(평균만 표시)
+  function range(p, c, ben) {
+    var a = compute(p, c, false, ben), w = compute(p, c, true, ben);
+    if (w.totalQty <= a.totalQty || w.total <= a.total) return null;
+    return { a: a, w: w };
+  }
+  function productLine(p) {
+    var m = (p.name.match(/^(TPU|PU|TPO)/) || [])[1] || 'TPU';
+    return m + ' · ' + (is1000(p) ? '100cm × 100cm' : '50cm × 50cm') + ' · 두께 ' + (parseInt(p.thickness, 10) / 10).toFixed(1) + 'cm';
+  }
+  return { PRODUCTS: PRODUCTS, BENEFITS: BENEFITS, SCOPE_NAMES: SCOPE_NAMES, compute: compute, range: range, scopeQty: scopeQty, smallRoom: smallRoom, is1000: is1000, won: won, man: man, productLine: productLine };
+})();
+
+/* ── 결제 금액 3단계 예시 (가격 공개 구간): 34평 확장형 · 거실+복도+주방 · TPU 1000매트 22T 평균 장수 ── */
+(function () {
+  var p = DQ.PRODUCTS.filter(function (x) { return x.key === 'mat1000_22'; })[0];
+  var q = DQ.compute(p, { py: 34, expand: true, scope: 2, rooms: 0 }, false, null);
+  function set(id, t) { var e = document.getElementById(id); if (e) e.innerHTML = t; }
+  set('pxProduct', p.name + ' ' + p.thickness + ' ' + q.totalQty + '장 기준');
+  set('pxPay', DQ.won(q.payDay));
+  set('pxPaySub', DQ.won(q.price) + ' × ' + q.qty + '장 − 계약후기 쿠폰 5만원<br>부가세·시공비 포함');
+  set('pxOnnuri', '−' + DQ.won(q.amt.onnuri));
+  set('pxGroup', '−' + DQ.won(q.amt.group_buy));
+  set('pxReview', '최대 −' + DQ.won(q.amt.review_event));
+  set('pxFinal', DQ.won(q.ft));
+  set('pxPer', '장당 ' + DQ.won(q.fps));
+})();
+
+/* ═══════════════════════════════════════════════════════════════
+   단계형 견적 화면 (DOLBOM Quote Guide 양식)
+   1 집 정보(평수·확장) → 2 시공 범위(+작은방) → 3 제품 선택 → 결과
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  var root = document.getElementById('dolbom-quote-guide');
+  if (!root) return;
+  var $ = function (s) { return root.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var steps = $$('[data-step]');
+  var won = DQ.won;
+  var OPT = [   // 2번 칸(조건이 맞으면 더 받는 혜택)에서 켜고 끄는 혜택 — 계약후기 쿠폰은 1번 금액에 항상 반영
+    { key: 'onnuri',       name: '온누리상품권으로 결제', desc: '디지털온누리 앱에서 7% 할인 구매' },
+    { key: 'group_buy',    name: '5인 공동구매',         desc: '5인 이상 함께 시공 시 3%' },
+    { key: 'review_event', name: '후기 이벤트 캐시백',   desc: '시공 후 후기 작성 시 계좌로 입금', max: true }
+  ];
+  var state = { active: 1, area: '', expansion: null, houseDone: false, scope: null, scopeDone: false, rooms: 0, product: null, wide: false,
+                ben: { review_contract: true, onnuri: true, group_buy: true, review_event: true } };
+  var areaInput = $('#dq-area'), announcement = $('#dq-announcement');
+
+  function validArea() { return /^\d{1,3}$/.test(state.area) && Number(state.area) > 0; }
+  function cond() { return { py: parseInt(state.area, 10) || 0, expand: state.expansion === '확장형', scope: state.scope, rooms: state.rooms }; }
+  function houseOk() { return state.houseDone && validArea() && state.expansion !== null; }
+  function done(n) { return n === 1 ? houseOk() : n === 2 ? (state.scopeDone && state.scope !== null) : state.product !== null; }
+  function allDone() { return done(1) && done(2) && done(3); }
+  function scopeLabel() { return DQ.SCOPE_NAMES[state.scope].replace(/\+/g, ' + ') + (state.rooms ? ' · 작은방 ' + state.rooms + '개 추가' : ''); }
+  function summary(n) {
+    if (n === 1) return Number(state.area) + '평 · ' + state.expansion;
+    if (n === 2) return scopeLabel();
+    var p = DQ.PRODUCTS[state.product]; return p.name + ' ' + p.thickness + ' · 장당 ' + won(p.price);
+  }
+  function announce(m) { announcement.textContent = m; }
+  function presetBase() { return Number(state.area) + '평 ' + state.expansion + ' ' + DQ.SCOPE_NAMES[state.scope]; }
+
+  // 3단계 제품 목록을 그림 (집 정보·범위가 정해져 있으면 제품마다 우리 집 예상 금액 표시)
+  function renderProducts() {
+    var box = $('#dq-products'), c = cond(), ready = houseOk() && state.scope !== null, html = '';
+    DQ.PRODUCTS.forEach(function (p, i) {
+      var est = '', per = '장당 ' + won(p.price);
+      if (ready) { var q = DQ.compute(p, c, false, null); est = '약 ' + DQ.man(q.ft); per = q.totalQty + '장 · 장당 ' + won(p.price); }
+      html += '<button type="button" class="dq-product" data-product="' + i + '" aria-pressed="' + (state.product === i) + '"' + (state.active === 3 ? '' : ' disabled') + '>' + (p.isNew ? '<span class="dq-pl-new">NEW</span>' : '') +
+        '<span class="dq-pl-main"><span class="dq-pl-name">' + p.name + ' ' + p.thickness + '<span class="dq-pl-tag">' + p.tag + '</span></span>' +
+        '<span class="dq-pl-sub">' + p.sub + '</span></span>' +
+        '<span class="dq-pl-price">' + (est ? '<span class="dq-pl-est">' + est + '</span>' : '') + '<span class="dq-pl-per">' + per + '</span></span></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function render() {
+    steps.forEach(function (section) {
+      var n = Number(section.dataset.step), isActive = state.active === n, isDone = done(n);
+      var status = isActive ? 'active' : isDone ? 'done' : 'waiting';
+      section.dataset.state = status;
+      section.querySelector('.dq-body').hidden = !isActive;
+      section.querySelector('.dq-step-number').textContent = isDone && !isActive ? '✓' : String(n);
+      var tag = section.querySelector('.dq-state-tag');
+      tag.hidden = isDone && !isActive;
+      tag.textContent = isActive ? (n === 1 ? (isDone ? '수정 중' : '여기부터 시작') : n === 2 ? '지금 선택' : '마지막 선택') : '선택 대기';
+      section.querySelector('.dq-edit').hidden = !(isDone && !isActive);
+      var sum = section.querySelector('.dq-summary');
+      sum.hidden = !isDone || isActive;
+      sum.textContent = isDone ? summary(n) : '';
+      var wait = section.querySelector('.dq-wait-copy');
+      if (wait) wait.hidden = status !== 'waiting';
+      var progress = $('[data-progress="' + n + '"]');
+      progress.classList.toggle('dq-current', isActive);
+      progress.classList.toggle('dq-finished', isDone && !isActive);
+      if (isActive) progress.setAttribute('aria-current', 'step'); else progress.removeAttribute('aria-current');
+      progress.querySelector('.dq-dot').textContent = isDone && !isActive ? '✓' : String(n);
+    });
+    renderProducts();
+    steps.forEach(function (section) {
+      var on = state.active === Number(section.dataset.step);
+      Array.prototype.forEach.call(section.querySelectorAll('.dq-body button, .dq-body input'), function (el) { el.disabled = !on; });
+    });
+    $$('[data-area]').forEach(function (b) { b.setAttribute('aria-pressed', String(validArea() && Number(b.dataset.area) === Number(state.area))); });
+    $$('[data-expand]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.expand === state.expansion)); });
+    $$('[data-scope]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.scope) === state.scope)); });
+    // 2단계: 범위별 예상 장수(1m 매트 · 평균) — 어느 범위가 얼마나 늘어나는지 미리 비교
+    var c = cond(), ref = DQ.PRODUCTS[3];
+    $$('[data-scope-qty]').forEach(function (el) {
+      el.textContent = (validArea() && state.expansion) ? '약 ' + DQ.scopeQty(ref, { py: c.py, expand: c.expand, scope: Number(el.dataset.scopeQty), rooms: 0 }, false) + '장' : '';
+    });
+    var rn = $('#dq-room-note');
+    if (rn) rn.textContent = (validArea() && state.expansion) ? '1개당 1m 매트 약 ' + DQ.smallRoom(ref, { py: c.py, expand: c.expand, rooms: 1 }, false).qty + '장' : '';
+    $('#dq-next-area').disabled = state.active !== 1 || !validArea() || !state.expansion;
+    $('#dq-next-scope').disabled = state.active !== 2 || state.scope === null;
+    $('#dq-minus-room').disabled = state.active !== 2 || state.rooms === 0;
+    $('#dq-plus-room').disabled = state.active !== 2 || state.rooms >= 5;
+    $('#dq-room-value').textContent = state.rooms + '개';
+    var show = state.active === 0 && allDone();
+    $('#dq-result').hidden = !show;
+    $('#dq-footer').hidden = show;
+    if (show) renderResult();
+  }
+
+  function currentQuote() {
+    var p = DQ.PRODUCTS[state.product], c = cond(), r = DQ.range(p, c, state.ben);
+    if (!r && state.wide) state.wide = false;
+    return { p: p, c: c, r: r, q: DQ.compute(p, c, state.wide, state.ben) };
+  }
+
+  function renderResult() {
+    var x = currentQuote(), p = x.p, q = x.q, r = x.r;
+    $('#dq-r-preset').textContent = Number(state.area) + '평 ' + state.expansion + ' · ' + scopeLabel();
+    $('#dq-r-product').textContent = p.name + ' ' + p.thickness + ' · 장당 ' + won(p.price);
+    var qe = $('#dq-r-qty'); qe.textContent = '예상 ' + q.totalQty + '장'; qe.hidden = !!r;
+    var tiles = $('#dq-tiles'); tiles.hidden = !r;
+    if (r) {
+      $('#dq-tile-avg-q').textContent = '예상 ' + r.a.totalQty + '장';  $('#dq-tile-avg-p').textContent = won(r.a.ft);
+      $('#dq-tile-wide-q').textContent = '예상 ' + r.w.totalQty + '장'; $('#dq-tile-wide-p').textContent = won(r.w.ft);
+      $('#dq-tile-avg').setAttribute('aria-pressed', String(!state.wide));
+      $('#dq-tile-wide').setAttribute('aria-pressed', String(state.wide));
+    }
+    $('#dq-pay').textContent = won(q.payDay);
+    var sub = won(q.price) + ' × ' + q.qty + '장';
+    if (q.srQty > 0) sub += ' + 작은방 ' + q.srQty + '장';
+    sub += ' − 계약후기 쿠폰 5만원<br>' + (q.installFee > 0 ? '부가세 포함 · 소량 시공비 10만원 포함' : '부가세·시공비 포함');
+    $('#dq-pay-sub').innerHTML = sub;
+    var onCount = 0, html = '';
+    OPT.forEach(function (o) {
+      var on = state.ben[o.key] !== false; if (on) onCount++;
+      html += '<label class="p3-check' + (on ? '' : ' off') + '"><input type="checkbox" data-ben="' + o.key + '"' + (on ? ' checked' : '') + '><i></i>' +
+        '<span class="nm">' + o.name + '<small>' + o.desc + '</small></span>' +
+        '<span class="am">' + (on ? (o.max ? '최대 ' : '') + '−' + won(q.amt[o.key]) : '미적용') + '</span></label>';
+    });
+    $('#dq-benefits').innerHTML = html;
+    $('#dq-final-label').textContent = onCount === OPT.length ? '혜택 모두 적용 시' : onCount === 0 ? '추가 혜택 없이 결제 시' : '선택한 혜택 적용 시';
+    $('#dq-per').textContent = '장당 ' + won(q.fps);
+    $('#dq-final').textContent = won(q.ft);
+    $('#dq-final-sub').textContent = (onCount === OPT.length ? '혜택 모두 적용 시' : onCount === 0 ? '추가 혜택을 적용하지 않은' : '선택한 혜택 적용 시') + ' 예상 금액입니다. (부가세·시공비 포함)';
+  }
+
+  function go(n, focusSelector) {
+    state.active = n;
+    steps.forEach(function (s) { s.classList.remove('dq-attention'); });
+    render();
+    var section = $('[data-step="' + n + '"]');
+    void section.offsetWidth;
+    section.classList.add('dq-attention');
+    if (focusSelector) { var f = $(focusSelector); if (f) f.focus({ preventScroll: true }); }
+    reveal(section);
+  }
+  // 다음 칸이 화면 밖이면 보이는 위치로만 살짝 이동
+  function reveal(el) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (r.top < 60 || r.top > vh * 0.55) window.scrollTo({ top: window.scrollY + r.top - 70, behavior: 'smooth' });
+  }
+  function finish() {
+    state.active = 0;
+    steps.forEach(function (s) { s.classList.remove('dq-attention'); });
+    render();
+    var res = $('#dq-result');
+    var r = res.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (r.bottom > vh || r.top < 60) window.scrollTo({ top: window.scrollY + r.top - 64, behavior: 'smooth' });
+    var x = currentQuote();
+    announce('예상 견적이 나왔어요. ' + $('#dq-final-label').textContent + ' ' + won(x.q.ft));
+    if (window.dolbomTrack) window.dolbomTrack('quote_calculated', { product: x.p.key, qty: x.q.totalQty, value: x.q.ft, preset: presetBase() });
+  }
+  // 한 칸을 끝냈을 때: 아직 안 한 다음 칸으로, 다 했으면 결과로
+  function advance(from) {
+    if (from === 1) { if (!done(2)) return go(2, '[data-scope]'); }
+    if (from <= 2) { if (!done(3)) return go(3, '[data-product]'); }
+    finish();
+  }
+
+  areaInput.addEventListener('input', function () {
+    var v = areaInput.value.replace(/[^\d]/g, '');
+    if (v !== areaInput.value) areaInput.value = v;
+    state.area = v; state.houseDone = false;
+    var invalid = state.area !== '' && !validArea();
+    areaInput.setAttribute('aria-invalid', String(invalid));
+    $('#dq-area-error').hidden = !invalid;
+    render();
+  });
+  areaInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !$('#dq-next-area').disabled) { e.preventDefault(); $('#dq-next-area').click(); }
+  });
+  $$('[data-area]').forEach(function (b) { b.addEventListener('click', function () {
+    state.area = b.dataset.area; state.houseDone = false; areaInput.value = state.area;
+    areaInput.setAttribute('aria-invalid', 'false'); $('#dq-area-error').hidden = true;
+    render();
+    announce(state.area + '평 선택. ' + (state.expansion ? '시공 범위 선택하기를 눌러주세요.' : '확장 여부를 선택해주세요.'));
+  }); });
+  $$('[data-expand]').forEach(function (b) { b.addEventListener('click', function () {
+    state.expansion = b.dataset.expand; state.houseDone = false;
+    render();
+    announce(state.expansion + ' 선택. ' + (validArea() ? '시공 범위 선택하기를 눌러주세요.' : '평수를 입력해주세요.'));
+  }); });
+  $('#dq-next-area').addEventListener('click', function () {
+    if (!validArea() || !state.expansion) return;
+    state.houseDone = true; areaInput.blur();
+    announce('집 정보 입력 완료.');
+    advance(1);
+  });
+  $$('[data-scope]').forEach(function (b) { b.addEventListener('click', function () {
+    state.scope = Number(b.dataset.scope); state.scopeDone = false;
+    render();
+    announce(DQ.SCOPE_NAMES[state.scope] + ' 선택. 제품 선택하기를 눌러주세요.');
+  }); });
+  $('#dq-minus-room').addEventListener('click', function () { state.rooms = Math.max(0, state.rooms - 1); render(); });
+  $('#dq-plus-room').addEventListener('click', function () { state.rooms = Math.min(5, state.rooms + 1); render(); });
+  $('#dq-next-scope').addEventListener('click', function () {
+    if (state.scope === null) return;
+    state.scopeDone = true;
+    announce('시공 범위 선택 완료.');
+    advance(2);
+  });
+  $('#dq-products').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-product]') : null;
+    if (!b || b.disabled) return;
+    state.product = Number(b.dataset.product);
+    finish();
+  });
+  $$('[data-edit]').forEach(function (b) { b.addEventListener('click', function () {
+    var n = Number(b.dataset.edit);
+    for (var k = 1; k < n; k++) { if (!done(k)) { n = k; break; } }   // 앞 단계가 비어 있으면 그 단계부터
+    go(n, n === 1 ? null : n === 2 ? '[data-scope]' : '[data-product]');
+    announce(n + '단계 수정. 기존 선택 내용이 유지됐어요.');
+  }); });
+  $('#dq-tile-avg').addEventListener('click', function () { state.wide = false; renderResult(); });
+  $('#dq-tile-wide').addEventListener('click', function () { state.wide = true; renderResult(); });
+  $('#dq-benefits').addEventListener('change', function (e) {
+    var k = e.target && e.target.getAttribute('data-ben'); if (!k) return;
+    state.ben[k] = e.target.checked; renderResult();
+  });
+
+  /* ── 카톡 상담용 견적 문구 (quote-test.html 복사 문구와 같은 형식) ── */
+  function buildText() {
+    var x = currentQuote(), p = x.p, r = x.r;
+    var t = '돌봄매트 체감가\n────────────────\n';
+    t += '🏠 ' + presetBase() + (state.rooms > 0 ? ' + 작은방 ' + state.rooms + '개' : '') + '\n■ ' + p.name + ' ' + p.thickness + p.spec + ' · 장당 ' + won(p.price) + '\n';
+    if (x.q.p1list.length > 0) t += '■ 적용 혜택: ' + x.q.p1list.map(function (b) { return b.name + ' ' + b.label; }).join(', ') + '\n';
+    function block(title, q) {
+      var b = '\n▶ ' + title + ' · ' + q.qty + '장' + (q.srQty > 0 ? ' + 작은방 ' + q.srQty + '장' : '') + '\n  매트 비용  ' + won(q.matCost + q.srCost) + '\n';
+      b += '  시공비  ' + (q.installFee > 0 ? '+' + won(q.installFee) : '없음') + '\n'; if (q.p1d > 0) b += '  혜택 할인  -' + won(q.p1d) + '\n';
+      b += '  예상 체감가  ' + won(q.total) + ' (' + q.sizeLabel + ' 장당 ' + won(q.perSheet) + ')\n';
+      if (q.hp2) b += '  ★ 후기 이벤트 참여 시  ' + won(q.ft) + ' (장당 ' + won(q.fps) + ')\n'; return b;
+    }
+    t += r ? block('평균', r.a) + block('거실이 넓은 편', r.w) : block('예상', x.q);
+    t += '\n────────────────\n* 같은 평수라도 거실 구조에 따라 장수가 달라집니다\n* 실제 시공 후 수량에 맞춰 결제됩니다\n';
+    return t + '\n궁금한 점은 언제든 문의해주세요!';
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { legacyCopy(text); });
+    legacyCopy(text); return Promise.resolve();
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+  }
+  var toastEl = document.getElementById('qmToast'), toastTimer = null;
+  function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200); }
+  function openKakao() {
+    if (window.dolbomTrack) window.dolbomTrack('kakao_channel_click', { event_category: 'engagement', event_label: '카톡 채널 (홈페이지 견적)', page_path: location.pathname });
+    copyText(buildText()).then(function () {
+      toast('✅ 견적 복사 완료! 카톡에 붙여넣기 해주세요');
+      setTimeout(function () { window.open('https://pf.kakao.com/_UMyBK/chat', '_blank'); }, 800);
+    });
+  }
+  $('#dq-kakao').addEventListener('click', openKakao);
+
+  /* ── 견적서 한 장 저장 (이미지) ── */
+  var modal = document.getElementById('quoteModal'), mImg = document.getElementById('qmImg'), mLoad = document.getElementById('qmLoad'),
+      mHint = document.getElementById('qmHint'), mDl = document.getElementById('qmDownload'), dataUrl = null;
+  var isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('qmClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  document.getElementById('qmKakao').addEventListener('click', openKakao);
+  function copyOnly() { copyText(buildText()).then(function () { toast('✅ 견적 내용 복사 완료! 견적서를 길게 눌러 저장하세요'); }); }
+  mHint.addEventListener('click', copyOnly);
+  mImg.addEventListener('click', copyOnly);
+  mDl.addEventListener('click', function () {
+    if (!dataUrl) return;
+    if (window.dolbomTrack) window.dolbomTrack('quote_download', { event_category: 'conversion', event_label: '견적서 다운로드 (홈페이지)', page_path: location.pathname });
+    var a = document.createElement('a'); a.href = dataUrl; a.download = '돌봄매트_견적서.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    copyText(buildText()); toast('✅ 저장 완료! 견적 내용도 복사됐어요');
+  });
+  function loadH2C() {
+    if (window.html2canvas) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+  function sheetHtml() {
+    var x = currentQuote(), p = x.p, r = x.r, q = x.q, d = new Date();
+    var date = d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
+    function col(title, v, on) {
+      return '<div class="qs-col' + (on ? ' on' : '') + '"><div class="t">' + title + '</div><div class="q">예상 ' + v.totalQty + '장</div><dl>' +
+        '<dt>시공 당일 결제 금액</dt><dd>' + won(v.payDay) + '</dd><dt>혜택 적용 후 예상 부담액</dt><dd class="f">' + won(v.ft) + '</dd></dl></div>';
+    }
+    var h = '<div class="qs-brand"><b>DOLBOM</b><span>' + date + ' 기준</span></div><h4>우리 집 예상 견적</h4>';
+    h += '<div class="qs-cond">' + Number(state.area) + '평 ' + state.expansion + ' · ' + scopeLabel() + '<br>' + p.name + ' ' + p.thickness + ' (' + DQ.productLine(p).replace(/^[A-Z]+ · /, '') + ') · 장당 ' + won(p.price) + '</div>';
+    h += '<div class="qs-cols">' + (r ? col('평균', r.a, !state.wide) + col('거실이 넓은 편', r.w, state.wide) : col('예상 수량', q, true)) + '</div>';
+    h += '<div class="qs-sec">상세 내역' + (r ? ' · ' + (state.wide ? '거실이 넓은 편' : '평균') + ' 기준' : '') + '</div>';
+    h += '<div class="qs-row"><span>' + p.name + ' ' + p.thickness + ' ' + won(q.price) + ' × ' + q.qty + '장</span><span>' + won(q.matCost) + '</span></div>';
+    if (q.srCost > 0) h += '<div class="qs-row"><span>작은방 ' + state.rooms + '개 (' + q.srQty + '장)</span><span>' + won(q.srCost) + '</span></div>';
+    h += '<div class="qs-row"><span>시공비' + (q.installFee > 0 ? ' (소량 추가)' : '') + '</span><span>' + (q.installFee > 0 ? won(q.installFee) : '없음') + '</span></div>';
+    h += '<div class="qs-row"><span>계약후기 쿠폰</span><span>−' + won(q.amt.review_contract) + '</span></div>';
+    h += '<div class="qs-row sum"><span>시공 당일 결제 금액</span><span>' + won(q.payDay) + '</span></div>';
+    OPT.forEach(function (o) { if (state.ben[o.key] !== false) h += '<div class="qs-row"><span>' + o.name + '</span><span>' + (o.max ? '최대 ' : '') + '−' + won(q.amt[o.key]) + '</span></div>'; });
+    h += '<div class="qs-row sum"><span>혜택 적용 후 예상 부담액</span><span>' + won(q.ft) + '</span></div>';
+    h += '<div class="qs-row"><span>' + q.sizeLabel + ' 장당 체감가</span><span>' + won(q.fps) + '</span></div>';
+    h += '<div class="qs-note">· 부가세 포함 금액이며, 실제 시공한 장수만큼만 결제됩니다.<br>· 같은 평수라도 구조에 따라 장수가 달라질 수 있습니다.<br>· 1000매트 24장·500매트 99장 이하 시공 시 시공비 10만원이 추가됩니다.</div>';
+    h += '<div class="qs-foot"><b>돌봄매트</b> · www.dolbommat.com<br>카카오톡 채널 \'돌봄매트\' · 0507-1345-4146</div>';
+    return h;
+  }
+  $('#dq-save').addEventListener('click', function () {
+    if (window.dolbomTrack) window.dolbomTrack('quote_save', { event_category: 'conversion', event_label: '견적서 저장 (홈페이지)', page_path: location.pathname });
+    dataUrl = null; mImg.style.display = 'none'; mImg.src = ''; mHint.style.display = 'none'; mDl.style.display = 'none'; mLoad.style.display = 'block';
+    modal.classList.add('open'); document.body.style.overflow = 'hidden';
+    var sheet = document.getElementById('quoteSheet'); sheet.innerHTML = sheetHtml();
+    loadH2C().then(function () { return window.html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true }); })
+      .then(function (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+        mLoad.style.display = 'none'; mImg.src = dataUrl; mImg.style.display = 'block';
+        mHint.style.display = isMobile ? 'block' : 'none'; mDl.style.display = isMobile ? 'none' : 'block';
+      })
+      .catch(function () {   // 이미지 생성이 안 되면 문구 복사로 대신
+        closeModal(); copyText(buildText()).then(function () { toast('견적서 이미지를 만들지 못해 견적 내용을 복사했어요'); });
+      });
+  });
+
+  // 검증·확인용 (콘솔에서 DQ_UI.state 로 현재 선택 확인)
+  window.DQ_UI = { state: state, buildText: buildText, render: render };
+  render();
+})();
+</script>
+</body>
+</html>
