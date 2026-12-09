@@ -757,18 +757,27 @@ body.pv-open{overflow:hidden}
 #dolbom-quote-guide .dq-pt small{display:none}
 #dolbom-quote-guide .pc-only{display:none}
 #dolbom-quote-guide .dq-result.is-stale{opacity:.45}
-/* ── 견적서 이미지 저장 창 (견적 모달 표준: 모바일=길게 눌러 저장 안내+카톡 / PC=다운로드+카톡) ── */
-.qm{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;background:rgba(0,0,0,.85);overflow-y:auto}
+/* ── 견적서 이미지 창: 스크롤 없이 한 화면 — 얇은 제목 줄 / 견적서(남는 높이에 맞춰 크기 조절) / 버튼 한 줄
+      휴대폰 = [사진 저장·공유](되는 기기만) [카톡 상담] + 길게 눌러 저장 안내 · PC = [이미지 내려받기] [카톡 상담] ── */
+.qm{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:10px 12px;background:rgba(0,0,0,.78)}
 .qm.open{display:flex}
-.qm-card{position:relative;width:100%;max-width:460px;background:#fff;border-radius:20px;padding:20px 18px 18px;text-align:center}
-.qm-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:16px;color:#444;cursor:pointer}
-.qm-load{padding:70px 0;font-size:14px;color:#666}
-.qm-load::before{content:'';display:block;width:44px;height:44px;margin:0 auto 14px;border:4px solid #E8F5E9;border-top-color:#2E7D32;border-radius:50%;animation:qmSpin .8s linear infinite}
+.qm-card{display:flex;flex-direction:column;width:100%;max-width:400px;max-height:100%;background:#fff;border-radius:20px;overflow:hidden}
+.qm-bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px}
+.qm-bar b{font-size:15px;font-weight:750;letter-spacing:-0.03em;color:#1d1d1f}
+.qm-close{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:0;background:#F1F0EC;color:#444;cursor:pointer}
+.qm-close svg{width:15px;height:15px}
+.qm-body{flex:0 1 auto;min-height:0;padding:0 10px 10px;text-align:center}
+.qm-load{padding:90px 0;font-size:14px;color:#666}
+.qm-load::before{content:'';display:block;width:40px;height:40px;margin:0 auto 14px;border:4px solid #E6EDDD;border-top-color:#5E7F4A;border-radius:50%;animation:qmSpin .8s linear infinite}
 @keyframes qmSpin{to{transform:rotate(360deg)}}
-.qm-img{display:none;width:100%;height:auto;border-radius:12px;border:1px solid #EDE9E0;margin-top:26px}
-.qm-hint{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#FFF8E1;border:1.5px solid #FFB300;font-size:13.5px;font-weight:700;color:#6D4C00;animation:hoPulseHint 1.6s ease-in-out infinite;cursor:pointer}
-.qm-dl{display:none;width:100%;margin-top:12px;min-height:50px;border:0;border-radius:12px;background:#2E7D32;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
-.qm-kakao{width:100%;margin-top:8px;min-height:50px;border:0;border-radius:12px;background:#FEE500;color:#3C1E1E;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.qm-img{display:none;width:auto;max-width:100%;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.10);-webkit-touch-callout:default}
+.qm-foot{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #EFEDE7;background:#fff;text-align:center}
+.qm-hint{display:none;grid-column:1 / -1;font-size:13.5px;font-weight:700;color:#3F5F2C;letter-spacing:-0.02em;line-height:1.4;cursor:pointer}
+.qm-hint.sub{font-size:12px;font-weight:500;color:#77736B}
+.qm-share,.qm-dl{display:none;min-height:48px;border:0;border-radius:13px;background:#1d1d1f;color:#fff;font-size:15px;font-weight:700;font-family:inherit;letter-spacing:-0.02em;cursor:pointer}
+.qm-kakao{min-height:48px;border:0;border-radius:13px;background:#FEE500;color:#3C1E1E;font-size:15px;font-weight:700;font-family:inherit;letter-spacing:-0.02em;cursor:pointer}
+.qm-foot.one .qm-kakao{grid-column:1 / -1}
+.qm :is(button):focus-visible{outline:2px solid #5E7F4A;outline-offset:2px}
 .qm-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);background:rgba(30,30,30,.95);color:#fff;padding:16px 26px;border-radius:14px;font-size:14.5px;font-weight:500;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88vw;text-align:center;word-break:keep-all}
 .qm-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 /* ── 시공 마감 사진 (선택 이유 구간) ── */
@@ -841,6 +850,13 @@ body.pv-open{overflow:hidden}
 .kk-msg time{font-size:10px;color:#56626E;white-space:nowrap}
 .kk-msg.me{justify-content:flex-end}
 .kk-msg.me p{border-radius:14px 3px 14px 14px;background:#FAE64B}
+
+/* ── 시공 안내 4단계: 동그라미 사이 점선
+      아이폰에서 1.5px 점선 테두리가 점 하나로만 그려져 동그라미에 꼬리가 달린 것처럼 보이던 것 → 테두리 대신 배경으로 점선을 그림
+      글이 길어 줄이 높아져도 선이 동그라미 안으로 들어오지 않게 동그라미를 줄 위쪽에 맞춤 ── */
+.dp-step{align-items:flex-start}
+.dp-step>div:last-child{align-self:center}
+.dp-step:not(:last-child)::before{bottom:0;width:2px;margin-left:-0.25px;padding:5px 0;border-left:0;background:repeating-linear-gradient(to bottom,#8FB7A0 0 4px,transparent 4px 8px) content-box}
 /* ═══════════════════════════════════════════════════════════════
    PC 화면 (가로 960px 이상) — 휴대폰용 세로 한 줄을 가운데 두는 대신 가로 폭을 씀
    · 순간 4칸 한 줄 + 사례 3칸 격자   · 결제 금액: 왼쪽 질문 / 오른쪽 영수증
@@ -1610,14 +1626,19 @@ window.momsCafeUrl=function(){
 </div>
 
 <!-- 견적서 저장 창 · 알림 -->
-<div class="qm" id="quoteModal" role="dialog" aria-modal="true" aria-label="견적서 저장">
+<div class="qm" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="qmTitle">
   <div class="qm-card">
-    <button type="button" class="qm-close" id="qmClose" aria-label="닫기">✕</button>
-    <div class="qm-load" id="qmLoad">견적서 이미지 생성 중...</div>
-    <img class="qm-img" id="qmImg" src="" alt="돌봄매트 견적서">
-    <div class="qm-hint" id="qmHint">👆 견적서를 길게 눌러 저장하세요</div>
-    <button type="button" class="qm-dl" id="qmDownload">📥 견적서 저장</button>
-    <button type="button" class="qm-kakao" id="qmKakao">💬 카톡 상담하기</button>
+    <div class="qm-bar" id="qmBar"><b id="qmTitle">견적서</b><button type="button" class="qm-close" id="qmClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="qm-body">
+      <div class="qm-load" id="qmLoad">견적서를 만들고 있어요</div>
+      <img class="qm-img" id="qmImg" src="" alt="돌봄매트 견적서">
+    </div>
+    <div class="qm-foot one" id="qmFoot">
+      <div class="qm-hint" id="qmHint">견적서를 길게 누르면 사진으로 저장돼요</div>
+      <button type="button" class="qm-share" id="qmShare">사진 저장 · 공유</button>
+      <button type="button" class="qm-dl" id="qmDownload">이미지 내려받기</button>
+      <button type="button" class="qm-kakao" id="qmKakao">카톡 상담</button>
+    </div>
   </div>
 </div>
 <div class="qm-toast" id="qmToast" role="status" aria-live="polite"></div>
@@ -2271,11 +2292,22 @@ var DQ = (function () {
   }
   $('#dq-kakao').addEventListener('click', openKakao);
 
-  /* ── 견적서 한 장 저장 (이미지) ── */
+  /* ── 견적서 한 장 저장 (이미지) ──
+     한 화면에 다 보이게: 위쪽 어두운 칸에 조건과 금액 두 가지, 아래 흰 칸에 그 금액이 나온 내역 (같은 금액을 두 번 적지 않음)
+     창에서는 스크롤 없이 견적서 전체가 보이도록 남는 높이에 맞춰 크기를 줄임(fitSheet) */
   var modal = document.getElementById('quoteModal'), mImg = document.getElementById('qmImg'), mLoad = document.getElementById('qmLoad'),
-      mHint = document.getElementById('qmHint'), mDl = document.getElementById('qmDownload'), dataUrl = null;
+      mHint = document.getElementById('qmHint'), mDl = document.getElementById('qmDownload'), mShare = document.getElementById('qmShare'),
+      dataUrl = null, shareFile = null;
   var isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  var mFoot = document.getElementById('qmFoot'), mBar = document.getElementById('qmBar');
   function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  // 견적서가 스크롤 없이 한 화면에 다 보이게: 창에서 제목 줄·버튼을 뺀 높이를 견적서의 최대 높이로 줌
+  function fitSheet() {
+    if (!modal.classList.contains('open')) return;
+    var cs = getComputedStyle(modal), room = modal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - mBar.offsetHeight - mFoot.offsetHeight - 14;
+    mImg.style.maxHeight = Math.max(260, Math.floor(room)) + 'px';
+  }
+  window.addEventListener('resize', fitSheet);
   document.getElementById('qmClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
@@ -2289,98 +2321,124 @@ var DQ = (function () {
     var a = document.createElement('a'); a.href = dataUrl; a.download = '돌봄매트_견적서.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
     copyText(buildText()); toast('견적서를 저장했어요. 견적 내용도 복사됐어요');
   });
+  // 휴대폰: 기기의 공유 창(사진에 저장·카톡 보내기)을 바로 엶. 지원하지 않는 브라우저에서는 이 버튼이 안 보이고 '길게 눌러 저장' 안내만 보임
+  mShare.addEventListener('click', function () {
+    if (!shareFile || !navigator.share) return;
+    if (window.dolbomTrack) window.dolbomTrack('quote_share', { event_category: 'conversion', event_label: '견적서 공유 (홈페이지)', page_path: location.pathname });
+    navigator.share({ files: [shareFile], title: '돌봄매트 견적서' }).catch(function (e) {
+      if (!e || e.name !== 'AbortError') toast('공유 창을 열지 못했어요. 견적서를 길게 눌러 저장해 주세요');
+    });
+  });
   /* 견적서 이미지는 이 페이지가 직접 그림 (canvas). 바깥 라이브러리(html2canvas)를 쓰지 않음
      — 홈페이지 전체(영상·사진 100여 장)를 복제하다가 휴대폰 브라우저에서 멈추던 문제를 없애기 위해 */
   var FONT = '"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var sheetText = '';   // 견적서에 실제로 쓴 글자 (글꼴을 이 글자만큼 미리 불러오기 위해 모음)
   function drawSheet() {
     var x = currentQuote(), p = x.p, r = x.r, q = x.q, d = new Date();
     var date = d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
-    var W = 400, PAD = 24, IN = W - PAD * 2, S = 2, GREEN = '#5E7F4A';
-    var cv = document.createElement('canvas'); cv.width = W * S; cv.height = 1600 * S;
-    var c = cv.getContext('2d'); c.scale(S, S); c.fillStyle = '#fff'; c.fillRect(0, 0, W, 1600); c.textBaseline = 'alphabetic';
-    var y = 0;
+    var W = 360, PAD = 20, IN = W - PAD * 2, S = 3, MAXH = 1200;
+    var INK = '#1C1C1E', GREEN = '#5E7F4A', LIME = '#CBE6A1', SOFT = '#F4F3EE', MUTED = '#77736B', BODY = '#33312C';
+    var cv = document.createElement('canvas'); cv.width = W * S; cv.height = MAXH * S;
+    var c = cv.getContext('2d'); c.scale(S, S); c.textBaseline = 'alphabetic';
+    var y = 0, used = [];
     function font(w, px) { c.font = w + ' ' + px + 'px ' + FONT; }
-    function text(t, xx, yy, color, align) { c.fillStyle = color; c.textAlign = align || 'left'; c.fillText(t, xx, yy); }
-    function wrap(t, maxW) {   // 낱말 단위로 줄바꿈
-      var out = [], line = '';
-      String(t).split(' ').forEach(function (w) { var n = line ? line + ' ' + w : w; if (line && c.measureText(n).width > maxW) { out.push(line); line = w; } else line = n; });
+    function text(t, xx, yy, color, align) { used.push(t); c.fillStyle = color; c.textAlign = align || 'left'; c.fillText(t, xx, yy); }
+    function width(t) { return c.measureText(t).width; }
+    function wrap(t, maxW, sep) {   // 낱말(또는 sep) 단위로 줄바꿈 — 금액이 혼자 다음 줄로 떨어지지 않게 묶음 단위로 넘김
+      var out = [], line = '', glue = sep || ' ';
+      String(t).split(glue).forEach(function (w) { var n = line ? line + glue + w : w; if (line && width(n) > maxW) { out.push(line); line = w; } else line = n; });
       if (line) out.push(line); return out;
     }
-    function rule(yy, color, wd, dash) { c.save(); c.strokeStyle = color; c.lineWidth = wd; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(PAD, yy); c.lineTo(W - PAD, yy); c.stroke(); c.restore(); }
-    function box(xx, yy, w, h, rad, fill, stroke) {
+    function rule(yy, color, x1, x2, dash) { c.save(); c.strokeStyle = color; c.lineWidth = 1; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, yy + 0.5); c.lineTo(x2, yy + 0.5); c.stroke(); c.restore(); }
+    function box(xx, yy, w, h, rad, fill) {
       c.beginPath(); c.moveTo(xx + rad, yy); c.arcTo(xx + w, yy, xx + w, yy + h, rad); c.arcTo(xx + w, yy + h, xx, yy + h, rad); c.arcTo(xx, yy + h, xx, yy, rad); c.arcTo(xx, yy, xx + w, yy, rad); c.closePath();
-      if (fill) { c.fillStyle = fill; c.fill(); } c.lineWidth = 1; c.strokeStyle = stroke; c.stroke();
+      c.fillStyle = fill; c.fill();
     }
-    function row(l, v, bold) {
-      font(bold ? 800 : 400, 13);
-      var lines = wrap(l, IN - c.measureText(v).width - 14);
-      lines.forEach(function (ln, k) { text(ln, PAD, y + 17 + k * 18, bold ? '#111' : '#333'); });
-      text(v, W - PAD, y + 17, bold ? '#111' : '#333', 'right');
-      y += 8 + lines.length * 18;
+    var onBen = OPT.filter(function (o) { return state.ben[o.key] !== false; });
+    var finalLabel = onBen.length === OPT.length ? '혜택 모두 적용 시' : onBen.length === 0 ? '' : '선택한 혜택 적용 시';
+    var TAG = { onnuri: '7%', group_buy: '3%', review_event: '후기 작성 시' };   // 혜택 조건을 이름 옆에 짧게
+
+    /* ① 어두운 칸: 누구 집·무슨 제품인지 → 두 가지 금액 (당일 결제 / 혜택 적용) */
+    c.fillStyle = INK; c.fillRect(0, 0, W, MAXH);
+    font(800, 13); var bx = PAD; 'DOLBOM'.split('').forEach(function (ch) { text(ch, bx, 31, '#fff'); bx += width(ch) + 2.4; });
+    font(500, 11); text('예상 견적서 · ' + date, W - PAD, 31, 'rgba(255,255,255,.55)', 'right');
+    y = 42;
+    font(800, 21); text((r && state.wide ? '거실이 넓은 ' : '') + Number(state.area) + '평 ' + state.expansion, PAD, y + 21, '#fff'); y += 29;
+    font(500, 13.5); wrap(scopeLabel(), IN, ' · ').forEach(function (ln) { text(ln, PAD, y + 14, 'rgba(255,255,255,.86)'); y += 19; });
+    font(400, 12);
+    wrap([p.name + ' ' + p.thickness, DQ.productLine(p).replace(/^[A-Z]+ · /, '').replace(/cm × /, '×'), '장당 ' + won(p.price)].join(' · '), IN, ' · ')
+      .forEach(function (ln) { text(ln, PAD, y + 14, 'rgba(255,255,255,.58)'); y += 18; });
+    y += 11; rule(y, 'rgba(255,255,255,.2)', PAD, W - PAD, [3, 4]); y += 15;
+    font(600, 12.5); text('시공 당일 결제 금액', PAD, y + 13, 'rgba(255,255,255,.78)'); y += 19;
+    font(700, 15); text('예상 ' + q.totalQty + '장', PAD, y + 33, 'rgba(255,255,255,.9)');
+    font(900, 34); text(won(q.payDay), W - PAD, y + 33, '#fff', 'right'); y += 43;
+    if (finalLabel) {
+      y += 6; box(PAD, y, IN, 48, 12, 'rgba(255,255,255,.08)');
+      font(600, 12.5); text(finalLabel, PAD + 13, y + 21, 'rgba(255,255,255,.86)');
+      font(400, 11); text('장당 ' + won(q.fps), PAD + 13, y + 37, 'rgba(255,255,255,.5)');
+      font(800, 21); text(won(q.ft), W - PAD - 13, y + 32, LIME, 'right');
+      y += 48;
     }
-    // 머리: 브랜드 · 날짜
-    font(800, 17); var bx = PAD; 'DOLBOM'.split('').forEach(function (ch) { text(ch, bx, 42, '#222'); bx += c.measureText(ch).width + 2.4; });
-    font(400, 11.5); text(date + ' 기준', W - PAD, 42, '#777', 'right');
-    rule(53, '#222', 2); y = 53;
-    font(800, 20); text('우리 집 예상 견적', PAD, y + 38, '#222'); y += 50;
-    font(400, 13.5);
-    wrap(Number(state.area) + '평 ' + state.expansion + ' · ' + scopeLabel(), IN).concat(wrap(p.name + ' ' + p.thickness + ' (' + DQ.productLine(p).replace(/^[A-Z]+ · /, '') + ') · 장당 ' + won(p.price), IN))
-      .forEach(function (ln) { text(ln, PAD, y + 15, '#444'); y += 21; });
-    y += 12;
-    // 평균 / 거실이 넓은 편 (또는 예상 수량 한 칸)
-    var cols = r ? [['평균', r.a, !state.wide], ['거실이 넓은 편', r.w, state.wide]] : [['예상 수량', q, true]];
-    var cw = (IN - (cols.length - 1) * 8) / cols.length, ch = 132;
-    cols.forEach(function (col, k) {
-      var cx = PAD + k * (cw + 8), v = col[1], on = col[2];
-      box(cx + 0.5, y + 0.5, cw - 1, ch - 1, 12, on ? '#F4F8EE' : '#fff', on ? GREEN : '#DDD');
-      font(700, 12); text(col[0], cx + 12, y + 24, GREEN);
-      font(800, 15); text('예상 ' + v.totalQty + '장', cx + 12, y + 45, '#222');
-      font(400, 11); text('시공 당일 결제 금액', cx + 12, y + 66, '#777');
-      font(800, 15); text(won(v.payDay), cx + 12, y + 84, '#222');
-      font(400, 11); text('혜택 적용 후 예상 부담액', cx + 12, y + 103, '#777');
-      font(800, 18); text(won(v.ft), cx + 12, y + 123, '#2E5E1F');
-    });
-    y += ch + 18;
-    // 상세 내역
-    font(800, 12); text('상세 내역' + (r ? ' · ' + (state.wide ? '거실이 넓은 편' : '평균') + ' 기준' : ''), PAD, y + 12, GREEN); y += 18;
-    row(p.name + ' ' + p.thickness + ' ' + won(q.price) + ' × ' + q.qty + '장', won(q.matCost));
+    y += 18;
+
+    /* ② 흰 칸: 위 금액이 어떻게 나온 건지 (합계는 위에 있으니 다시 적지 않음) */
+    c.fillStyle = '#fff'; c.fillRect(0, y, W, MAXH - y); y += 16;
+    function head(t) { font(700, 11.5); text(t, PAD, y + 11, GREEN); y += 19; }
+    function row(l, v, tag) {
+      font(400, 13); text(l, PAD, y + 13, BODY);
+      if (tag) { var lw = width(l); font(400, 11.5); text(tag, PAD + lw + 6, y + 13, MUTED); }
+      font(500, 13); text(v, W - PAD, y + 13, BODY, 'right');
+      y += 21;
+    }
+    head('결제 금액 계산');
+    row('매트 ' + won(q.price) + ' × ' + q.qty + '장', won(q.matCost));
     if (q.srCost > 0) row('작은방 ' + state.rooms + '개 (' + q.srQty + '장)', won(q.srCost));
-    row('시공비' + (q.installFee > 0 ? ' (소량 추가)' : ''), q.installFee > 0 ? won(q.installFee) : '없음');
+    row('시공비', q.installFee > 0 ? '+' + won(q.installFee) : '없음', q.installFee > 0 ? '소량 시공' : '');
     row('계약후기 쿠폰', '−' + won(q.amt.review_contract));
-    y += 5; rule(y, '#DDD', 1); y += 3;
-    row('시공 당일 결제 금액', won(q.payDay), true);
-    OPT.forEach(function (o) { if (state.ben[o.key] !== false) row(o.name, (o.max ? '최대 ' : '') + '−' + won(q.amt[o.key])); });
-    y += 5; rule(y, '#DDD', 1); y += 3;
-    row('혜택 적용 후 예상 부담액', won(q.ft), true);
-    row(q.sizeLabel + ' 장당 체감가', won(q.fps));
-    y += 12;
-    font(400, 11.5);
-    ['· 부가세 포함 금액이며, 실제 시공한 장수만큼만 결제됩니다.', '· 같은 평수라도 구조에 따라 장수가 달라질 수 있습니다.', '· 1000매트 24장·500매트 99장 이하 시공 시 시공비 10만원이 추가됩니다.']
-      .forEach(function (n) { wrap(n, IN).forEach(function (ln) { text(ln, PAD, y + 12, '#777'); y += 18; }); });
-    y += 10; rule(y, '#DDD', 1); y += 8;
-    font(700, 11.5); var b1 = '돌봄매트', w1 = c.measureText(b1).width; font(400, 11.5); var b2 = ' · www.dolbommat.com', w2 = c.measureText(b2).width, sx = (W - w1 - w2) / 2;
-    font(700, 11.5); text(b1, sx, y + 14, '#333'); font(400, 11.5); text(b2, sx + w1, y + 14, '#555');
-    text('카카오톡 채널 \'돌봄매트\' · 0507-1345-4146', W / 2, y + 32, '#555', 'center');
-    y += 32 + 22;
+    if (onBen.length) {
+      y += 6; rule(y, '#E8E5DC', PAD, W - PAD); y += 11;
+      head('조건이 맞으면 더 받는 혜택');
+      onBen.forEach(function (o) { row(o.name, (o.max ? '최대 ' : '') + '−' + won(q.amt[o.key]), TAG[o.key]); });
+    }
+    // 안내 (소량 시공비 줄은 해당될 때만)
+    y += 13; font(400, 11.5);
+    var notes = ['부가세 포함 금액이며, 실제 시공한 장수만큼만 결제됩니다.', '같은 평수라도 구조에 따라 장수가 달라질 수 있습니다.'];
+    if (q.installFee > 0) notes.push('24장(500매트는 99장) 이하는 소량 시공비 10만원이 추가됩니다.');
+    notes.forEach(function (n) { text('·', PAD, y + 11, MUTED); wrap(n, IN - 9).forEach(function (ln) { text(ln, PAD + 9, y + 11, MUTED); y += 16; }); });
+    // 맺음: 어디로 연락하면 되는지
+    y += 13; c.fillStyle = SOFT; c.fillRect(0, y, W, 38);
+    font(700, 11.5); var f1 = '돌봄매트', f1w = width(f1); font(400, 11.5); var f2 = ' · 카카오톡 채널 ‘돌봄매트’ · 0507-1345-4146', fx = (W - f1w - width(f2)) / 2;
+    font(700, 11.5); text(f1, fx, y + 23, '#222'); font(400, 11.5); text(f2, fx + f1w, y + 23, '#5E5A52');
+    y += 38;
+    sheetText = used.join('');
     var out = document.createElement('canvas'); out.width = W * S; out.height = Math.ceil(y * S);
     out.getContext('2d').drawImage(cv, 0, 0);
-    return out.toDataURL('image/png');
+    return out;
   }
-  // 그리기 전에 견적서에 쓰는 글자의 글꼴을 불러옴 (1.5초 안에 안 오면 기기 기본 글꼴로 그림)
+  // 한 번 그려서 쓰는 글자를 모은 뒤, 그 글자의 글꼴을 불러옴 (1.5초 안에 안 오면 기기 기본 글꼴로 그림)
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var sample = '우리 집 예상 견적 시공 당일 결제 금액 혜택 적용 후 부담액 상세 내역 평균 거실이 넓은 편 복도 주방 아일랜드 작은방 확장형 비확장형 돌봄매트 카카오톡 채널 온누리상품권 공동구매 후기 이벤트 캐시백 계약 쿠폰 장당 체감가 소량 추가 없음 최대 부가세 포함 실제 장수만큼만 같은 평수라도 구조에 따라 달라질 수 있습니다 이하 기준 수량 원 0123456789 TPU PU TPO DOLBOM';
-    var loads = [400, 700, 800].map(function (w) { return document.fonts.load(w + ' 14px "Pretendard Variable"', sample).catch(function () {}); });
+    drawSheet();
+    var loads = [400, 500, 600, 700, 800, 900].map(function (w) { return document.fonts.load(w + ' 14px "Pretendard Variable"', sheetText).catch(function () {}); });
     return Promise.race([Promise.all(loads), new Promise(function (res) { setTimeout(res, 1500); })]);
   }
   $('#dq-save').addEventListener('click', function () {
     if (window.dolbomTrack) window.dolbomTrack('quote_save', { event_category: 'conversion', event_label: '견적서 저장 (홈페이지)', page_path: location.pathname });
-    dataUrl = null; mImg.style.display = 'none'; mImg.removeAttribute('src'); mHint.style.display = 'none'; mDl.style.display = 'none'; mLoad.style.display = 'block';
-    modal.classList.add('open'); document.body.style.overflow = 'hidden';
+    dataUrl = null; shareFile = null; mImg.style.display = 'none'; mImg.removeAttribute('src'); mLoad.style.display = 'block';
+    mHint.style.display = 'none'; mDl.style.display = 'none'; mShare.style.display = 'none';
+    modal.classList.add('open'); document.body.style.overflow = 'hidden'; mFoot.classList.add('one');
     fontsReady().then(function () {
-      dataUrl = drawSheet();
+      var cv = drawSheet(); dataUrl = cv.toDataURL('image/png');
       mLoad.style.display = 'none'; mImg.src = dataUrl; mImg.style.display = 'block';
+      mHint.textContent = '견적서를 길게 누르면 사진으로 저장돼요'; mHint.className = 'qm-hint';
       mHint.style.display = isMobile ? 'block' : 'none'; mDl.style.display = isMobile ? 'none' : 'block';
+      mFoot.classList.toggle('one', isMobile); fitSheet();
+      // 공유 창을 쓸 수 있는 휴대폰이면 버튼을 먼저 보여주고, 길게 누르기 안내는 작은 글로 내림
+      if (isMobile && cv.toBlob && navigator.share && navigator.canShare && typeof File === 'function') cv.toBlob(function (b) {
+        if (!b || !modal.classList.contains('open')) return;
+        try { var f = new File([b], '돌봄매트_견적서.png', { type: 'image/png' }); if (!navigator.canShare({ files: [f] })) return; shareFile = f; } catch (e) { return; }
+        mShare.style.display = 'block'; mHint.textContent = '견적서를 길게 눌러도 저장할 수 있어요'; mHint.className = 'qm-hint sub'; mFoot.classList.remove('one'); fitSheet();
+      }, 'image/png');
     }).catch(function () {   // 이미지 생성이 안 되면 문구 복사로 대신
       closeModal(); copyText(buildText()).then(function () { toast('견적서 이미지를 만들지 못해 견적 내용을 복사했어요'); });
     });
