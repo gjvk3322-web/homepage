@@ -518,9 +518,6 @@ body.cta-bar .top-sample{background:rgba(255,255,255,0.95);color:#1d1d1f;border-
 .cz-item{position:relative;flex:0 0 86%;max-width:400px;aspect-ratio:1/1.08;scroll-snap-align:start;border:0;padding:0;border-radius:22px;overflow:hidden;background:#E4E1D9;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cz-item>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cz-item::after{content:'';position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.72) 100%);pointer-events:none}
-.cz-tag{position:absolute;top:12px;left:12px;z-index:1;background:rgba(0,0,0,0.55);color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:50px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.cz-n{position:absolute;top:12px;right:12px;z-index:1;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.92);color:#1d1d1f;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:50px}
-.cz-n svg{width:13px;height:13px}
 .cz-txt{position:absolute;left:16px;right:16px;bottom:15px;z-index:1;color:#fff}
 .cz-txt b{display:block;font-size:17px;font-weight:760;letter-spacing:-0.03em;line-height:1.35;word-break:keep-all}
 .cz-txt span{display:block;margin-top:4px;font-size:12.5px;color:rgba(255,255,255,0.86);line-height:1.45;word-break:keep-all}
@@ -753,6 +750,13 @@ body.pv-open{overflow:hidden}
   #dolbom-quote-guide .dq-pl-est{font-size:16px}
 }
 
+
+/* 단계 표시 안의 버튼: 휴대폰에서는 글자처럼만 보임(누르는 기능은 PC에서만 켜짐) */
+#dolbom-quote-guide .dq-tab{display:flex;align-items:center;gap:7px;margin:0;padding:0;border:0;background:none;color:inherit;font-weight:inherit;text-align:left;opacity:1;-webkit-text-fill-color:currentColor;-webkit-appearance:none;appearance:none;white-space:nowrap}
+#dolbom-quote-guide .dq-tab:disabled{color:inherit;cursor:default}
+#dolbom-quote-guide .dq-pt small{display:none}
+#dolbom-quote-guide .pc-only{display:none}
+#dolbom-quote-guide .dq-result.is-stale{opacity:.45}
 /* ── 견적서 이미지 저장 창 (견적 모달 표준: 모바일=길게 눌러 저장 안내+카톡 / PC=다운로드+카톡) ── */
 .qm{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;background:rgba(0,0,0,.85);overflow-y:auto}
 .qm.open{display:flex}
@@ -772,6 +776,7 @@ body.pv-open{overflow:hidden}
 .why-shot{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:#EFEDE8;aspect-ratio:4/5}
 .why-shot img{width:100%;height:100%;object-fit:cover}
 .why-shot span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:50px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.why-shot:nth-child(n+3){display:none}   /* 3·4번째 사진은 PC에서만 */
 #whySection{scroll-margin-top:46px}
 
 /* ── 검사 결과: 숫자 4칸(기관·번호 포함) → 성적서 원본(옆으로 넘기고 눌러서 크게) → 번호 자세히 보기(접힘) ── */
@@ -807,7 +812,16 @@ body.pv-open{overflow:hidden}
    · 맞춤 견적: 왼쪽 단계 / 오른쪽 견적(따라 내려옴)   · 인증서 8장 한 줄
    ═══════════════════════════════════════════════════════════════ */
 #dolbom-quote-guide .dq-ghost{display:none}
+@keyframes dq-show{from{opacity:0}to{opacity:1}}
 @media (min-width:960px){
+  /* 첫 화면: 글과 버튼을 가운데로 (아래 구간들이 전부 가운데 기준이라 맞춤) */
+  .hero .content{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:120px 32px 84px;text-align:center}
+  .hero h1{max-width:none;margin-left:auto;margin-right:auto;text-shadow:0 2px 40px rgba(0,0,0,0.3)}
+  .hero .desc{max-width:none;margin-left:auto;margin-right:auto;font-size:18px;color:rgba(255,255,255,0.82);line-height:1.5}
+  .hero .btns{justify-content:center;gap:12px}
+  .hero-pill{font-size:13.5px;padding:8px 16px}
+  .hero .overlay{background:linear-gradient(180deg,rgba(0,0,0,0.28) 0%,rgba(0,0,0,0.22) 30%,rgba(0,0,0,0.38) 60%,rgba(0,0,0,0.72) 100%)}
+
   /* 순간 → 닮은 집 */
   #casesSection{padding:88px 32px 88px}
   #casesSection .t-in{max-width:1080px}
@@ -843,15 +857,35 @@ body.pv-open{overflow:hidden}
   #pricingSection .t-btn{grid-column:1;max-width:400px;margin-top:22px}
   .px-note{grid-column:1;text-align:left;margin-top:14px}
 
-  /* 맞춤 견적: 왼쪽 단계 / 오른쪽 견적 */
-  #calcSection{padding:96px 32px 104px}
-  #dolbom-quote-guide{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:32px;align-items:start}
-  #dolbom-quote-guide .dq-top{grid-column:1 / -1;margin-bottom:34px}
-  #dolbom-quote-guide .dq-progress{max-width:560px;margin-left:auto;margin-right:auto}
-  #dolbom-quote-guide .dq-steps{grid-column:1}
-  #dolbom-quote-guide .dq-footer{grid-column:1}
+  /* 맞춤 견적: 왼쪽은 한 자리에서 단계만 바뀌고, 오른쪽에 견적이 계속 있음 (고를 때 화면이 움직이지 않게)
+     · 끝낸 단계는 위쪽 단계 표시로 올라감(고른 값 표시, 누르면 다시 고름)  · 지금 단계 카드 + 아직 안 한 단계만 아래에 보임 */
+  #calcSection{padding:76px 32px 96px;scroll-margin-top:0}
+  #dolbom-quote-guide{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto auto auto 1fr;column-gap:32px;align-items:start}
+  #dolbom-quote-guide .dq-top{display:contents}   /* 제목은 가운데 한 줄, 단계 표시는 왼쪽 칸으로 내려 오른쪽 견적과 윗선을 맞춤 */
+  #dolbom-quote-guide .dq-top h2,#dolbom-quote-guide .dq-subtitle{grid-column:1 / -1}
+  #dolbom-quote-guide .dq-subtitle{margin-bottom:28px}
+  #dolbom-quote-guide .dq-progress{grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:none;margin:0 0 14px;background:#fff;border:1px solid var(--dq-line);border-radius:14px;overflow:hidden}
+  #dolbom-quote-guide .dq-progress li{display:block;min-width:0;font-size:13.5px;border-left:1px solid var(--dq-line)}
+  #dolbom-quote-guide .dq-progress li:first-child{border-left:0}
+  #dolbom-quote-guide .dq-progress li::after{display:none}
+  #dolbom-quote-guide .dq-progress li.dq-current{box-shadow:inset 0 -3px 0 var(--dq-green)}
+  #dolbom-quote-guide .dq-tab{width:100%;gap:10px;padding:11px 12px 12px;transition:background .15s}
+  #dolbom-quote-guide .dq-tab:not(:disabled){cursor:pointer}
+  #dolbom-quote-guide .dq-tab:not(:disabled):hover{background:var(--dq-soft)}
+  #dolbom-quote-guide .dq-tab .dq-dot{width:26px;height:26px;font-size:12.5px}
+  #dolbom-quote-guide .dq-pt{flex:1;min-width:0;display:block;line-height:1.4}
+  #dolbom-quote-guide .dq-pt small{display:block;font-size:12.5px;font-weight:500;color:var(--dq-muted);overflow:hidden;text-overflow:ellipsis}
+  #dolbom-quote-guide .dq-finished .dq-pt small{color:var(--dq-ink);font-weight:600}
+  #dolbom-quote-guide .dq-finished .dq-pt::after{content:'수정';position:absolute;top:12px;right:12px;font-size:12px;font-weight:500;color:var(--dq-green);text-decoration:underline;text-underline-offset:3px}
+  #dolbom-quote-guide .dq-progress li{position:relative}
+  #dolbom-quote-guide .dq-steps{grid-column:1;align-content:start;min-height:622px}
   #dolbom-quote-guide .dq-step{padding:22px}
-  #dolbom-quote-guide .dq-result,#dolbom-quote-guide .dq-ghost{grid-column:2;grid-row:2 / span 2;margin-top:0;position:sticky;top:66px;padding:26px 24px 24px}
+  #dolbom-quote-guide .dq-step[data-state="done"]{display:none}
+  #dolbom-quote-guide .dq-footer{grid-column:1;text-align:left;margin-top:14px}
+  #dolbom-quote-guide .m-only{display:none}
+  #dolbom-quote-guide .pc-only{display:inline}
+  #dolbom-quote-guide .dq-result,#dolbom-quote-guide .dq-ghost{grid-column:2;grid-row:3 / span 3;margin-top:0;position:sticky;top:66px;padding:26px 24px 24px}
+  #dolbom-quote-guide .dq-result{transition:opacity .2s;animation-name:dq-show}
   #dolbom-quote-guide .dq-ghost{display:block}
   #dolbom-quote-guide .dq-ghost .g-t{font-size:17px;font-weight:750;letter-spacing:-.03em}
   #dolbom-quote-guide .dq-ghost .g-s{font-size:13.5px;color:rgba(255,255,255,.6);margin-top:6px;line-height:1.55}
@@ -860,9 +894,16 @@ body.pv-open{overflow:hidden}
   #dolbom-quote-guide .dq-ghost .rc-line .v,#dolbom-quote-guide .dq-ghost .rc-total-v{color:rgba(255,255,255,.22)}
   #dolbom-quote-guide .dq-ghost .rc-total{margin-top:20px}
   #dolbom-quote-guide .dq-ghost .rc-total-l{color:rgba(255,255,255,.55)}
-  #dolbom-quote-guide .dq-product{padding:16px 16px}
+  #dolbom-quote-guide .dq-product{padding:13px 16px}
+  #dolbom-quote-guide .dq-products{gap:9px}
   #dolbom-quote-guide .dq-scope{padding:14px 10px 14px}
   #dolbom-quote-guide .dq-plan{max-width:128px}
+
+  /* 시공·A/S: 마감 사진 4장을 아래 카드 4칸과 같은 폭·같은 간격으로 (좌우 여백 없이) */
+  .why-shots{grid-template-columns:repeat(4,1fr);gap:14px;max-width:none;margin-top:40px}
+  .why-shot:nth-child(n+3){display:block}
+  .why-shot{border-radius:var(--radius)}
+  .why-shot span{left:14px;bottom:14px;font-size:12.5px;padding:6px 12px}
 
   /* 인증서 8장 한 줄 */
   .dp-p1 .dp-certs.tr-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;overflow:visible;margin:14px 0 0;padding:0}
@@ -1045,9 +1086,9 @@ body.pv-open{overflow:hidden}
       <h2>우리 집 맞춤 견적</h2>
       <p class="dq-subtitle">세 가지만 고르면 우리 집 예상 견적이 나와요.</p>
       <ol class="dq-progress" aria-label="견적 입력 진행 단계">
-        <li data-progress="1" class="dq-current" aria-current="step"><span class="dq-dot">1</span>집 정보</li>
-        <li data-progress="2"><span class="dq-dot">2</span>시공 범위</li>
-        <li data-progress="3"><span class="dq-dot">3</span>제품 선택</li>
+        <li data-progress="1" class="dq-current" aria-current="step"><button type="button" class="dq-tab" data-tab="1" disabled><span class="dq-dot">1</span><span class="dq-pt">집 정보<small></small></span></button></li>
+        <li data-progress="2"><button type="button" class="dq-tab" data-tab="2" disabled><span class="dq-dot">2</span><span class="dq-pt">시공 범위<small></small></span></button></li>
+        <li data-progress="3"><button type="button" class="dq-tab" data-tab="3" disabled><span class="dq-dot">3</span><span class="dq-pt">제품 선택<small></small></span></button></li>
       </ol>
     </header>
 
@@ -1125,7 +1166,7 @@ body.pv-open{overflow:hidden}
       </section>
     </div>
 
-    <p class="dq-footer" id="dq-footer">고른 내용은 언제든 수정할 수 있어요.</p>
+    <p class="dq-footer" id="dq-footer"><span class="m-only">고른 내용은 언제든 수정할 수 있어요.</span><span class="pc-only">위쪽 단계 이름을 누르면 언제든 다시 고를 수 있어요.</span></p>
 
     <!-- PC에서만 보임: 견적이 나오기 전 오른쪽 자리 (휴대폰에서는 숨김) -->
     <div class="dq-ghost rc" id="dq-ghost" aria-hidden="true">
@@ -1172,7 +1213,7 @@ body.pv-open{overflow:hidden}
 </section>
 
 <!-- ═══════════════════════════════════════
-     ④ 시공 · A/S (기존 '선택 이유' 구간 · 숫자 4개는 히어로 아래로 이동, 마감 사진 2장 추가)
+     ④ 시공 · A/S (기존 '선택 이유' 구간 · 숫자 4개는 히어로 아래로 이동, 마감 사진 추가: 휴대폰 2장 · PC 4장)
 ═══════════════════════════════════════ -->
 <style>
 #whySection{background:var(--bg);padding:72px 20px 64px}
@@ -1231,6 +1272,8 @@ body.pv-open{overflow:hidden}
     <div class="why-shots fade-up">
       <div class="why-shot"><img src="cases-img/w800/1AGn2gc59v_vNMsC9W1YXHbASKK6y9Hmu.jpg" alt="방문 앞 몰딩까지 맞춘 돌봄매트 시공 마감" loading="lazy" width="800" height="1422"><span>방문 앞 몰딩 마감</span></div>
       <div class="why-shot"><img src="cases-img/w800/1CxuZOBxT4on40sVdp_nhiFNXa_iJnNmt.jpg" alt="문틀 아래까지 재단한 돌봄매트 시공 마감" loading="lazy" width="800" height="600"><span>문틀 아래 재단</span></div>
+      <div class="why-shot"><img src="cases-img/w800/1fvD74PyjbPxtmNMVOnSvtajs-rMmiGm2.jpg" alt="주방 싱크대 사이까지 맞춰 재단한 돌봄매트 시공" loading="lazy" width="800" height="600"><span>주방 싱크대 사이</span></div>
+      <div class="why-shot"><img src="cases-img/w800/19KMtNYyU_g_wL7AzFcTaPu0J_7MHR4QM.jpg" alt="복도 끝 방문 앞까지 맞춰 재단한 돌봄매트 시공" loading="lazy" width="800" height="1422"><span>복도 끝 방문 앞</span></div>
     </div>
 
     <div class="why-cards">
@@ -1679,8 +1722,6 @@ var PV = (function () {
       var ps = photosOf(c), p = ps[0], meta = [(c.tags || []).slice(0, 4).join(', '), product(c)].filter(Boolean).join(' · ');
       return '<button type="button" class="cz-item" data-case="' + i + '" aria-label="' + esc(title(c)) + ' 사진 ' + ps.length + '장 크게 보기">' +
         '<img src="' + img(p) + '" data-fallback="' + drive(p) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '">' +
-        ((p.labels || []).length ? '<span class="cz-tag">' + esc(p.labels.join(' · ')) + '</span>' : '') +
-        '<span class="cz-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></svg>' + ps.length + '</span>' +
         '<span class="cz-txt"><b>' + esc(title(c)) + '</b><span>' + esc(meta) + '</span></span></button>';
     }).join('');
     rail.scrollLeft = 0; syncPos();
@@ -1846,9 +1887,15 @@ var DQ = (function () {
     { key: 'review_event', name: '후기 이벤트 캐시백',   desc: '시공 후 후기 작성 시 계좌로 입금', max: true }
   ];
   var state = { active: 1, area: '', expansion: null, houseDone: false, houseEver: false, scope: null, scopeDone: false, scopeEver: false,
-                rooms: 0, product: null, wide: false, typed: false, ben: { review_contract: true, onnuri: true, group_buy: true, review_event: true } };
+                rooms: 0, product: null, wide: false, typed: false, quoted: false, ben: { review_contract: true, onnuri: true, group_buy: true, review_event: true } };
   var areaInput = $('#dq-area'), announcement = $('#dq-announcement'), autoTimer = null;
   var floatMain = document.querySelector('#floatCta .btn-main'), floatLabel = floatMain ? floatMain.textContent : '', topQuote = document.getElementById('topQuote');
+
+  // PC(가로 960px 이상): 단계 카드를 한 자리에서 바꿔 보여주고, 견적은 오른쪽에 계속 둠 → 고를 때 화면이 움직이지 않게
+  var pc = window.matchMedia ? window.matchMedia('(min-width:960px)') : { matches: false };
+  var TAB_HINT = ['', '평수 · 확장 여부', '어디까지 깔지', '5가지 중에서'];
+  function canQuote() { return validArea() && state.expansion !== null && state.scope !== null && state.product !== null; }
+  function tabSummary(n) { if (n < 3) return summary(n); var p = DQ.PRODUCTS[state.product]; return p.name + ' ' + p.thickness; }
 
   function validArea() { return /^\d{1,3}$/.test(state.area) && Number(state.area) > 0; }
   function cond() { return { py: parseInt(state.area, 10) || 0, expand: state.expansion === '확장형', scope: state.scope, rooms: state.rooms }; }
@@ -1900,7 +1947,7 @@ var DQ = (function () {
       var tag = section.querySelector('.dq-state-tag');
       var editing = n === 1 ? state.houseEver : n === 2 ? state.scopeEver : state.product !== null;
       tag.hidden = isDone && !isActive;
-      tag.textContent = isActive ? (editing ? '수정 중' : n === 1 ? '여기부터 시작' : n === 2 ? '지금 선택' : '마지막 선택') : '선택 대기';
+      tag.textContent = isActive ? (pc.matches && n === 3 && state.quoted ? '눌러서 비교' : editing ? '수정 중' : n === 1 ? '여기부터 시작' : n === 2 ? '지금 선택' : '마지막 선택') : '선택 대기';
       section.querySelector('.dq-edit').hidden = !(isDone && !isActive);
       var sum = section.querySelector('.dq-summary');
       sum.hidden = !isDone || isActive;
@@ -1912,6 +1959,10 @@ var DQ = (function () {
       progress.classList.toggle('dq-finished', isDone && !isActive);
       if (isActive) progress.setAttribute('aria-current', 'step'); else progress.removeAttribute('aria-current');
       progress.querySelector('.dq-dot').textContent = isDone && !isActive ? '✓' : String(n);
+      var tab = progress.querySelector('.dq-tab'), reach = true;
+      for (var k = 1; k < n; k++) if (!(k === state.active ? stepValid(k) : done(k))) reach = false;
+      progress.querySelector('small').textContent = isDone ? tabSummary(n) : TAB_HINT[n];
+      tab.disabled = !(pc.matches && !isActive && reach);
     });
     renderProducts();
     steps.forEach(function (section) {
@@ -1932,7 +1983,7 @@ var DQ = (function () {
     $('#dq-next-area').textContent = state.houseEver ? '이 조건으로 계산하기' : '시공 범위 고르기';
     $('#dq-next-area').hidden = !(state.houseEver || (state.typed && state.expansion));   // 처음엔 직접 입력했을 때만 버튼이 필요
     var ns = $('#dq-next-scope'); ns.hidden = !state.scopeEver; ns.disabled = state.active !== 2 || state.scope === null;
-    var show = state.active === 0 && allDone();
+    var show = pc.matches ? state.quoted : (state.active === 0 && allDone());   // PC는 한 번 나온 견적을 계속 보여주고, 고칠 때마다 바로 바뀜
     $$('[data-room]').forEach(function (b) {
       var inResult = !!(b.closest && b.closest('#dq-result'));
       b.disabled = (inResult ? !show : state.active !== 2) || (b.dataset.room === '-1' ? state.rooms === 0 : state.rooms >= 5);
@@ -1940,8 +1991,11 @@ var DQ = (function () {
     $$('[data-room-value]').forEach(function (o) { o.textContent = state.rooms + '개'; });
     $('#dq-result').hidden = !show;
     $('#dq-ghost').hidden = show;
-    $('#dq-footer').hidden = show;
-    if (show) renderResult();
+    $('#dq-footer').hidden = show && !pc.matches;
+    var fresh = show && canQuote();
+    $('#dq-result').classList.toggle('is-stale', show && !fresh);
+    if (fresh) renderResult();
+    $('#dq-save').disabled = $('#dq-kakao').disabled = show && !fresh;
     // 위쪽 '견적' 버튼: 견적이 나온 뒤에는 '내 견적'으로 바뀌고 결과로 바로 감
     if (topQuote) { topQuote.textContent = show ? '내 견적' : '견적'; topQuote.setAttribute('href', show ? '#dq-result' : '#pricingSection'); }
     // 아래 고정 바(?cta=bar 일 때만 보임): 견적이 나온 뒤에는 금액을 기억해서 보여줌
@@ -1989,6 +2043,11 @@ var DQ = (function () {
 
   function reveal(el, top) {   // 다음에 볼 곳이 화면 밖이면 보이는 위치로만 이동
     var r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    if (pc.matches) {   // PC: 고를 때 화면을 옮기지 않음. 봐야 할 곳이 화면 밖으로 잘릴 때만, 잘린 만큼만
+      var d = r.top < 60 ? r.top - 66 : r.bottom > vh + 32 ? Math.min(r.bottom - vh + 20, r.top - 66) : 0;
+      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'smooth' });
+      return;
+    }
     if (r.top < 60 || r.top > vh * 0.5 || (top && r.bottom > vh)) window.scrollTo({ top: window.scrollY + r.top - 66, behavior: 'smooth' });
   }
   function go(n, focusSelector) {
@@ -2004,7 +2063,8 @@ var DQ = (function () {
   }
   function finish() {
     clearTimeout(autoTimer);
-    state.active = 0;
+    state.quoted = true;
+    state.active = pc.matches ? 3 : 0;   // PC: 제품 목록을 그대로 열어 둠 → 다른 제품을 누르면 오른쪽 견적만 바뀜
     steps.forEach(function (s) { s.classList.remove('dq-attention'); });
     render();
     reveal($('#dq-result'), true);
@@ -2078,6 +2138,21 @@ var DQ = (function () {
     go(n, n === 1 ? null : n === 2 ? '[data-scope]' : '[data-product]');
     announce(n + '단계 수정. 기존 선택 내용이 유지됐어요.');
   }); });
+  function stepValid(n) { return n === 1 ? (validArea() && state.expansion !== null) : n === 2 ? state.scope !== null : state.product !== null; }
+  $$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () {
+    if (!pc.matches) return;
+    var n = Number(b.dataset.tab), a = state.active;
+    // 보고 있던 칸에서 고른 값이 유효하면 확인 버튼 없이 반영
+    if (a === 1 && stepValid(1)) { state.houseDone = true; state.houseEver = true; }
+    if (a === 2 && stepValid(2)) { state.scopeDone = true; state.scopeEver = true; }
+    for (var k = 1; k < n; k++) { if (!done(k)) { n = k; break; } }
+    if (n === state.active) { render(); return; }
+    go(n, null);
+    announce(n + '단계로 이동. 고른 내용은 그대로예요.');
+  }); });
+  function onMedia() { if (state.quoted && allDone()) state.active = pc.matches ? 3 : 0; render(); }
+  if (pc.addEventListener) pc.addEventListener('change', onMedia); else if (pc.addListener) pc.addListener(onMedia);
+
   $('#dq-tile-avg').addEventListener('click', function () { state.wide = false; render(); });
   $('#dq-tile-wide').addEventListener('click', function () { state.wide = true; render(); });
   $('#dq-benefits').addEventListener('change', function (e) {
@@ -2265,7 +2340,7 @@ var DQ = (function () {
         state.area = String(py); areaInput.value = state.area; areaInput.setAttribute('aria-invalid', 'false'); $('#dq-area-error').hidden = true; render();
       }
       var sec = document.getElementById('calcSection');
-      window.scrollTo({ top: window.scrollY + sec.getBoundingClientRect().top - 40, behavior: 'smooth' });
+      window.scrollTo({ top: window.scrollY + sec.getBoundingClientRect().top - (pc.matches ? 0 : 40), behavior: 'smooth' });
     });
     draw();
   })();
