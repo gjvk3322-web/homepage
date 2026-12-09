@@ -1146,7 +1146,7 @@ body.pv-open{overflow:hidden}
 
 <!-- ═══════════════════════════════════════
      ③ 우리 집 맞춤 견적 (DOLBOM Quote Guide 양식)
-     순서: 1 집 정보(평수·확장) → 2 시공 범위 → 3 제품 선택(quote-test.html 제품 5종)
+     순서: 1 집 정보(평수·확장) → 2 시공 범위 → 3 제품 선택(제품 목록은 아래 스크립트의 DQ.PRODUCTS)
      처음 지나갈 때는 고르면 바로 다음 칸으로 넘어가고, 수정할 때만 확인 버튼이 나옴
      계산식·장수 표·혜택은 quote-test.html 과 같음 (iframe 없이 이 페이지 안에서 계산)
 ═══════════════════════════════════════ -->
@@ -1517,7 +1517,6 @@ window.momsCafeUrl=function(){
     </div>
     <img class="dp-banner-img" src="img/dp/samplebox.webp" alt="돌봄매트 무료 샘플박스 (샘플박스·배송비 무료)" width="365" height="305" loading="lazy">
   </div>
-  <p class="dp-contact">0507-1345-4146 · <a href="https://pf.kakao.com/_UMyBK/chat" target="_blank" rel="noopener">카카오톡 상담</a></p>
 </section>
 
 <section id="faqSection" class="dp-sec dp-faq">
@@ -1866,13 +1865,14 @@ var PV = (function () {
    제품·가격·장수 표·시공비·혜택을 바꿀 때는 quote-test.html 과 이 블록을 같이 고칠 것
    ═══════════════════════════════════════════════════════════════ */
 var DQ = (function () {
-  // 제품 5종 · 화면에 보이는 순서(가격순)는 quote-test.html 과 같음
+  // 제품 3종 (가격순). quote-test.html 의 5종 가운데 TPO 17T(애견전용)·PU 22T는 출시 전이라 2026-12-09 뺌
+  // → 출시할 때 아래 '[출시 전]' 두 줄의 주석(// [출시 전])만 지우면 목록·견적·견적서에 다시 나옴 (계산식은 그대로 들어 있음)
   var PRODUCTS = [
     { key: 'mat500',        name: 'TPU 500매트',  thickness: '22T', spec: '(50cm X 50cm 두께 2.2cm)', price: 17500, tag: '실속형',       sub: '50×50cm · 2.2cm · 기본 코팅' },
     { key: 'mat1000_17',    name: 'TPU 1000매트', thickness: '17T', spec: '(1M X 1M 두께 1.7cm)',     price: 67000, label: 'TPU 1m 17T', tag: '대형·실속',   sub: '1.7cm · 논슬립·방오·황변억제' },
-    { key: 'mat1000_tpo17', name: 'TPO 1000매트', thickness: '17T', spec: '(1M X 1M 두께 1.7cm)',     price: 72000, label: 'TPO 1m 17T', tag: '애견전용',     sub: '화이트/베이지 · 논슬립 최상·방오', isNew: true },
+    // [출시 전] { key: 'mat1000_tpo17', name: 'TPO 1000매트', thickness: '17T', spec: '(1M X 1M 두께 1.7cm)',     price: 72000, label: 'TPO 1m 17T', tag: '애견전용',     sub: '화이트/베이지 · 논슬립 최상·방오', isNew: true },
     { key: 'mat1000_22',    name: 'TPU 1000매트', thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 79500, label: 'TPU 1m 22T', tag: '대형사이즈',   sub: '2.2cm · 논슬립·방오·황변억제', best: true },
-    { key: 'mat1000_pu22',  name: 'PU 1000매트',  thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 87000, label: 'PU 1m 22T',  tag: '프리미엄라인', sub: '화이트/실크 · TPU 단점 보완·무황변', isNew: true }
+    // [출시 전] { key: 'mat1000_pu22',  name: 'PU 1000매트',  thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 87000, label: 'PU 1m 22T',  tag: '프리미엄라인', sub: '화이트/실크 · TPU 단점 보완·무황변', isNew: true }
   ];
   var INSTALL_FEE = 100000, INSTALL_THRESHOLD_500 = 99, INSTALL_THRESHOLD_1000 = 24;
   var BENEFITS = [
@@ -1985,12 +1985,12 @@ var DQ = (function () {
   ];
   var state = { active: 1, area: '', expansion: null, houseDone: false, houseEver: false, scope: null, scopeDone: false, scopeEver: false,
                 rooms: 0, product: null, wide: false, typed: false, quoted: false, ben: { review_contract: true, onnuri: true, group_buy: true, review_event: true } };
-  var areaInput = $('#dq-area'), announcement = $('#dq-announcement'), autoTimer = null;
+  var areaInput = $('#dq-area'), announcement = $('#dq-announcement'), autoTimer = null, calcSent = false;
   var floatMain = document.querySelector('#floatCta .btn-main'), floatLabel = floatMain ? floatMain.textContent : '', topQuote = document.getElementById('topQuote');
 
   // PC(가로 960px 이상): 단계 카드를 한 자리에서 바꿔 보여주고, 견적은 오른쪽에 계속 둠 → 고를 때 화면이 움직이지 않게
   var pc = window.matchMedia ? window.matchMedia('(min-width:960px)') : { matches: false };
-  var TAB_HINT = ['', '평수 · 확장 여부', '어디까지 깔지', '5가지 중에서'];
+  var TAB_HINT = ['', '평수 · 확장 여부', '어디까지 깔지', DQ.PRODUCTS.length + '가지 중에서'];
   function canQuote() { return validArea() && state.expansion !== null && state.scope !== null && state.product !== null; }
   function tabSummary(n) { if (n < 3) return summary(n); var p = DQ.PRODUCTS[state.product]; return p.name + ' ' + p.thickness; }
 
@@ -2167,7 +2167,8 @@ var DQ = (function () {
     reveal($('#dq-result'), true);
     var x = currentQuote();
     announce('예상 견적이 나왔어요. ' + $('#dq-final-label').textContent + ' ' + won(x.q.ft));
-    if (window.dolbomTrack) window.dolbomTrack('quote_calculated', { product: x.p.key, qty: x.q.totalQty, value: x.q.ft, preset: presetBase() });
+    // 견적 결과 표시 이벤트: quote.html 과 같은 기준으로 페이지를 한 번 열 때 1회만 (PC에서 제품을 바꿔 눌러 볼 때마다 세지 않게)
+    if (!calcSent && window.dolbomTrack) { calcSent = true; window.dolbomTrack('quote_calculated', { event_category: 'engagement', event_label: '견적 결과 표시 (홈페이지)', product: x.p.key, qty: x.q.totalQty, value: x.q.ft, currency: 'KRW', installation_scope: DQ.SCOPE_NAMES[state.scope], preset: presetBase(), page_path: location.pathname }); }
   }
   // 한 칸을 끝냈을 때: 아직 안 한 다음 칸으로, 다 했으면 결과로
   function advance(from) {
