@@ -1264,6 +1264,7 @@ body.pv-open{overflow:hidden}
 #dolbom-quote-guide .dq-pl-sub b{color:var(--dq-green);font-weight:700}
 #dolbom-quote-guide .dq-pl-flag{position:absolute;top:-8px;left:12px;font-size:10.5px;font-weight:700;color:#fff;background:var(--dq-green);padding:1px 7px;border-radius:5px;line-height:1.55;letter-spacing:0}
 #dolbom-quote-guide .dq-pl-flag.new{background:#D32F2F;letter-spacing:.3px}
+#dolbom-quote-guide .dq-pl-flag.soon{background:#886F52}
 #dolbom-quote-guide .dq-pl-price{flex:none;text-align:right}
 #dolbom-quote-guide .dq-pl-est{display:block;font-size:17px;font-weight:800;color:var(--dq-ink);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 #dolbom-quote-guide .dq-pl-per{display:block;font-size:11.5px;color:var(--dq-muted);margin-top:2px;white-space:nowrap}
@@ -2437,6 +2438,7 @@ var DQ = (function () {
     { key: 'mat500',        name: 'TPU 500매트',  thickness: '22T', spec: '(50cm X 50cm 두께 2.2cm)', price: 17500, tag: '실속형',       sub: '50×50cm · 2.2cm · 기본 코팅' },
     { key: 'mat1000_17',    name: 'TPU 1000매트', thickness: '17T', spec: '(1M X 1M 두께 1.7cm)',     price: 67000, label: 'TPU 1m 17T', tag: '대형·실속',   sub: '1.7cm · 논슬립·방오·황변억제' },
     { key: 'mat1000_22',    name: 'TPU 1000매트', thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 79500, label: 'TPU 1m 22T', tag: '대형사이즈',   sub: '2.2cm · 논슬립·방오·황변억제', best: true },
+    { key: 'mat1000_pu22',  name: 'PU 1000매트',  thickness: '22T', spec: '(1M X 1M 두께 2.2cm)',     price: 87000, label: 'PU 1m 22T',  tag: '2중 레이어',   sub: '시그니처 화이트 · 2.2cm · 논슬립·방오·황변억제', flag: '12월 28일 출시 예정' }
   ];
   var INSTALL_FEE = 100000, INSTALL_THRESHOLD_500 = 99, INSTALL_THRESHOLD_1000 = 24;
   var BENEFITS = [
@@ -2590,7 +2592,7 @@ var DQ = (function () {
       var est = '', per = '장당 ' + won(p.price);
       if (ready) { var q = DQ.compute(p, c, false, null); est = '약 ' + DQ.man(q.ft); per = q.totalQty + '장 · 장당 ' + won(p.price); }
       html += '<button type="button" class="dq-product" data-product="' + i + '" aria-pressed="' + (state.product === i) + '"' + (state.active === 3 ? '' : ' disabled') + '>' +
-        (p.isNew ? '<span class="dq-pl-flag new">NEW</span>' : p.best ? '<span class="dq-pl-flag">가장 많이 선택</span>' : '') +
+        (p.flag ? '<span class="dq-pl-flag soon">' + p.flag + '</span>' : p.isNew ? '<span class="dq-pl-flag new">NEW</span>' : p.best ? '<span class="dq-pl-flag">가장 많이 선택</span>' : '') +
         '<span class="dq-pl-main"><span class="dq-pl-name">' + p.name + ' ' + p.thickness + '</span>' +
         '<span class="dq-pl-sub"><b>' + p.tag + '</b> · ' + p.sub + '</span></span>' +
         '<span class="dq-pl-price">' + (est ? '<span class="dq-pl-est">' + est + '</span>' : '') + '<span class="dq-pl-per">' + per + '</span></span></button>';
@@ -2675,7 +2677,7 @@ var DQ = (function () {
   function renderResult() {
     var x = currentQuote(), p = x.p, q = x.q, r = x.r;
     $('#dq-r-preset').textContent = Number(state.area) + '평 ' + state.expansion + ' · ' + DQ.SCOPE_NAMES[state.scope].replace(/\+/g, ' + ');
-    $('#dq-r-product').textContent = p.name + ' ' + p.thickness + ' · 장당 ' + won(p.price);
+    $('#dq-r-product').textContent = p.name + ' ' + p.thickness + ' · 장당 ' + won(p.price) + (p.flag ? ' · ' + p.flag : '');
     var qe = $('#dq-r-qty'); qe.textContent = '예상 ' + q.totalQty + '장'; qe.hidden = !!r;
     var tiles = $('#dq-tiles'); tiles.hidden = !r;
     if (r) {
@@ -2826,7 +2828,7 @@ var DQ = (function () {
   function buildText() {
     var x = currentQuote(), p = x.p, r = x.r;
     var t = '돌봄매트 체감가\n────────────────\n';
-    t += '🏠 ' + presetBase() + (state.rooms > 0 ? ' + 작은방 ' + state.rooms + '개' : '') + '\n■ ' + p.name + ' ' + p.thickness + p.spec + ' · 장당 ' + won(p.price) + '\n';
+    t += '🏠 ' + presetBase() + (state.rooms > 0 ? ' + 작은방 ' + state.rooms + '개' : '') + '\n■ ' + p.name + ' ' + p.thickness + p.spec + ' · 장당 ' + won(p.price) + (p.flag ? ' (' + p.flag + ')' : '') + '\n';
     if (x.q.p1list.length > 0) t += '■ 적용 혜택: ' + x.q.p1list.map(function (b) { return b.name + ' ' + b.label; }).join(', ') + '\n';
     function block(title, q) {
       var b = '\n▶ ' + title + ' · ' + q.qty + '장' + (q.srQty > 0 ? ' + 작은방 ' + q.srQty + '장' : '') + '\n  매트 비용  ' + won(q.matCost + q.srCost) + '\n';
@@ -2931,7 +2933,7 @@ var DQ = (function () {
     font(800, 21); text((r && state.wide ? '거실이 넓은 ' : '') + Number(state.area) + '평 ' + state.expansion, PAD, y + 21, '#fff'); y += 29;
     font(500, 13.5); wrap(scopeLabel(), IN, ' · ').forEach(function (ln) { text(ln, PAD, y + 14, 'rgba(255,255,255,.86)'); y += 19; });
     font(400, 12);
-    wrap([p.name + ' ' + p.thickness, DQ.productLine(p).replace(/^[A-Z]+ · /, '').replace(/cm × /, '×'), '장당 ' + won(p.price)].join(' · '), IN, ' · ')
+    wrap([p.name + ' ' + p.thickness, DQ.productLine(p).replace(/^[A-Z]+ · /, '').replace(/cm × /, '×'), '장당 ' + won(p.price)].concat(p.flag ? [p.flag] : []).join(' · '), IN, ' · ')
       .forEach(function (ln) { text(ln, PAD, y + 14, 'rgba(255,255,255,.58)'); y += 18; });
     y += 11; rule(y, 'rgba(255,255,255,.2)', PAD, W - PAD, [3, 4]); y += 15;
     font(600, 12.5); text('시공 당일 결제 금액', PAD, y + 13, 'rgba(255,255,255,.78)'); y += 19;
