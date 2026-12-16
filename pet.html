@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
-/* 애견매트 출시 예정 안내 (팜플렛 QR 랜딩) — 2026-12-15
+/* 애견매트 출시 예정 안내 (팜플렛 QR 랜딩) — 2026-12-15 · 12-16 터그놀이 영상 반영, 위쪽 '1월 15일 출시 예정' 카드·'영상으로 먼저 만나보세요' 제목 제외
    색·글꼴은 홈페이지(index.html) 값 그대로: 바탕 #FAFAF7, 어두운 카드 #1C1C1E, 연두 #CBE6A1, 초록 #627B49 */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
@@ -60,27 +60,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #3C73BD;outline-offset:3p
 
 .wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 
-/* 출시 예정 안내 */
-.hero{background:var(--dark);color:#fff;border-radius:22px;padding:30px 24px 28px;text-align:center}
-.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--lime)}
-.hero h1{margin-top:14px;font-size:clamp(38px,11.5vw,54px);font-weight:800;letter-spacing:-0.045em;line-height:1.14}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero .date{margin-top:12px;font-size:13px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;letter-spacing:0}
-.hero .lead{margin-top:18px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.86)}
-.dday{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;background:rgba(203,230,161,.14);border:1px solid rgba(203,230,161,.45);color:var(--lime);font-size:13.5px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-
 /* 영상 */
-.sec{margin-top:30px}
-.sec h2{font-size:20px;font-weight:750;letter-spacing:-0.04em}
-.sec .sub{margin-top:4px;font-size:14px;color:var(--soft)}
-.player{margin-top:14px;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.player video{display:block;width:100%;height:auto;max-height:82vh;background:#000}
-.player .yt{position:relative;aspect-ratio:16/9}
-.player .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .wait{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,.82);background:linear-gradient(160deg,#26272a,#151516);text-align:center;padding:16px}
-.player .wait svg{width:54px;height:54px;opacity:.9}
-.player .wait b{font-size:16px;font-weight:700}
-.player .wait span{font-size:13px;color:rgba(255,255,255,.55)}
+.player{margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+/* 터그놀이 영상(9:16, 소리 없이 자동 반복). 영상이 안 돌면 같은 장면을 캔버스로 그림 */
+.tug{position:relative;aspect-ratio:9/16;width:100%;max-width:46.125vh;max-width:46.125dvh;background:#fffbf1}
+.tug img,.tug canvas,.tug video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border:0;pointer-events:none}
+.tug #tugBase,.tug canvas{display:none}
+.tug video{opacity:0}
+.tug[data-state="video"] video{opacity:1}
+.tug[data-state="anim"] #tugBase,.tug[data-state="anim"] canvas{display:block}
+@media(prefers-reduced-motion:reduce){.tug video,.tug canvas,.tug #tugBase{display:none!important}}
 
 /* 문의 */
 .cta{margin-top:26px;display:grid;gap:10px}
@@ -92,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #3C73BD;outline-offset:3p
 
 footer{margin-top:34px;padding:26px 16px 34px;background:#111;color:rgba(255,255,255,.42);font-size:12px;line-height:1.7;text-align:center}
 footer b{display:block;color:rgba(255,255,255,.62);font-size:13px;font-weight:650;margin-bottom:6px}
-@media(min-width:720px){.wrap{padding-top:34px}.hero{padding:44px 32px 40px}}
+@media(min-width:720px){.wrap{padding-top:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="tracking.js" defer></script>
@@ -109,23 +98,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <main class="wrap">
-  <section class="hero" aria-labelledby="heroTitle">
-    <p class="eyebrow">DOLBOM · 애견 전용 매트</p>
-    <h1 id="heroTitle">1월 15일<br><em>출시 예정</em></h1>
-    <p class="date">2027. 1. 15</p>
-    <p class="lead">반려견과 함께 사는 집을 위한<br>애견 전용 매트를 준비하고 있어요.</p>
-    <span class="dday" id="dday" hidden></span>
-  </section>
-
-  <section class="sec" aria-labelledby="videoTitle">
-    <h2 id="videoTitle">영상으로 먼저 만나보세요</h2>
-    <p class="sub" id="videoSub">영상은 곧 이 자리에 공개됩니다.</p>
-    <div class="player" id="player">
-      <div class="wait">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/><path d="M20 16.5v15l12-7.500z" fill="currentColor"/></svg>
-        <b>영상 준비 중</b>
-        <span>곧 공개됩니다</span>
-      </div>
+  <section class="sec" aria-label="애견매트 출시 예정 영상">
+    <div class="player tug" id="tug" role="img" aria-label="돌봄 논슬립 애견매트. 매트에 앞발을 딛고 강아지가 보호자와 ‘출시 예정’ 팻말을 당기며 터그놀이를 해요. 반려견을 위한 강력한 논슬립 표면. 애견 전용 매트를 열심히 준비중이에요🤍">
+      <img id="tugFirst" width="1080" height="1920" alt="" src="img/pet-tug-first.webp" decoding="async">
+      <img id="tugBase" width="1080" height="1920" alt="" data-src="img/pet-tug-base.webp">
+      <canvas id="tugCanvas" width="1080" height="1920" aria-hidden="true"></canvas>
+      <video muted autoplay playsinline webkit-playsinline loop disablepictureinpicture preload="auto" aria-hidden="true" src="img/pet-tug.mp4"></video>
     </div>
   </section>
 
@@ -148,36 +126,279 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
-/* ───────── 설정 (바꿀 곳은 여기 두 가지) ─────────
-   1) 영상: 파일을 homepage 폴더에 넣고 mp4 에 경로를 적거나(예: 'img/pet-intro.mp4'), 유튜브에 올렸으면 youtube 에 영상 ID만 적음.
-      둘 다 비어 있으면 '영상 준비 중' 칸이 보임. poster 는 재생 전 보이는 사진(없어도 됨).
-   2) 출시일: LAUNCH (한국 시간 기준). 위쪽 글자 '1월 15일'·'2027. 1. 15'·<title>·설명도 같이 고칠 것. */
-var DOG_VIDEO = { mp4: '', poster: '', youtube: '' };
-var LAUNCH = '2027-01-15';
+/* ───────── 터그놀이 영상 ─────────
+   dolbomMotion: 영상과 같은 장면을 캔버스에 그리는 그림 코드(원본 DOLBOM_Pet_Tug_QR.html 그대로).
+   영상이 자동 재생되지 않는 폰(저전력 모드 등)에서만 쓰임. */
+function dolbomMotion(ctx,t,scene){
+ const c=ctx, pi=Math.PI, tau=2*pi, S=Math.sin,C=Math.cos;
+ const ink='#52372b', coat='#fffcf4', ivory='#f6e3c5', pawink='#523326', biscuit='#f0af72', toast='#d88d51', sugar='#ffe1a8';
+ const sm=(a,b,x)=>{let u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)};
+ const hump=(a,b,d,e)=>sm(a,b,t)-sm(d,e,t), g=(a,w)=>Math.exp(-(((t-a)/w)**2));
+ function path(p,f=null,l=null,w=4){let v=new Path2D(p);if(f){c.fillStyle=f;c.fill(v)}if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(v)}}
+ function line(p,l=ink,w=4){path(p,null,l,w)}
+ function oval(x,y,a,b,f,l=null,w=3.8,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,tau);if(f){c.fillStyle=f;c.fill()}if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke()}}
+ function on(x,y,r=0,a=1,b=a){c.save();c.translate(x,y);c.rotate(r);c.scale(a,b)}
+ function off(){c.restore()}
+ function star(x,y,s,r,cc){on(x,y,r,s);path("M0 -15 C1 -7 4 -2 11 -1 Q14 0 11 1 C4 2 2 6 1 13 Q0 17 -1 13 C-3 6 -4 3 -11 1 Q-14 0 -11 -1 C-4 -3 -2 -6 0 -15Z",cc,'#fffdf4',1.5);off()}
+ function heart(x,y,s,r,cc){on(x,y,r,s);path("M0 -6 C-10 -23 -28 -7 -10 9 L-1 16 Q0 17 2 15 C37 -6 10 -21 0 -6Z",cc);off()}
+ function pad(x,y,s,cc,r=0){on(x,y,r,s);path("M-7 3 C-4 -2 -1 -4 2 -3 C6 -2 12 5 9 8 C6 11 4 8 0 8 C-4 8 -6 11 -9 8 Q-11 6 -7 3Z",cc);for(let a of [[-10,-4,-.55],[-4.3,-10,-.23],[3.5,-10,.1],[10,-5,.42]])oval(a[0],a[1],2.65,4.05,cc,null,0,a[2]);off()}
+ c.save();c.lineJoin='round';c.lineCap='round';
+ if(scene){scene({c,ink,sm,oval,on,off,path,line,pad,star,heart});c.restore();return}
+
+ const p=t*tau/5;
+ // Human pull followed by a small yielding motion, two quick dog tugs, long happy hold
+ const pull=hump(.06,.65,.66,1.08)+.92*hump(1.43,1.84,1.88,2.27)+.87*hump(2.60,3.06,3.08,3.44);
+ const lean=.82*hump(.72,1.07,1.21,1.55)+.70*hump(1.98,2.23,2.34,2.67)+hump(3.13,3.49,4.17,4.84);
+ const squish=g(1.04,.16)+g(2.22,.15)+.95*g(3.44,.19);
+ const kick=-g(.83,.14)-g(2.08,.11)-g(3.25,.117)+.8*(g(1.20,.132)+g(2.34,.099)+g(3.61,.13));
+ const wiggle=S(2*p)+.56*S(5*p), shake=.68*S(14*p+.07)*squish;
+ const tug=19*pull-21*lean+3.9*kick+2*wiggle+3.1*shake;
+ const flap=kick+.18*S(5*p),wag=S(9*p+.07)*.84+.17*S(18*p+.14);
+ const blink=Math.max(g(.43,.059),g(1.024,.094),g(2.22,.098),g(3.463,.119),g(4.57,.067));
+ const mx=186+tug,my=480-13*pull+10*lean+5*squish-6*kick+3*C(3*p)+2*shake;
+ const roll=.04*pull-.088*lean+.045*wiggle+.067*kick-.015+.06*shake;
+ const angle=-.049-.083*pull+.072*lean-.025*kick+.023*S(3*p)-.04*squish+.018*shake;
+ const hx=mx-36*C(roll)+24*S(roll),hy=my-36*S(roll)-24*C(roll);
+ const hipx=86+.22*tug+2.4*S(5*p),hipy=498+2.6*C(5*p)+4*pull-6*lean,shx=139+.617*tug,shy=516+.45*(my-480);
+ const hand=247+2.5*pull+2.6*squish;
+ const colors={papaya:'#f78158',orange:'#bb6439',peel:'#ffb769',banana:'#ffcd55',banana2:'#ffdb75',sun:'#eda23c',cream:'#fff9df'};
+ function zig(a,b,col=ink,w=2.6){line('M'+a.join(' ')+' L'+b.join(' '),col,w)}
+ // An oblique, low dog play bow. Floor contact points never translate.
+ oval(144,576,116,21,'#786b431c',null,0,.092);
+ oval(142,558,93,17,'#66574310',null,0,.12);
+ oval(156,600,38,7.5,'#67563820');oval(225,580,31,6.5,'#67563826');
+ oval(64,567,31,6,'#6756381e');oval(111,551,25,6,'#67563819');
+ oval(310+.63*tug,589,82+3*lean,7,'#806b3c0d');
+ function paw(x,y,sc,l=1,front=true){
+   on(x,y,0,sc*l,sc);
+   let shoe='M-25 -3 Q-26 -14 -18 -21 Q-11 -29 1 -27 Q15 -26 17 -19 Q29 -18 30 -6 C31 4 20 4 5 4 Q-22 6 -25 -3Z';
+   path(shoe,front?coat:'#fff4e2');
+   path('M-24 -8 Q-15 3 29 -4 Q30 4 9 4 H-11 Q-25 4 -24 -8Z',ivory);line(shoe,ink,3.25);
+   line('M19 3 Q17 -2 21 -5 M6 3 Q5 -3 9 -6',ink,2.25);off()
+ }
+ // raised tail
+ on(hipx-4,hipy-8,-.038+.44*wag+.044*wiggle,.759);
+ let tuft='M12 1 C-15 5 -50 -16 -52 -51 Q-59 -64 -48 -73 C-53 -98 -28 -102 -24 -86 Q-12 -85 -13 -66 C-11 -52 -4 -40 14 -37Z';
+ path(tuft,coat);path('M-52 -51 Q-32 -9 9 -16 L10 1 Q-43 2 -52 -51Z',ivory);line(tuft,ink,3.6);
+ line('M-24 -86 Q-28 -84 -29 -81',ink,2.8);off();
+ // back feet and far front leg
+ function limb(x1,y1,x2,y2,x3,y3,w1,w2,mid,hue,light){
+  let leg='M'+(x1-w1)+' '+y1+' Q'+(x2-mid)+' '+y2+' '+(x3-w2)+' '+y3+' L'+(x3+w2)+' '+y3+' Q'+(x2+mid)+' '+y2+' '+(x1+w1)+' '+y1+' Z';
+  path(leg,hue,ink,3.1)
+ }
+ limb(hipx+18,hipy+13,113,520,110,542,19,11,13,'#f4dec0');paw(111,548,.71,1,false);
+ limb(shx+23,shy-14,192+tug*.4,554,218,570,17,13.2,14.7,'#ffefd8');
+ paw(223,577,.916,1,false);
+
+
+ const body=['M',50,557,'Q',56,547,54,534,'C',hipx-49,hipy+9,hipx-30,hipy-40,hipx+16,hipy-30,
+ 'Q',shx-18,shy-48,shx+36,shy-42,'Q',shx+64,shy+24,shx+17,shy+36,'Q',shx-7,shy+44,hipx+7,hipy+39,
+ 'Q',82,546,76,558,'Z'].join(' ');
+ path(body,coat,ink,3.2);
+ on(0,0);c.clip(new Path2D(body));path(['M',77,532,'Q',shx+1,shy+51,shx+48,shy+10,'L',192,568,'L',79,553,'Z'].join(' '),ivory);off();
+ line(body,ink,3.2);
+ line(['M',hipx+5,hipy+39,'Q',hipx+11,hipy+30,hipx+3,hipy+16].join(' '),'#603d2f',2.9);
+ paw(61,563,.839,1);
+ path('M55 548 Q58 542 55.7 533 Q66 537 73 537 L74 552 L57 552Z',coat);
+ // tension in the nearest foreleg
+ let fore=['M',shx-24,shy+2,'C',shx-33,shy+24,136+.27*tug,573,143,590,'Q',159,598,173,582,
+ 'Q',shx+19,shy+37,shx+14,shy+1].join(' ');
+ path(fore,coat,ink,3.25);
+ path(['M',shx-23,shy+5,'Q',shx-22,shy+37,152,581,'L',144,587,'Q',shx-27,shy+34,shx-23,shy+5].join(' '),ivory);
+ paw(159,597,1.036,1);
+ 
+ // Bandana, knot and little paw embroidery
+ on(shx+8,shy+3,roll*.46,.95);
+ path('M-42 -26 Q-67 -44 -69 -28 Q-65 -14 -47 -19 Q-64 -1 -45 1 L-32 -17Z','#9bb576',ink,3.2);
+ path('M-49 -35 Q-7 -11 43 -32 Q31 15 15 24 Q12 27 7 24 Q-37 2 -49 -35Z','#849e60',ink,3.5);
+ path('M-43 -31 Q-1 -18 38 -27 Q30 2 13 21 Q-13 13 -43 -31Z','#a5bd7d');
+ pad(10,11,.5,'#fffcec',.05);off();
+ // Maintain the muzzle/rope joint as the puppy pulls.
+ on(hx,hy,roll,.674);
+
+ function ear(k){
+   on(0,0,0,k==1?.88:-1,k==1?.925:1);
+   on(75,-31,-.21+.05*S(p*4+.3*k)+.19*flap*k);
+   c.translate(-75,31);
+   let outer="M60 -47 C70 -77 99 -52 104 -42 C117 -43 127 -27 123 -15 C135 -4 134 9 131 17 C136 36 119 55 105 51 Q91 63 68 47Z";
+   path(outer,biscuit);
+   path("M76 8 Q87 42 111 36 Q123 35 131 15 C136 38 119 55 105 51 Q83 62 66 42Z",toast);
+   line(outer);line("M112 7 Q111 15 102 15","#b96d3c",3);
+   line("M82 -46 Q92 -45 96 -37 M106 -31 Q112 -29 112 -22",sugar,4.3);off();off()
+ }
+ ear(-1);ear(1);
+ let head="M-1 -82 Q15 -98 30 -79 Q52 -84 61 -62 Q83 -61 83 -35 Q98 -22 88 -1 Q105 13 96 27 Q99 51 78 56 Q70 69 58 68 Q50 82 29 78 Q8 89 -22 82 Q-39 86 -48 77 Q-70 83 -77 64 Q-99 58 -96 38 Q-104 22 -86 13 Q-93 -7 -81 -26 Q-84 -58 -56 -60 Q-53 -82 -26 -78 Q-17 -94 -1 -82Z";
+ path(head,coat);
+ path("M-95 26 Q-90 41 -72 41 Q-63 59 -45 55 Q-31 70 -10 60 Q12 70 28 61 Q54 65 64 51 Q89 51 96 25 Q99 50 78 56 Q70 69 58 68 Q50 82 29 78 Q8 89 -22 82 Q-39 86 -48 77 Q-70 83 -77 64 Q-99 58 -96 38 Q-104 22 -86 13Z",ivory);
+ line(head,ink,4.35);
+ line("M-38 -52 Q-31 -58 -22 -54 Q-17 -64 -8 -60 M31 -58 Q40 -57 42 -49","#f2d19d",3.75);
+
+ // Face turned three quarters toward the right handle
+ for(let k of [-1,1]){
+  const far=k===1;
+  on(far?74:7,far?6:8,0,far?.81:1.02,far?.93:1);
+  let b=4*squish+1.4*pull;
+  on(0,-23+.8*b,k*-.12+.065*S(4*p));line('M-7 0 Q-2 -4 6 -1','#b56943',3.5);off();
+  if(blink<.83){
+   on(0,0,0,1,Math.max(.1,1-blink));
+   oval(0,0,12.2,13.5,'#39251d');oval(1.4,7.7,7.5,4,'#815132');
+   oval(-1.75,-5+S(3*p),4.55,4.55,'#fffefa');oval(6.35,2.1,1.6,1.6,'white');off()
+  } else line('M-10 2 Q-1 -6 9 1','#432820',4.5);
+  on(far?10:-25,21,-.12,far?.65:1);
+  oval(1,0,15,8.3,'#ffb29a');
+  for(let n of [-5,0,5])line('M'+n+' -2 l-1.45 3.5','#f07c68',1.9);
+  off();off();
+ }
+ // cream muzzle and the inside of the smile
+ on(53.414,35.61);
+ let chin='M-22 -3 Q-26 15 -8 21 Q7 27 19 4Z';
+ path(chin,'#552e21',ink,2.3);
+ path('M-15 14 Q-3 5 8 14 Q-2 25 -15 14Z','#ff947f');off();off();
+ // Braided grabbing rope and a padded sewn tag
+ function rope(d,width=10,stroke='#ed815c',stripe='#fff2c7'){
+   line(d,ink,width+4.85);line(d,stroke,width);
+   c.save();c.lineCap='butt';c.setLineDash([4.2,5.4]);line(d,stripe,width-.44);c.restore()
+ }
+ on(mx,my,angle);
+ const coral='#ef8262',butter='#fff2c7';
+ rope('M-8 4 C4 6 17 2 35 1 L58 1',11.5);
+ oval(-8,5.2,6.45,6.94,coral,ink,2.3);
+ line('M-9 2 Q-5 3 -7 6',butter,2.35);
+ off();
+ // The lip sits in front of the rope, so the bite cannot detach.
+ on(mx,my,roll,.674);
+ path('M-37 -14 C-29 -30 15 -27 23 -12 Q24 -5 18 0 Q6 6 0 -4 Q-15 11 -27 2 Q-34 -2 -37 -14Z','#fffbef');
+ line('M-29 0 Q-16 11 -3 -4 M-3 -4 Q9 5 17 -1 M-4 -10 L-3 -4','#4f3025',3.4);
+ path('M-16 -18 C-15 -26 8 -26 10 -20 Q13 -12 -1 -8 Q-4 -7 -7 -9 Q-17 -13 -16 -18Z','#472b23');
+ oval(-8,-19,3.5,1.98,'#996d5e',null,0,-.19);off();
+
+
+ // sewn tug toy: a short rope loop runs from the sign through the hand.
+ on(mx,my,angle);c.translate(11,0);
+ let l=hand;
+ let loop='M193 0 Q211 -6 '+(l-9)+' -15 C'+(l+11)+' -17 '+(l+12)+' 15 '+(l-8)+' 16 Q212 6 193 0Z';
+ rope(loop,8.4);
+ // dog-side binding
+ on(30,.4);
+ path('M-4 -8 Q1 -10 6 -8 L6 9 Q1 11 -4 9Z','#ffa453',ink,2.45);
+ line('M0 -6 V6','#ffe693',2);off();
+ // Fabric thickness, highlights and piping
+ let tag="M49 -32 Q34 -32 34 -16 V15 Q34 30 49 30 L185 30 Q201 30 201 15 V-17 Q201 -32 185 -32Z";
+ on(0,3.5);path(tag,'#e09837',ink,3.1);off();
+ path(tag,'#ffd66b',ink,3);
+ path('M36 -8 V-15 Q36 -30 49 -30 H184 Q198 -30 199 -15 L199 -12 Q195 -24 183 -24 H51 Q42 -24 36 -8Z','#fff2af');
+ path('M36 12 Q40 24 52 24 H184 Q197 24 199 12 Q199 28 184 28 H52 Q36 28 36 12Z','#ffc454');
+ c.save();c.setLineDash([3,3.5]);
+ line("M49 -25 Q41 -25 41 -16 V14 Q41 23 51 23 H185 Q194 23 194 14 V-16 Q194 -25 184 -25Z","#d39136",1.3);
+ c.restore();
+ // Custom round typeset: 출시 예정
+ function letters(cc,w){
+   function pen(d){line(d,cc,w)}
+   on(49.65,-17,0,1,1);
+   pen('M10 0 H18 M3 4 H25 M14 4 Q14 9 3 10 M14 5 Q15 8 25 10 M1 14 H27 M14 15 V19 M4 20 H24 V26 H4 V32 H25');
+   c.translate(32.6,0);
+   pen('M10 3 Q10 18 1 24 M10 10 Q12 18 18 23 M25 1 V32');
+   c.translate(42.8,0);
+   oval(7.4,14.7,6.95,9.74,null,cc,w);
+   pen('M20 2 V30 M27 1 V32 M14 10 H20 M14 19 H20');
+   c.translate(33.3,0);
+   pen('M1 3 H17 M9 3 Q9 12 0 16 M9 7 Q10 12 17 15 M18 9 H25 M25 1 V18');
+   oval(15.15,26,9.98,5.88,null,cc,w);off()
+ }
+ on(0,1.4);letters("#ffedab",3.95);off();letters('#54321f',3.95);
+ // Sleeve and hand at the right grip
+ on(hand,0,-.34+.07*S(p*3)+.10*lean);
+ const skin='#ffdbb5',shade='#f3b48e',crease='#b87251';
+ path('M7 -19 Q30 -18 47 -23 L108 -28 L153 16 L45 19 Q27 16 8 21Z',skin,ink,3);
+ path('M9 8 Q32 15 54 8 L61 17 Q21 14 10 19Z',shade);
+ let sleeve='M55 -28 C63 -31 70 -29 80 -34 L187 -50 L195 40 Q120 30 82 29 C73 34 64 28 56 27Z';
+ path(sleeve,'#a5b986',ink,3.25);
+ path('M61 16 Q89 26 177 10 L187 35 L80 27 Q67 31 60 24Z','#8ca36d');
+ path('M44 -29 Q54 -32 62 -30 Q66 -29 67 -21 L67 25 Q66 32 60 31 L46 30 Q40 29 40 23 L40 -22 Q40 -27 44 -29Z','#becfa3',ink,3);
+ for(let k of [-19,-11,-3,5,13,21])line('M46 '+k+' h15','#94ab75',1.95);
+ off();
+
+
+ on(hand,0,.16+.02*C(p*3));
+ let fist='M-16 -16 Q-12 -28 0 -27 L21 -25 C35 -23 40 2 27 15 Q21 24 6 24 L-6 23 Q-16 24 -15 15 Q-22 14 -20 6 Q-27 3 -23 -5 Q-27 -14 -16 -16Z';
+ path(fist,skin,ink,3.05);
+ path('M-12 17 Q-2 23 6 19 Q19 16 24 3 Q26 18 34 4 Q28 25 3 22 Q-13 23 -12 17Z',shade);
+ // curling fingers
+ let fingers='M-22 -6 L-6 -10 Q3 -12 4 -4 Q5 3 -4 3 L-20 6 M-6 3 Q4 3 5 9 Q6 15 -3 15 L-14 15 M1 15 Q9 15 7 22';
+ line(fingers,'#76402a',2.2);
+ line('M-18 -14 Q-13 -16 -10 -15','#fff0d4',2.4);
+ path('M27 -18 Q18 -30 9 -29 Q2 -29 -14 -20 Q-21 -15 -17 -9 Q-12 -2 -1 -8 L5 -10 Q4 -3 14 3 L26 -4Z',skin);
+ line('M29 -17 Q20 -29 8 -28 Q1 -28 -14 -20 C-26 -12 -16 -1 -6 -6 L6 -11 Q5 -1 14 3',ink,2.92);
+ path('M-15 -17 C-9 -21 -6 -18 -6 -14 Q-9 -10 -14 -11 Q-17 -14 -15 -17Z','#ffeada','#d9a07d',1.23);
+ line('M24 1 Q27 5 25 9',shade,2.3);off();
+ // glints on the tag
+ let glint=hump(.08,.39,.54,.9)+hump(3.45,3.76,4.08,4.50);
+ if(glint>.01){star(181,-42,glint*.93,-.09,'#ffb32f');star(199,-33,glint*.45,.12,'#ffc54f')}
+ off();
+ // On the contact side, marks contract and disappear without sliding the paws.
+ let push=hump(.39,.62,.88,1.15)+hump(1.65,1.88,2.06,2.38)+hump(2.90,3.12,3.41,3.72);
+ function dash(x,y,r,length,e,color='#eea33c'){
+   if(e<.002)return;
+   on(x,y,r);c.globalAlpha=Math.min(1,e*1.2);
+   line('M0 0 h'+(length*e),'#fffbed',5.65);line('M0 0 h'+(length*e),color,3.36);off();
+ }
+ dash(126,593,3.49,12,push);dash(128,604,2.68,9,push);
+ dash(196,597,-.56,10,push);dash(194,606,.32,12,push);
+ dash(258,573,-.54,9,push);dash(258,581,.22,7,push);
+
+
+ // cheeky little celebratory beat
+ let happy=hump(3.46,3.8,4.15,4.65);
+ if(happy>.01){
+  heart(162,363-17*sm(3.48,4.64,t),happy*(.94+.08*S(12*p)),-.13+.09*S(5*p),'#f38169');
+  heart(190,371-12*sm(3.6,4.6,t),hump(3.59,3.9,4.22,4.68)*.57,.2,'#ffad8d')
+ }
+ star(283,355+2*S(4*p),.57+.15*S(2*p),.07*S(p*2),'#ffc24b');
+ star(308,368+2*S(4*p),.28+.08*S(3*p),0,'#ffc556');
+ star(421,571+2*S(3*p),.59+.16*C(3*p),-.11,'#ffbc44');
+ c.restore();
+}
 
 (function () {
-  // D-day (출시일이 지나면 표시 안 함)
-  var el = document.getElementById('dday');
-  var t = new Date(LAUNCH + 'T00:00:00+09:00').getTime();
-  var days = Math.ceil((t - Date.now()) / 86400000);
-  if (el && isFinite(days) && days >= 0) { el.textContent = days === 0 ? 'D-DAY' : '출시까지 D-' + days; el.hidden = false; }
-
-  // 영상
-  var box = document.getElementById('player'), sub = document.getElementById('videoSub'), sent = false;
-  function played() { if (sent) return; sent = true; if (window.dolbomTrack) window.dolbomTrack('pet_video_play', { event_category: 'engagement', event_label: '애견매트 영상 재생 (팜플렛 QR)' }); }
-  if (DOG_VIDEO.mp4) {
-    var v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
-    if (DOG_VIDEO.poster) v.poster = DOG_VIDEO.poster;
-    v.src = DOG_VIDEO.mp4; v.addEventListener('play', played);
-    box.innerHTML = ''; box.appendChild(v); sub.textContent = '화면을 누르면 재생됩니다.';
-  } else if (DOG_VIDEO.youtube) {
-    var w = document.createElement('div'); w.className = 'yt';
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(DOG_VIDEO.youtube) + '?rel=0&playsinline=1';
-    f.title = '돌봄매트 애견매트 영상'; f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-    w.appendChild(f); box.innerHTML = ''; box.appendChild(w); sub.textContent = '화면을 누르면 재생됩니다.';
+  var box = document.getElementById('tug');
+  if (!box) return;
+  var v = box.querySelector('video'), bg = document.getElementById('tugBase'), cv = document.getElementById('tugCanvas');
+  var c = cv && cv.getContext ? cv.getContext('2d') : null;
+  var m = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var req = 0, check = 0, origin = 0, stamp = -1, state = '';
+  function set(s) { state = s; box.setAttribute('data-state', s); }
+  v.muted = true; v.defaultMuted = true;
+  function stop() { cancelAnimationFrame(req); clearTimeout(check); req = 0; }
+  function reduced() { return m.matches || document.hidden; }
+  function animate(ms) {
+    if (reduced() || state !== 'anim') return;
+    var t = (ms - origin + 5000) % 5000 / 1000;
+    if (stamp < 0 || ms - stamp > 30) { c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 540, 960); dolbomMotion(c, t); stamp = ms; }
+    req = requestAnimationFrame(animate);
   }
+  // 영상이 못 돌 때: 예비 배경을 그때 불러와서 캔버스로 같은 장면을 그림
+  function backup() {
+    if (reduced() || state === 'anim' || !c) return;
+    if (!bg.getAttribute('src')) { bg.src = bg.getAttribute('data-src'); return; }
+    if (!bg.complete || !bg.naturalWidth) return;
+    stop(); origin = performance.now() - (v.currentTime || 0) * 1000; set('anim'); stamp = -1; animate(performance.now());
+  }
+  function show() { if (reduced() || v.paused) return; stop(); set('video'); }
+  function start() {
+    stop();
+    if (reduced()) { set(''); v.pause(); return; }
+    set('');
+    check = setTimeout(backup, 800);
+    try { var p = v.play(); if (p) p.then(show, backup); } catch (err) { backup(); }
+  }
+  v.addEventListener('playing', show);
+  v.addEventListener('timeupdate', function () { if (state !== 'video' && v.readyState >= 3) show(); });
+  ['pause', 'error', 'waiting', 'stalled'].forEach(function (k) { v.addEventListener(k, backup); });
+  bg.addEventListener('load', function () { if (v.paused || state !== 'video') backup(); });
+  document.addEventListener('visibilitychange', start);
+  window.addEventListener('pageshow', start);
+  if (m.addEventListener) m.addEventListener('change', start); else m.addListener(start);
+  start();
 })();
 </script>
 </body>
